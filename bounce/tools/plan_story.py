@@ -969,6 +969,9 @@ def _auto_shots(S, i, group, falls, walkers, reactions, dur):
 # ------------------------------------------------------------------ module interface for story_render / run.py
 
 def load(clip):
+    global FPS
+    with open(os.path.join(clip, "plan.json"), encoding="utf8") as f:   # "fps": 30 in plan.json (default 24)
+        FPS = int(json.load(f).get("fps", FPS))
     plan = Plan(clip)
     segs = plan.segments()
 
