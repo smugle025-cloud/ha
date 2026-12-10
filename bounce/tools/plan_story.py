@@ -723,6 +723,20 @@ def build_beat(plan, i):
             S.effect(t, "sfx", name="punch_light", gain=0.8)
             S.effect(t, "sparkle", pos=(mx, my, 6.0), n=2, area=0.6)
             reactions.append((t, a))
+        elif verb == "clap":                         # {"n": 1 | 2, "gap": 0.24, "wave": true}: hands meet in front
+            n_, gap = int(d.get("n", 1)), d.get("gap", 0.24)
+            px, py = a.value("root.x", t), a.value("root.y", t)
+            for k in range(n_):
+                tk = t + k * gap
+                A.pose(a, max(0.0, tk - 0.14), {"rarm.swing": 84, "larm.swing": 84, "rarm.raise": 12, "larm.raise": 12},
+                       face=d.get("face") if k == 0 else None)
+                A.pose(a, max(0.0, tk - 0.03), {"rarm.swing": 88, "larm.swing": 88, "rarm.raise": -26, "larm.raise": -26})
+                S.effect(tk, "sfx", name="punch_light", gain=d.get("gain", 0.9))
+                if d.get("wave", True):              # the clap's shock ring on the ground
+                    S.effect(tk + 0.02, "impact", pos=(px, py, 0.05), style="ground", radius=d.get("radius", 3.0))
+            if not d.get("keep"):
+                A.pose(a, t + (n_ - 1) * gap + 0.45, "neutral")
+            reactions.append((t, a))
         elif verb == "draw":                         # {"on": "lily" (optional), "until"}: marker circles
             t_end = at(d["until"]) if "until" in d else min(dur, t + 1.2)
             hold_item(a, d.get("item", "marker"), t, t_end)
@@ -971,7 +985,10 @@ def _auto_shots(S, i, group, falls, walkers, reactions, dur):
 def load(clip):
     global FPS
     with open(os.path.join(clip, "plan.json"), encoding="utf8") as f:   # "fps": 30 in plan.json (default 24)
-        FPS = int(json.load(f).get("fps", FPS))
+        pj = json.load(f)
+    FPS = int(pj.get("fps", FPS))
+    if pj.get("extras"):                         # "extras": ["k1", "k2"] = who the background crowd is made of
+        crowd.EXTRAS[:] = pj["extras"]
     plan = Plan(clip)
     segs = plan.segments()
 

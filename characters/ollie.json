@@ -1,0 +1,38 @@
+{
+ "role": "townsperson",
+ "height": 1.0,
+ "skin": "#8D5524",
+ "hair_from": "theo",
+ "shirt": {
+  "color": "#ef4444",
+  "sleeves": "short",
+  "front": [
+   {
+    "text": "8",
+    "at": [
+     256,
+     260
+    ],
+    "size": 260,
+    "color": "#ffffff"
+   }
+  ],
+  "back": [
+   {
+    "text": "8",
+    "at": [
+     256,
+     260
+    ],
+    "size": 300,
+    "color": "#ffffff"
+   }
+  ]
+ },
+ "pants": {
+  "color": "#1e3a8a",
+  "shoes": "#ffffff"
+ },
+ "name": "ollie",
+ "body_from": "ben"
+}

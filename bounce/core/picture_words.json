@@ -995,6 +995,35 @@
     "verb:run",
     "prop:finish_ribbon"
    ]
+  },
+  {
+   "words": [
+    "clap",
+    "clapped",
+    "claps",
+    "clapping"
+   ],
+   "need": [
+    "verb:clap"
+   ]
+  },
+  {
+   "words": [
+    "trophy"
+   ],
+   "need": [
+    "prop:trophy",
+    "held:trophy"
+   ]
+  },
+  {
+   "words": [
+    "stage"
+   ],
+   "need": [
+    "prop:stage",
+    "prop:talent_stage"
+   ]
   }
  ]
 }

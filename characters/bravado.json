@@ -1,0 +1,55 @@
+{
+ "role": "the Great Bravado, the showman villain",
+ "height": 1.2,
+ "skin": "#F5D0A9",
+ "hair_from": "principal",
+ "hair_tint": "#4a3426",
+ "shirt": {
+  "color": "#eab308",
+  "sleeves": "long",
+  "cuff": "#dc2626",
+  "front": [
+   {
+    "sparkle": 90,
+    "color": "#fef08a"
+   },
+   {
+    "vneck": 230,
+    "color": "#dc2626"
+   },
+   {
+    "bowtie": [
+     256,
+     70
+    ],
+    "color": "#111827"
+   },
+   {
+    "buttons": 3,
+    "color": "#fff7ae"
+   }
+  ],
+  "back": [
+   {
+    "sparkle": 90,
+    "color": "#fef08a"
+   },
+   {
+    "star": [
+     256,
+     240,
+     110
+    ],
+    "color": "#dc2626"
+   }
+  ]
+ },
+ "pants": {
+  "color": "#111827",
+  "shoes": "#0b0b0b",
+  "sole": "#eab308",
+  "belt": "#7f1d1d"
+ },
+ "name": "bravado",
+ "body_from": "ben"
+}

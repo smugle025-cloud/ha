@@ -606,12 +606,38 @@ def finish_ribbon(k):
         k.box((0.45, 0.22, 0.45), (x * 1.1, 0.02, 4.3), "#111827" if x % 2 else "#ffffff", rough=0.6, bevel=0.0)
 
 
+def trophy(k):
+    """Golden trophy cup (hand item): base, stem, cup and two handles."""
+    k.box((0.9, 0.9, 0.3), (0, 0, 0.15), "#7c2d12", rough=0.6, bevel=0.06)
+    k.cyl(0.32, 0.2, (0, 0, 0.4), "#f5c518", rough=0.15, sides=20)
+    k.cyl(0.1, 0.45, (0, 0, 0.72), "#f5c518", rough=0.15, sides=12, bevel=0.0)
+    k.cyl(0.5, 0.75, (0, 0, 1.3), "#facc15", r2=0.22, rough=0.12, rot=(180, 0, 0), sides=24)
+    for x in (-0.55, 0.55):
+        k.torus(0.2, 0.06, (x, 0, 1.35), "#f5c518", rot=(90, 0, 0), rough=0.15)
+    k.sphere(0.12, (0, -0.35, 1.3), "#fff7ae", rough=0.1, emit=0.6)
+
+
+def talent_stage(k):
+    """Talent-show stage: a low wooden floor, red curtains on a back wall, a gold top banner and footlights."""
+    k.box((16.0, 7.0, 0.12), (0, 0, 0.06), "#a16207", rough=0.5, bevel=0.03)
+    for i in range(-7, 8):
+        k.box((0.06, 7.0, 0.01), (i * 1.0, 0, 0.125), "#854d0e", bevel=0.0)
+    k.box((17.0, 0.5, 9.0), (0, -3.8, 4.5), "#7f1d1d", rough=0.8, bevel=0.05)
+    for x in range(-8, 9):                                    # curtain folds
+        k.cyl(0.32, 8.6, (x * 1.0, -3.45, 4.4), "#b91c1c", sides=10, rough=0.85, bevel=0.0)
+    k.box((17.4, 0.7, 1.2), (0, -3.3, 9.1), "#eab308", rough=0.3, bevel=0.08)
+    for x in range(-7, 8, 2):                                 # footlights along the front edge
+        k.sphere(0.18, (x * 1.0, 3.3, 0.25), "#fef3c7", rough=0.2, emit=2.0)
+    for x in (-8.2, 8.2):
+        k.box((0.6, 0.6, 9.4), (x, -3.2, 4.7), "#eab308", rough=0.3, bevel=0.08)
+
+
 BUILDERS = {name: fn for name, fn in globals().items() if callable(fn) and name in (
     "controller mug knife soda toothbrush ticket remote remote_floor cookie pizza_slice homework homework_desk lamp "
     "lamp_broken mud cookie_jar plates_broken plate_stack tray pizza_box nest night_light console skateboard bike "
     "swing_set bleachers stairs marker pool_noodle oven_mitt mailbag microphone soccer_ball cereal_bowl wedding_arch "
     "rocking_chair shelf_photo sandbox slide jungle_gym exam_bed medical_cabinet maze_door maze_slab door_leaf "
-    "statue_broken puddle fallen_slab map_paper map_stack map_pile pizza_box_open finish_ribbon").split()}
+    "statue_broken puddle fallen_slab map_paper map_stack map_pile pizza_box_open finish_ribbon trophy talent_stage").split()}
 
 
 def build(name, parent=None):

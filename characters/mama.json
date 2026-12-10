@@ -1,0 +1,53 @@
+{
+ "role": "Max's mom",
+ "height": 1.12,
+ "skin": "#C68642",
+ "hair_from": "mom",
+ "shirt": {
+  "color": "#0d9488",
+  "sleeves": "long",
+  "front": [
+   {
+    "band": [
+     170,
+     200
+    ],
+    "color": "#ffffff"
+   },
+   {
+    "band": [
+     260,
+     290
+    ],
+    "color": "#ffffff"
+   },
+   {
+    "vneck": 90,
+    "color": "#C68642"
+   }
+  ],
+  "back": [
+   {
+    "band": [
+     170,
+     200
+    ],
+    "color": "#ffffff"
+   },
+   {
+    "band": [
+     260,
+     290
+    ],
+    "color": "#ffffff"
+   }
+  ]
+ },
+ "pants": {
+  "color": "#1f2937",
+  "shoes": "#f8fafc",
+  "sole": "#94a3b8"
+ },
+ "name": "mama",
+ "body_from": "ben"
+}

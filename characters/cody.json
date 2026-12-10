@@ -1,0 +1,35 @@
+{
+ "role": "townsperson",
+ "height": 1.0,
+ "skin": "#F5D0A9",
+ "hair_from": "milo",
+ "hair_tint": "#d6a25a",
+ "shirt": {
+  "color": "#f8fafc",
+  "sleeves": "short",
+  "front": [
+   {
+    "band": [
+     200,
+     290
+    ],
+    "color": "#2563eb"
+   }
+  ],
+  "back": [
+   {
+    "band": [
+     200,
+     290
+    ],
+    "color": "#2563eb"
+   }
+  ]
+ },
+ "pants": {
+  "color": "#a16207",
+  "shoes": "#1f2937"
+ },
+ "name": "cody",
+ "body_from": "ben"
+}

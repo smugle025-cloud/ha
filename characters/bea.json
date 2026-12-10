@@ -1,0 +1,27 @@
+{
+ "role": "townsperson",
+ "height": 1.0,
+ "skin": "#8D5524",
+ "hair_from": "lily",
+ "hair_tint": "#3b2416",
+ "shirt": {
+  "color": "#f472b6",
+  "sleeves": "short",
+  "front": [
+   {
+    "star": [
+     256,
+     260,
+     140
+    ],
+    "color": "#ffffff"
+   }
+  ]
+ },
+ "pants": {
+  "color": "#38bdf8",
+  "shoes": "#ffffff"
+ },
+ "name": "bea",
+ "body_from": "ben"
+}

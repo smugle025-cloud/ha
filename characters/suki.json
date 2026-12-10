@@ -1,0 +1,40 @@
+{
+ "role": "townsperson",
+ "height": 1.0,
+ "skin": "#F1C27D",
+ "hair_from": "zoe",
+ "hair_tint": "#c4b5fd",
+ "shirt": {
+  "color": "#8b5cf6",
+  "sleeves": "long",
+  "front": [
+   {
+    "band": [
+     100,
+     140
+    ],
+    "color": "#fde047"
+   },
+   {
+    "band": [
+     220,
+     260
+    ],
+    "color": "#fde047"
+   },
+   {
+    "band": [
+     340,
+     380
+    ],
+    "color": "#fde047"
+   }
+  ]
+ },
+ "pants": {
+  "color": "#0f766e",
+  "shoes": "#fde047"
+ },
+ "name": "suki",
+ "body_from": "ben"
+}

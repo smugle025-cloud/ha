@@ -1,0 +1,35 @@
+{
+ "role": "townsperson",
+ "height": 1.0,
+ "skin": "#F1C27D",
+ "hair_from": "mia",
+ "shirt": {
+  "color": "#facc15",
+  "sleeves": "short",
+  "front": [
+   {
+    "circle": [
+     256,
+     260,
+     110
+    ],
+    "color": "#ffffff"
+   },
+   {
+    "circle": [
+     256,
+     260,
+     60
+    ],
+    "color": "#fb923c"
+   }
+  ]
+ },
+ "pants": {
+  "color": "#7c3aed",
+  "shorts": true,
+  "shoes": "#f472b6"
+ },
+ "name": "june",
+ "body_from": "ben"
+}

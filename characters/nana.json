@@ -1,0 +1,42 @@
+{
+ "role": "Max's grandma, loves to jump",
+ "height": 1.05,
+ "skin": "#F5D0A9",
+ "hair_from": "grandma",
+ "shirt": {
+  "color": "#a78bfa",
+  "sleeves": "long",
+  "cuff": "#ffffff",
+  "front": [
+   {
+    "vband": [
+     230,
+     282
+    ],
+    "color": "#8b5cf6"
+   },
+   {
+    "buttons": 4,
+    "color": "#ffffff"
+   },
+   {
+    "rect": [
+     90,
+     330,
+     190,
+     420
+    ],
+    "color": "#8b5cf6",
+    "radius": 12
+   }
+  ],
+  "back": []
+ },
+ "pants": {
+  "color": "#6b7280",
+  "shoes": "#7c2d12",
+  "sole": "#3f1d0b"
+ },
+ "name": "nana",
+ "body_from": "ben"
+}

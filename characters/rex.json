@@ -1,0 +1,26 @@
+{
+ "role": "townsperson",
+ "height": 1.0,
+ "skin": "#E0AC86",
+ "hair_from": "dex",
+ "shirt": {
+  "color": "#f97316",
+  "sleeves": "long",
+  "cuff": "#9a3412",
+  "front": [
+   {
+    "zip": "#e5e7eb"
+   },
+   {
+    "strings": "#fde68a"
+   }
+  ]
+ },
+ "pants": {
+  "color": "#111827",
+  "shoes": "#22c55e",
+  "sole": "#14532d"
+ },
+ "name": "rex",
+ "body_from": "ben"
+}

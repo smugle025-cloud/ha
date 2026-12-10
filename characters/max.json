@@ -1,0 +1,53 @@
+{
+ "role": "Max, the hero with the loudest clap (oven mitts)",
+ "height": 1.0,
+ "skin": "#C68642",
+ "hair_from": "kai",
+ "shirt": {
+  "color": "#2563eb",
+  "sleeves": "long",
+  "cuff": "#facc15",
+  "front": [
+   {
+    "star": [
+     256,
+     290,
+     120
+    ],
+    "color": "#facc15"
+   },
+   {
+    "strings": "#ffffff"
+   },
+   {
+    "rect": [
+     150,
+     400,
+     362,
+     500
+    ],
+    "color": "#1d4ed8",
+    "radius": 20
+   }
+  ],
+  "back": [
+   {
+    "text": "MAX",
+    "at": [
+     256,
+     220
+    ],
+    "size": 150,
+    "color": "#facc15"
+   }
+  ]
+ },
+ "pants": {
+  "color": "#334155",
+  "shoes": "#ef4444",
+  "sole": "#ffffff",
+  "laces": "#ffffff"
+ },
+ "name": "max",
+ "body_from": "ben"
+}

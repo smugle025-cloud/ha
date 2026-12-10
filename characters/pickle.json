@@ -1,0 +1,56 @@
+{
+ "role": "Pickle, best friend who yells TIMBER",
+ "height": 0.9,
+ "skin": "#F1C27D",
+ "hair_from": "jax",
+ "hair_tint": "#9be15d",
+ "shirt": {
+  "color": "#84cc16",
+  "sleeves": "short",
+  "cuff": "#3f6212",
+  "front": [
+   {
+    "circle": [
+     256,
+     250,
+     130
+    ],
+    "color": "#3f6212"
+   },
+   {
+    "text": "!",
+    "at": [
+     256,
+     250
+    ],
+    "size": 220,
+    "color": "#d9f99d"
+   }
+  ],
+  "back": [
+   {
+    "vband": [
+     120,
+     160
+    ],
+    "color": "#65a30d"
+   },
+   {
+    "vband": [
+     352,
+     392
+    ],
+    "color": "#65a30d"
+   }
+  ]
+ },
+ "pants": {
+  "color": "#f97316",
+  "shorts": true,
+  "shoes": "#ffffff",
+  "sole": "#16a34a",
+  "laces": "#16a34a"
+ },
+ "name": "pickle",
+ "body_from": "ben"
+}
