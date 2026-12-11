@@ -1,0 +1,45 @@
+{
+ "name": "vex",
+ "role": "Vex, the meanest kid in Ashgate",
+ "height": 1.05,
+ "body_from": "ben",
+ "skin": "#FFDBAC",
+ "hair_from": "jax",
+ "shirt": {
+  "color": "#4c1d95",
+  "sleeves": "long",
+  "cuff": "#dc2626",
+  "front": [
+   {
+    "text": "X",
+    "at": [
+     256,
+     260
+    ],
+    "size": 220,
+    "color": "#dc2626",
+    "outline": "#111827"
+   },
+   {
+    "strings": "#e5e7eb"
+   }
+  ],
+  "back": [
+   {
+    "text": "VEX",
+    "at": [
+     256,
+     220
+    ],
+    "size": 150,
+    "color": "#dc2626"
+   }
+  ]
+ },
+ "pants": {
+  "color": "#111827",
+  "shoes": "#dc2626",
+  "sole": "#111827"
+ },
+ "hair_tint": "#7c3aed"
+}

@@ -723,6 +723,18 @@ def build_beat(plan, i):
             S.effect(t, "sfx", name="punch_light", gain=0.8)
             S.effect(t, "sparkle", pos=(mx, my, 6.0), n=2, area=0.6)
             reactions.append((t, a))
+        elif verb == "power":  # transformation burst: {"color": "#67e8f9", "pose": true} flash, sparkles, ring, whoosh
+            px, py = a.value("root.x", t), a.value("root.y", t)
+            S.effect(t, "flash", color=d.get("color", "#ffffff"), half=2.0, peak=d.get("flash", 0.55), frames=7)
+            S.effect(t, "sparkle", pos=(px, py, 2.6), n=d.get("n", 10), area=2.2)
+            S.effect(t + 0.02, "impact", pos=(px, py, 0.05), style="ground", radius=d.get("radius", 4.0))
+            S.effect(t, "sfx", name="whoosh", gain=0.8)
+            S.effect(t + 0.05, "sfx", name="sparkle", gain=0.6)
+            if d.get("pose", True):
+                A.pose(a, t, "both_arms_up", face=d.get("face", "scream"))
+                if not d.get("keep"):
+                    A.pose(a, t + 0.7, "neutral")
+            reactions.append((t, a))
         elif verb == "clap":                         # {"n": 1 | 2, "gap": 0.24, "wave": true}: hands meet in front
             n_, gap = int(d.get("n", 1)), d.get("gap", 0.24)
             px, py = a.value("root.x", t), a.value("root.y", t)

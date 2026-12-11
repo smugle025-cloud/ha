@@ -1,0 +1,51 @@
+{
+ "name": "toby_bow",
+ "role": "Toby as a Lightbow (white coat)",
+ "height": 1.0,
+ "body_from": "ben",
+ "skin": "#F1C27D",
+ "hair_from": "milo",
+ "shirt": {
+  "color": "#f8fafc",
+  "sleeves": "long",
+  "cuff": "#38bdf8",
+  "front": [
+   {
+    "vband": [
+     248,
+     264
+    ],
+    "color": "#38bdf8"
+   },
+   {
+    "star": [
+     380,
+     150,
+     42
+    ],
+    "color": "#38bdf8"
+   },
+   {
+    "buttons": 4,
+    "color": "#0ea5e9"
+   }
+  ],
+  "back": [
+   {
+    "star": [
+     256,
+     240,
+     110
+    ],
+    "color": "#38bdf8"
+   }
+  ]
+ },
+ "pants": {
+  "color": "#e2e8f0",
+  "shoes": "#f8fafc",
+  "sole": "#38bdf8",
+  "belt": "#38bdf8"
+ },
+ "hair_tint": "#f6d365"
+}

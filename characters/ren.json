@@ -1,0 +1,42 @@
+{
+ "name": "ren",
+ "role": "Ren, the hero who gets all three powers",
+ "height": 1.0,
+ "body_from": "ben",
+ "skin": "#C68642",
+ "hair_from": "remy",
+ "shirt": {
+  "color": "#16a34a",
+  "sleeves": "long",
+  "cuff": "#f8fafc",
+  "front": [
+   {
+    "band": [
+     300,
+     340
+    ],
+    "color": "#f8fafc"
+   },
+   {
+    "zip": "#d1d5db"
+   }
+  ],
+  "back": [
+   {
+    "text": "REN",
+    "at": [
+     256,
+     220
+    ],
+    "size": 150,
+    "color": "#f8fafc"
+   }
+  ]
+ },
+ "pants": {
+  "color": "#1e293b",
+  "shoes": "#f8fafc",
+  "sole": "#16a34a"
+ },
+ "hair_tint": "#1f2340"
+}

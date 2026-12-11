@@ -1,0 +1,60 @@
+{
+ "name": "ren_triple",
+ "role": "Ren, the Triple (robe, coat and bone mask)",
+ "height": 1.0,
+ "body_from": "ben",
+ "skin": "#C68642",
+ "hair_from": "remy",
+ "shirt": {
+  "color": "#111827",
+  "sleeves": "long",
+  "cuff": "#38bdf8",
+  "front": [
+   {
+    "vband": [
+     256,
+     512
+    ],
+    "color": "#f8fafc"
+   },
+   {
+    "vneck": 190,
+    "color": "#dc2626"
+   },
+   {
+    "sparkle": 40,
+    "color": "#67e8f9"
+   }
+  ],
+  "back": [
+   {
+    "vband": [
+     0,
+     256
+    ],
+    "color": "#f8fafc"
+   },
+   {
+    "text": "3",
+    "at": [
+     256,
+     230
+    ],
+    "size": 200,
+    "color": "#dc2626"
+   }
+  ]
+ },
+ "pants": {
+  "color": "#111827",
+  "shoes": "#f8fafc",
+  "sole": "#dc2626",
+  "belt": "#f8fafc"
+ },
+ "hair_tint": "#1f2340",
+ "mask": {
+  "color": "#f5f5f0",
+  "stripe": "#dc2626",
+  "teeth": "#1f2937"
+ }
+}

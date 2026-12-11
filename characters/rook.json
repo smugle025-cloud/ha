@@ -1,0 +1,34 @@
+{
+ "name": "rook",
+ "role": "Mayor Rook of Ashgate",
+ "height": 1.2,
+ "body_from": "ben",
+ "skin": "#F1C27D",
+ "hair_from": "principal",
+ "shirt": {
+  "color": "#1e3a8a",
+  "sleeves": "long",
+  "cuff": "#1e3a8a",
+  "front": [
+   {
+    "vneck": 220,
+    "color": "#f8fafc"
+   },
+   {
+    "tie": "#dc2626"
+   },
+   {
+    "buttons": 3,
+    "color": "#facc15"
+   }
+  ],
+  "back": []
+ },
+ "pants": {
+  "color": "#1e3a8a",
+  "shoes": "#111827",
+  "sole": "#111827",
+  "belt": "#111827"
+ },
+ "hair_tint": "#9ca3af"
+}

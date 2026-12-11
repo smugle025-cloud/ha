@@ -1,0 +1,31 @@
+{
+ "name": "drake",
+ "role": "a grown-up Grave Blade",
+ "height": 1.2,
+ "body_from": "ben",
+ "skin": "#F1C27D",
+ "hair_from": "dad",
+ "shirt": {
+  "color": "#111827",
+  "sleeves": "long",
+  "cuff": "#0b0f19",
+  "front": [
+   {
+    "vneck": 200,
+    "color": "#f8fafc"
+   },
+   {
+    "vneck": 170,
+    "color": "#111827"
+   }
+  ],
+  "back": []
+ },
+ "pants": {
+  "color": "#111827",
+  "shoes": "#f8fafc",
+  "sole": "#6b4f2e",
+  "belt": "#f8fafc"
+ },
+ "hair_tint": "#111111"
+}

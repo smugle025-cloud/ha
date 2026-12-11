@@ -47,6 +47,8 @@ PROPS = {
     "marker":       dict(size=(0.5, 0.5, 2.7), hand=True),
     "pool_noodle":  dict(size=(0.64, 5.0, 0.64), hand=True, grip=(0.0, 0.0, -1.7)),
     "oven_mitt":    dict(size=(0.9, 0.7, 1.0), hand=True),
+    "big_sword":    dict(size=(0.8, 0.5, 5.1), hand=True, grip=(0.0, -0.55, -1.7)),
+    "light_bow":    dict(size=(0.3, 1.0, 4.0), hand=True, grip=(0.0, -1.9, -0.38)),
     "trophy":       dict(size=(1.3, 0.9, 1.7), hand=True),
     "talent_stage": dict(size=(17.0, 8.0, 9.6)),
     "mailbag":      dict(size=(1.5, 0.6, 1.4), hand=True),

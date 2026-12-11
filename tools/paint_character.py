@@ -267,6 +267,64 @@ def paint_part(atlas, part, pics):
         atlas[y0:y1, x0:x1][m] = pic[py, px]
 
 
+def mask_accessory(out, m):
+    """A bone mask over the face (an accessory on the Head): a curved white plate with eye holes, painted
+    stripes and a row of teeth. m = {"color": "#f5f5f0", "stripe": "#dc2626", "teeth": "#1f2937"}."""
+    W, H = 512, 512
+    x0, x1, y0, y1 = -0.58, 0.58, -0.6, 0.44            # head-local studs, front of the head is -z
+    eyes = [(-0.19, 0.04), (0.19, 0.04)]
+    ex, ey = 0.19, 0.165                                  # eye hole radii
+
+    def hole(x, y):
+        return any(((x - cx) / ex) ** 2 + ((y - cy) / ey) ** 2 < 1.0 for cx, cy in eyes)
+
+    def uv(x, y):
+        return [(x - x0) / (x1 - x0), (y - y0) / (y1 - y0)]
+
+    def z_of(x, y):
+        return -0.632 - 0.07 * (1 - (x / x1) ** 2) - 0.03 * (1 - ((y - 0.0) / 0.6) ** 2)
+
+    nx, ny = 58, 52
+    verts, uvs, normals, faces = [], [], [], []
+    for j in range(ny):
+        for i in range(nx):
+            xa, xb = x0 + (x1 - x0) * i / nx, x0 + (x1 - x0) * (i + 1) / nx
+            ya, yb = y0 + (y1 - y0) * j / ny, y0 + (y1 - y0) * (j + 1) / ny
+            if hole((xa + xb) / 2, (ya + yb) / 2):
+                continue
+            k = len(verts)
+            for (x, y) in ((xa, ya), (xb, ya), (xb, yb), (xa, yb)):
+                verts.append([x, y, z_of(x, y)])
+                uvs.append(uv(x, y))
+                normals.append([0.0, 0.0, -1.0])
+            faces += [[k, k + 2, k + 1], [k, k + 3, k + 2]]
+    im = Image.new("RGBA", (W, H), rgb(m.get("color", "#f5f5f0")) + (255,))
+    d = ImageDraw.Draw(im)
+
+    def px(x, y):                                        # texture row = v * H (not flipped)
+        u, v = uv(x, y)
+        return u * W, v * H
+    sc = m.get("stripe", "#dc2626")
+    for cx, cy in eyes:                                  # stripes up over the brow and down the cheek
+        for dy, dx in ((1, 0), (-1, 0)):
+            ax, ay = px(cx - 0.03, cy + dy * 0.12)
+            bx, by = px(cx + 0.03, cy + dy * 0.5)
+            d.rectangle([min(ax, bx), min(ay, by), max(ax, bx), max(ay, by)], fill=rgb(sc))
+    tc = m.get("teeth", "#1f2937")                       # the teeth: a dark line with short gaps across the mouth
+    ty = -0.33
+    ax, ay = px(-0.34, ty - 0.012)
+    bx, by = px(0.34, ty + 0.012)
+    d.rectangle([ax, min(ay, by), bx, max(ay, by)], fill=rgb(tc))
+    for t in range(9):
+        x = -0.32 + t * 0.08
+        ax, ay = px(x - 0.008, ty - 0.11)
+        bx, by = px(x + 0.008, ty + 0.11)
+        d.rectangle([ax, min(ay, by), bx, max(ay, by)], fill=rgb(tc))
+    im.save(os.path.join(out, "acc_mask.png"))
+    return dict(id=1, name="Accessory (BoneMask)", part="Head", texture="acc_mask.png", tint=[1.0, 1.0, 1.0],
+                verts=verts, normals=normals, uvs=uvs, faces=faces)
+
+
 def make(spec_path):
     spec = json.load(open(spec_path, encoding="utf8"))
     name = spec["name"]
@@ -297,6 +355,8 @@ def make(spec_path):
         t = [float(v) / 255 for v in rgb(spec["hair_tint"])]
         for acc in av["accessories"]:
             acc["tint"] = t
+    if spec.get("mask"):
+        av["accessories"] = list(av["accessories"]) + [mask_accessory(out, spec["mask"])]
     atlas = np.zeros((ATLAS[1], ATLAS[0], 4), np.float32)
     atlas[..., :3] = skin * 255
     atlas[..., 3] = 255

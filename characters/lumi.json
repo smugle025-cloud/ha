@@ -1,0 +1,51 @@
+{
+ "name": "lumi",
+ "role": "a grown-up Lightbow",
+ "height": 1.15,
+ "body_from": "ben",
+ "skin": "#8D5524",
+ "hair_from": "zoe",
+ "shirt": {
+  "color": "#f8fafc",
+  "sleeves": "long",
+  "cuff": "#38bdf8",
+  "front": [
+   {
+    "vband": [
+     248,
+     264
+    ],
+    "color": "#38bdf8"
+   },
+   {
+    "star": [
+     380,
+     150,
+     42
+    ],
+    "color": "#38bdf8"
+   },
+   {
+    "buttons": 4,
+    "color": "#0ea5e9"
+   }
+  ],
+  "back": [
+   {
+    "star": [
+     256,
+     240,
+     110
+    ],
+    "color": "#38bdf8"
+   }
+  ]
+ },
+ "pants": {
+  "color": "#e2e8f0",
+  "shoes": "#f8fafc",
+  "sole": "#38bdf8",
+  "belt": "#38bdf8"
+ },
+ "hair_tint": "#e0f2fe"
+}

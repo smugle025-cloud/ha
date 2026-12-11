@@ -632,12 +632,44 @@ def talent_stage(k):
         k.box((0.6, 0.6, 9.4), (x, -3.2, 4.7), "#eab308", rough=0.3, bevel=0.08)
 
 
+def big_sword(k):
+    """Giant black sword (hand item), upright: wrapped handle in the fist, square guard, a wide black blade
+    with a bright silver edge."""
+    k.cyl(0.13, 1.1, (0, 0, 0.55), "#f8fafc", sides=8, rough=0.8, bevel=0.0)          # white wrapped handle
+    for z in (0.2, 0.5, 0.8):
+        k.box((0.3, 0.3, 0.08), (0, 0, z), "#1f2937", rot=(0, 0, 45), bevel=0.01)
+    k.box((0.8, 0.5, 0.16), (0, 0, 1.18), "#eab308", rough=0.3, bevel=0.04)           # gold guard
+    k.box((0.62, 0.14, 3.6), (0, 0, 3.06), "#111827", rough=0.25, bevel=0.03)         # black blade
+    k.box((0.1, 0.16, 3.55), (0.33, 0, 3.04), "#e5e7eb", rough=0.12, bevel=0.01)      # silver edge
+    k.box((0.44, 0.14, 0.44), (0.1, 0, 4.86), "#111827", rot=(0, 45, 0), bevel=0.02)  # pointed tip
+    k.box((0.07, 0.15, 0.4), (0.3, 0, 4.8), "#e5e7eb", rot=(0, 30, 0), bevel=0.0)
+
+
+def light_bow(k):
+    """Glowing bow made of light (hand item), upright: a cyan arc bowing away from the archer, a thin string."""
+    import math as _m
+    n = 14
+    for i in range(n):
+        a0 = -70 + 140 * i / n
+        a1 = -70 + 140 * (i + 1) / n
+        am = _m.radians((a0 + a1) / 2)
+        r = 2.0
+        y, z = r * _m.cos(am) - r * _m.cos(_m.radians(70)), 1.9 + r * _m.sin(am)
+        k.box((0.16, 0.2, r * _m.radians(140 / n) + 0.06), (0, y, z), "#67e8f9", rot=((a0 + a1) / 2, 0, 0),
+              rough=0.2, emit=4.0, bevel=0.03)
+    top = 1.9 + 2.0 * _m.sin(_m.radians(70))
+    bot = 1.9 - 2.0 * _m.sin(_m.radians(70))
+    k.box((0.04, 0.04, top - bot), (0, 0, (top + bot) / 2), "#e0f2fe", emit=3.0, bevel=0.0)   # string
+    k.box((0.26, 0.34, 0.7), (0, 1.32, 1.9), "#0e7490", rough=0.4, bevel=0.05)                # grip
+    k.sphere(0.22, (0, 1.4, 2.5), "#a5f3fc", rough=0.1, emit=6.0)                              # light spark
+
+
 BUILDERS = {name: fn for name, fn in globals().items() if callable(fn) and name in (
     "controller mug knife soda toothbrush ticket remote remote_floor cookie pizza_slice homework homework_desk lamp "
     "lamp_broken mud cookie_jar plates_broken plate_stack tray pizza_box nest night_light console skateboard bike "
     "swing_set bleachers stairs marker pool_noodle oven_mitt mailbag microphone soccer_ball cereal_bowl wedding_arch "
     "rocking_chair shelf_photo sandbox slide jungle_gym exam_bed medical_cabinet maze_door maze_slab door_leaf "
-    "statue_broken puddle fallen_slab map_paper map_stack map_pile pizza_box_open finish_ribbon trophy talent_stage").split()}
+    "statue_broken puddle fallen_slab map_paper map_stack map_pile pizza_box_open finish_ribbon trophy talent_stage big_sword light_bow").split()}
 
 
 def build(name, parent=None):

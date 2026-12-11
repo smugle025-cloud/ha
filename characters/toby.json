@@ -1,0 +1,39 @@
+{
+ "name": "toby",
+ "role": "Toby, Ren's best friend",
+ "height": 1.0,
+ "body_from": "ben",
+ "skin": "#F1C27D",
+ "hair_from": "milo",
+ "shirt": {
+  "color": "#f97316",
+  "sleeves": "short",
+  "cuff": "#ea580c",
+  "front": [
+   {
+    "circle": [
+     256,
+     250,
+     90
+    ],
+    "color": "#fde68a"
+   },
+   {
+    "text": "T",
+    "at": [
+     256,
+     250
+    ],
+    "size": 130,
+    "color": "#ea580c"
+   }
+  ],
+  "back": []
+ },
+ "pants": {
+  "color": "#2563eb",
+  "shoes": "#111827",
+  "sole": "#ffffff"
+ },
+ "hair_tint": "#f6d365"
+}

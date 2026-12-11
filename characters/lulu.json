@@ -1,0 +1,30 @@
+{
+ "name": "lulu",
+ "role": "Lulu, Ren's little sister",
+ "height": 0.85,
+ "body_from": "ben",
+ "skin": "#C68642",
+ "hair_from": "lily",
+ "shirt": {
+  "color": "#f472b6",
+  "sleeves": "short",
+  "cuff": "#ec4899",
+  "front": [
+   {
+    "star": [
+     256,
+     260,
+     100
+    ],
+    "color": "#fde047"
+   }
+  ],
+  "back": []
+ },
+ "pants": {
+  "color": "#a855f7",
+  "shoes": "#f8fafc",
+  "sole": "#ec4899"
+ },
+ "hair_tint": "#1f2340"
+}
