@@ -49,6 +49,7 @@ PROPS = {
     "oven_mitt":    dict(size=(0.9, 0.7, 1.0), hand=True),
     "big_sword":    dict(size=(0.8, 0.5, 5.1), hand=True, grip=(0.0, -0.55, -1.7)),
     "light_bow":    dict(size=(1.6, 0.3, 4.0), hand=True, grip=(0.0, -1.9, -1.7)),
+    "light_arrow":  dict(size=(0.8, 8.0, 1.0)),
     "trophy":       dict(size=(1.3, 0.9, 1.7), hand=True),
     "talent_stage": dict(size=(17.0, 8.0, 9.6)),
     "mailbag":      dict(size=(1.5, 0.6, 1.4), hand=True),

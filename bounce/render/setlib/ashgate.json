@@ -1,0 +1,9 @@
+{
+  "use": "ashgate, anime town, town plaza, gate, choosing day, powers, swords, bows, masks, festival",
+  "look": "day",
+  "surface": "concrete",
+  "ambience": null,
+  "stage": [-20, -12, 20, 8],
+  "lanes": [[-60, -3.0, 60, -3.0], [-60, 3.5, 60, 3.5]],
+  "spots": [[-12, -4, 20], [-10, -6, -40], [12, -4.5, -20], [14, -3.5, 30]]
+}
