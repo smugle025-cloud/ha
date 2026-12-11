@@ -672,13 +672,142 @@ def light_arrow(k):
         k.box((0.5 - i * 0.1, 0.9, 0.5 - i * 0.1), (0, -2.4 - i * 1.0, 0.5), "#a5f3fc", emit=3.0 - i * 0.6, bevel=0.05)
 
 
+# ------------------------------------------------------------------ Saltcrest (pirate harbor) props
+
+def _swirl_fruit(k, x, y, z, r=0.5, body="#7c3aed", swirl="#c4b5fd"):
+    k.sphere(r, (x, y, z), body, rough=0.35)
+    for i, (rx, rz) in enumerate(((90, 0), (90, 60), (90, 120), (0, 0))):      # swirl rings around the fruit
+        k.torus(r * 0.98, r * 0.07, (x, y, z), swirl, rot=(rx, 0, rz), seg=24, ring=6, rough=0.4)
+    for i in range(3):                                                         # little curls on top
+        k.torus(r * 0.22, r * 0.05, (x + (i - 1) * r * 0.35, y, z + r * 0.75), swirl, rot=(90, 0, 0), seg=14, ring=5)
+    k.cyl(r * 0.08, r * 0.5, (x, y, z + r * 1.15), "#5b3a29")
+    k.box((r * 0.7, r * 0.12, r * 0.3), (x + r * 0.35, y, z + r * 1.3), "#22c55e", rot=(0, -25, 0), bevel=0.04)
+
+
+def sea_fruit(k):
+    """The Sea Fruit: a purple fruit covered in swirls (eat it, get a power, never swim again)."""
+    _swirl_fruit(k, 0, 0, 0.55)
+
+
+def fruit_table(k):
+    """A festival table with a red cloth and a basket of swirly Sea Fruits."""
+    k.box((4.2, 2.4, 0.3), (0, 0, 2.6), "#7c4a2c", bevel=0.06)
+    k.box((4.4, 2.6, 0.12), (0, 0, 2.78), "#dc2626", bevel=0.03)
+    k.box((4.4, 0.1, 1.2), (0, 1.3, 2.2), "#dc2626", bevel=0.02)
+    for sx in (-1.8, 1.8):
+        for sy in (-0.9, 0.9):
+            k.box((0.3, 0.3, 2.5), (sx, sy, 1.25), "#5b3a29", bevel=0.05)
+    k.cyl(1.2, 0.6, (0, 0, 3.15), "#a16207", r2=1.4, sides=16)                    # basket
+    for (x, y, c, w) in ((-0.6, 0.2, "#7c3aed", "#c4b5fd"), (0.6, 0.1, "#db2777", "#fbcfe8"),
+                         (0.0, -0.4, "#2563eb", "#bfdbfe"), (0.0, 0.5, "#16a34a", "#bbf7d0")):
+        _swirl_fruit(k, x, y, 3.75, 0.42, c, w)
+
+
+def fireball(k):
+    """A fist of fire (held): layered glowing orange and yellow balls with flame licks."""
+    k.sphere(0.55, (0, 0, 0.6), "#fde047", emit=9.0)
+    k.sphere(0.8, (0, 0, 0.65), "#f97316", emit=5.0, scale=(1, 1, 1.15))
+    for i in range(6):
+        a = i * math.pi / 3
+        k.sphere(0.32, (0.6 * math.cos(a), 0.6 * math.sin(a), 1.0 + 0.15 * (i % 2)), "#ef4444", emit=4.0,
+                 scale=(1, 1, 1.8))
+
+
+def fish(k):
+    """A fat orange fish (points +y) for raining fish."""
+    k.sphere(0.42, (0, 0, 0.45), "#fb923c", scale=(0.7, 1.4, 1.0), rough=0.3)
+    k.box((0.08, 0.6, 0.8), (0, -0.75, 0.45), "#f97316", rot=(0, 0, 0), bevel=0.03)
+    k.sphere(0.08, (0.24, 0.35, 0.58), "#111827")
+    k.sphere(0.08, (-0.24, 0.35, 0.58), "#111827")
+
+
+def bubble(k):
+    """A big soap bubble (radius 1, sitting on z 0): clear with a rainbow rim and a white shine. Scale it up to
+    wrap a person (scale 3)."""
+    ob = k.sphere(1.0, (0, 0, 1.0), "#ffffff")
+    ob.data.materials.clear()
+    ob.data.materials.append(_bubble_mat())
+    k.sphere(0.16, (-0.45, 0.62, 1.55), "#ffffff", scale=(1, 0.5, 1.4), emit=3.0)
+
+
+def _bubble_mat():
+    if "bubble_mat" in bpy.data.materials:
+        return bpy.data.materials["bubble_mat"]
+    m = bpy.data.materials.new("bubble_mat")
+    m.use_nodes = True
+    nt = m.node_tree
+    nt.nodes.clear()
+    out = nt.nodes.new("ShaderNodeOutputMaterial")
+    lw = nt.nodes.new("ShaderNodeLayerWeight")
+    lw.inputs["Blend"].default_value = 0.35
+    ramp = nt.nodes.new("ShaderNodeValToRGB")                                  # rim colour: cyan -> pink
+    ramp.color_ramp.elements[0].color = (0.45, 0.9, 1.0, 1)
+    ramp.color_ramp.elements[1].color = (1.0, 0.55, 0.95, 1)
+    em = nt.nodes.new("ShaderNodeEmission")
+    em.inputs["Strength"].default_value = 2.2
+    tr = nt.nodes.new("ShaderNodeBsdfTransparent")
+    mix = nt.nodes.new("ShaderNodeMixShader")
+    nt.links.new(lw.outputs["Facing"], ramp.inputs[0])
+    nt.links.new(ramp.outputs[0], em.inputs["Color"])
+    nt.links.new(lw.outputs["Facing"], mix.inputs[0])
+    nt.links.new(tr.outputs[0], mix.inputs[1])
+    nt.links.new(em.outputs[0], mix.inputs[2])
+    nt.links.new(mix.outputs[0], out.inputs["Surface"])
+    try:
+        m.surface_render_method = "BLENDED"
+    except Exception:
+        pass
+    m["no_haze"] = True
+    return m
+
+
+def gold_sack(k):
+    """A bag of gold (held): a brown sack, tied, with gold coins spilling from the top."""
+    k.sphere(0.6, (0, 0, 0.6), "#a16207", scale=(1, 1, 1.1), rough=0.8)
+    k.cyl(0.28, 0.25, (0, 0, 1.3), "#854d0e")
+    for i in range(5):
+        a = i * 1.3
+        k.cyl(0.18, 0.06, (0.25 * math.cos(a), 0.25 * math.sin(a), 1.48 + 0.04 * i), "#facc15", rot=(20, 10 * i, 0),
+              emit=0.3, sides=14)
+
+
+def pirate_ship(k):
+    """A big black pirate ship (bow points +y, waterline at z 0): dark hull with a red stripe and gun ports, two
+    masts with black sails, a skull flag on top, a lantern at the stern."""
+    hull, red, wood, sail = "#1c1917", "#991b1b", "#57381f", "#18181b"
+    for i, (w, z) in enumerate(((5.0, -1.6), (7.0, 0.0), (8.4, 1.6), (9.0, 3.0))):  # hull, wider toward the deck
+        k.box((w, 24.0 - 2.0 * (3 - i), 1.6), (0, -1.0, z), hull, bevel=0.2)
+    for sx in (-1, 1):                                                           # bow: narrowing blocks
+        for j in range(4):
+            k.box((9.0 - j * 2.2, 2.0, 6.2 - j * 0.6), (0, 11.0 + j * 2.0, 1.2 + j * 0.45), hull, bevel=0.2)
+        k.box((0.2, 22.0, 0.6), (sx * 4.55, -1.0, 2.4), red, bevel=0.05)          # red stripe
+        for j in range(5):                                                       # gun ports
+            k.box((0.2, 1.0, 0.8), (sx * 4.6, -9.0 + j * 4.0, 1.2), "#0a0a0a", bevel=0.05)
+        k.box((0.4, 22.0, 1.0), (sx * 4.4, -1.0, 4.3), wood, bevel=0.08)           # rails
+    k.box((8.6, 22.0, 0.3), (0, -1.0, 3.9), wood, bevel=0.05)                    # deck
+    k.box((8.6, 5.0, 3.0), (0, -10.0, 5.4), hull, bevel=0.15)                    # stern cabin
+    k.box((1.0, 1.0, 1.2), (0, -12.6, 7.4), "#fbbf24", emit=4.0)                  # stern lantern
+    k.box((0.5, 7.0, 0.5), (0, 17.5, 4.6), wood, rot=(-20, 0, 0))                 # bowsprit
+    for (y, h) in ((4.0, 22.0), (-5.0, 18.0)):                                    # masts and sails
+        k.cyl(0.35, h, (0, y, 4.0 + h / 2), wood, sides=10)
+        for (z, w, d) in ((h * 0.45, 11.0, 5.5), (h * 0.8, 8.0, 4.0)):
+            k.box((w, 0.5, d), (0, y + 0.35, 4.0 + z), sail, bevel=0.15)
+            k.box((w + 1.0, 0.3, 0.3), (0, y, 4.0 + z + d / 2), wood, bevel=0.05)
+    k.box((0.12, 4.0, 2.6), (0, 4.0 + 2.0, 4.0 + 22.0 - 1.4), "#0a0a0a", bevel=0.02)  # skull flag
+    for sx in (-1, 1):
+        k.sphere(0.55, (sx * 0.08, 6.0, 4.0 + 22.0 - 1.1), "#f5f5f4")
+        k.box((0.1, 0.5, 0.4), (sx * 0.1, 6.0, 4.0 + 22.0 - 1.85), "#f5f5f4")
+        k.sphere(0.13, (sx * 0.62, 5.8, 4.0 + 22.0 - 1.0), "#0a0a0a")
+        k.sphere(0.13, (sx * 0.62, 6.2, 4.0 + 22.0 - 1.0), "#0a0a0a")
+
 
 BUILDERS = {name: fn for name, fn in globals().items() if callable(fn) and name in (
     "controller mug knife soda toothbrush ticket remote remote_floor cookie pizza_slice homework homework_desk lamp "
     "lamp_broken mud cookie_jar plates_broken plate_stack tray pizza_box nest night_light console skateboard bike "
     "swing_set bleachers stairs marker pool_noodle oven_mitt mailbag microphone soccer_ball cereal_bowl wedding_arch "
     "rocking_chair shelf_photo sandbox slide jungle_gym exam_bed medical_cabinet maze_door maze_slab door_leaf "
-    "statue_broken puddle fallen_slab map_paper map_stack map_pile pizza_box_open finish_ribbon trophy talent_stage big_sword light_bow light_arrow").split()}
+    "statue_broken puddle fallen_slab map_paper map_stack map_pile pizza_box_open finish_ribbon trophy talent_stage big_sword light_bow light_arrow "
+    "sea_fruit fruit_table fireball fish bubble gold_sack pirate_ship").split()}
 
 
 def build(name, parent=None):

@@ -3,35 +3,52 @@
  "body_from": "ben",
  "role": "Kai, the bubble kid",
  "height": 1.0,
- "skin": "#8D5524",
- "hair_from": "theo",
- "hair_tint": "#24160e",
+ "skin": "#A0662D",
+ "hair_from": "kai",
+ "hair_tint": "#141414",
  "shirt": {
-  "color": "#dc2626",
-  "sleeves": "short",
+  "color": "#0f766e",
+  "sleeves": "long",
+  "cuff": "#facc15",
   "front": [
    {
     "vband": [
-     200,
-     312
+     214,
+     298
     ],
     "color": "#f8fafc"
    },
    {
-    "rect": [
-     150,
-     300,
-     200,
-     330
+    "band": [
+     0,
+     48
     ],
     "color": "#facc15"
    }
   ],
-  "back": []
+  "back": [
+   {
+    "band": [
+     0,
+     48
+    ],
+    "color": "#facc15"
+   },
+   {
+    "text": "K",
+    "at": [
+     256,
+     250
+    ],
+    "size": 220,
+    "color": "#facc15"
+   }
+  ]
  },
  "pants": {
-  "color": "#2563eb",
-  "shoes": "#a16207",
-  "sole": "#3f2a14"
+  "color": "#374151",
+  "shoes": "#111827",
+  "sole": "#facc15",
+  "belt": "#facc15"
  }
 }

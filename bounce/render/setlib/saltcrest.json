@@ -1,0 +1,9 @@
+{
+  "use": "saltcrest, pirate harbor, island town, dock, pier, sea, ships, pirates, sea fruit festival, wanted posters",
+  "look": "day",
+  "surface": "wood",
+  "ambience": null,
+  "stage": [-20, -12, 20, 10],
+  "lanes": [[-60, -3.0, 60, -3.0], [-60, 4.0, 60, 4.0]],
+  "spots": [[-14, -4, 20], [-16, 2, 40], [14, -3, -20], [15, 3, -40]]
+}

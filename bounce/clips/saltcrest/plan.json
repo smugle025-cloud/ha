@@ -1,0 +1,3554 @@
+{
+ "fps": 30,
+ "extras": [
+  "mia",
+  "milo",
+  "lily",
+  "theo",
+  "tess",
+  "nora"
+ ],
+ "cast": {
+  "kaito": "kaito",
+  "kaito_cap": "kaito_cap",
+  "nico": "nico",
+  "bun": "bun",
+  "ironjaw": "ironjaw",
+  "gull": "gull",
+  "barnacle": "barnacle",
+  "mia": "mia",
+  "milo": "milo",
+  "lily": "lily",
+  "theo": "theo",
+  "tess": "tess",
+  "nora": "nora"
+ },
+ "beats": [
+  {
+   "text": "In this town,",
+   "set": "saltcrest",
+   "place": {
+    "bun": [
+     0,
+     0,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "bun",
+     "do": "pose",
+     "pose": "both_arms_up",
+     "at": 0.05,
+     "face": "joy",
+     "keep": true
+    },
+    {
+     "who": "bun",
+     "do": "hop",
+     "at": 0.5
+    }
+   ],
+   "props": [
+    {
+     "prop": "fish",
+     "name": "fish0",
+     "pos": [
+      -2.6203537290810863,
+      -0.2788538735202408,
+      18.0
+     ],
+     "yaw": 133.18385995730853,
+     "scale": 1.4,
+     "path": [
+      [
+       0,
+       -2.6203537290810863,
+       -0.2788538735202408,
+       133.18385995730853,
+       24.0,
+       -70
+      ],
+      [
+       0.0,
+       -2.6203537290810863,
+       -0.2788538735202408,
+       133.18385995730853,
+       18.0,
+       -70
+      ],
+      [
+       0.75,
+       -2.6203537290810863,
+       -0.2788538735202408,
+       133.18385995730853,
+       0.0,
+       -10
+      ]
+     ]
+    },
+    {
+     "prop": "fish",
+     "name": "fish1",
+     "pos": [
+      1.0392003859619443,
+      0.1286015205402702,
+      18.0
+     ],
+     "yaw": 23.59038932633272,
+     "scale": 1.4,
+     "path": [
+      [
+       0,
+       1.0392003859619443,
+       0.1286015205402702,
+       23.59038932633272,
+       24.0,
+       -70
+      ],
+      [
+       0.09,
+       1.0392003859619443,
+       0.1286015205402702,
+       23.59038932633272,
+       18.0,
+       -70
+      ],
+      [
+       0.84,
+       1.0392003859619443,
+       0.1286015205402702,
+       23.59038932633272,
+       0.0,
+       -10
+      ]
+     ]
+    },
+    {
+     "prop": "fish",
+     "name": "fish2",
+     "pos": [
+      -4.868320084451259,
+      1.1873454104823002,
+      18.0
+     ],
+     "yaw": 93.36744515808275,
+     "scale": 1.4,
+     "path": [
+      [
+       0,
+       -4.868320084451259,
+       1.1873454104823002,
+       93.36744515808275,
+       24.0,
+       -70
+      ],
+      [
+       0.18,
+       -4.868320084451259,
+       1.1873454104823002,
+       93.36744515808275,
+       18.0,
+       -70
+      ],
+      [
+       0.9299999999999999,
+       -4.868320084451259,
+       1.1873454104823002,
+       93.36744515808275,
+       0.0,
+       -10
+      ]
+     ]
+    },
+    {
+     "prop": "fish",
+     "name": "fish3",
+     "pos": [
+      -2.6566903895330363,
+      1.9782241775523142,
+      18.0
+     ],
+     "yaw": 169.29486270808127,
+     "scale": 1.4,
+     "path": [
+      [
+       0,
+       -2.6566903895330363,
+       1.9782241775523142,
+       169.29486270808127,
+       24.0,
+       -70
+      ],
+      [
+       0.27,
+       -2.6566903895330363,
+       1.9782241775523142,
+       169.29486270808127,
+       18.0,
+       -70
+      ],
+      [
+       1.02,
+       -2.6566903895330363,
+       1.9782241775523142,
+       169.29486270808127,
+       0.0,
+       -10
+      ]
+     ]
+    },
+    {
+     "prop": "fish",
+     "name": "fish4",
+     "pos": [
+      3.364614512743888,
+      -0.6182339565033255,
+      18.0
+     ],
+     "yaw": 230.0645305958983,
+     "scale": 1.4,
+     "path": [
+      [
+       0,
+       3.364614512743888,
+       -0.6182339565033255,
+       230.0645305958983,
+       24.0,
+       -70
+      ],
+      [
+       0.36,
+       3.364614512743888,
+       -0.6182339565033255,
+       230.0645305958983,
+       18.0,
+       -70
+      ],
+      [
+       1.1099999999999999,
+       3.364614512743888,
+       -0.6182339565033255,
+       230.0645305958983,
+       0.0,
+       -10
+      ]
+     ]
+    },
+    {
+     "prop": "fish",
+     "name": "fish5",
+     "pos": [
+      -3.4938357597647607,
+      0.17430329142594214,
+      18.0
+     ],
+     "yaw": 312.49631057158683,
+     "scale": 1.4,
+     "path": [
+      [
+       0,
+       -3.4938357597647607,
+       0.17430329142594214,
+       312.49631057158683,
+       24.0,
+       -70
+      ],
+      [
+       0.44999999999999996,
+       -3.4938357597647607,
+       0.17430329142594214,
+       312.49631057158683,
+       18.0,
+       -70
+      ],
+      [
+       1.2,
+       -3.4938357597647607,
+       0.17430329142594214,
+       312.49631057158683,
+       0.0,
+       -10
+      ]
+     ]
+    },
+    {
+     "prop": "fish",
+     "name": "fish6",
+     "pos": [
+      0.23181210383301298,
+      0.7062592810074513,
+      18.0
+     ],
+     "yaw": 241.7081311330533,
+     "scale": 1.4,
+     "path": [
+      [
+       0,
+       0.23181210383301298,
+       0.7062592810074513,
+       241.7081311330533,
+       24.0,
+       -70
+      ],
+      [
+       0.54,
+       0.23181210383301298,
+       0.7062592810074513,
+       241.7081311330533,
+       18.0,
+       -70
+      ],
+      [
+       1.29,
+       0.23181210383301298,
+       0.7062592810074513,
+       241.7081311330533,
+       0.0,
+       -10
+      ]
+     ]
+    },
+    {
+     "prop": "fish",
+     "name": "fish7",
+     "pos": [
+      -4.359685617730027,
+      0.7911512314340867,
+      18.0
+     ],
+     "yaw": 212.79584985527433,
+     "scale": 1.4,
+     "path": [
+      [
+       0,
+       -4.359685617730027,
+       0.7911512314340867,
+       212.79584985527433,
+       24.0,
+       -70
+      ],
+      [
+       0.63,
+       -4.359685617730027,
+       0.7911512314340867,
+       212.79584985527433,
+       18.0,
+       -70
+      ],
+      [
+       1.38,
+       -4.359685617730027,
+       0.7911512314340867,
+       212.79584985527433,
+       0.0,
+       -10
+      ]
+     ]
+    },
+    {
+     "prop": "fish",
+     "name": "fish8",
+     "pos": [
+      -1.9873234048428765,
+      -2.84494124265125,
+      18.0
+     ],
+     "yaw": 311.5898053124204,
+     "scale": 1.4,
+     "path": [
+      [
+       0,
+       -1.9873234048428765,
+       -2.84494124265125,
+       311.5898053124204,
+       24.0,
+       -70
+      ],
+      [
+       0.72,
+       -1.9873234048428765,
+       -2.84494124265125,
+       311.5898053124204,
+       18.0,
+       -70
+      ],
+      [
+       1.47,
+       -1.9873234048428765,
+       -2.84494124265125,
+       311.5898053124204,
+       0.0,
+       -10
+      ]
+     ]
+    },
+    {
+     "prop": "fish",
+     "name": "fish9",
+     "pos": [
+      -0.2725091133453317,
+      0.5941196203290153,
+      18.0
+     ],
+     "yaw": 316.3726080919734,
+     "scale": 1.4,
+     "path": [
+      [
+       0,
+       -0.2725091133453317,
+       0.5941196203290153,
+       316.3726080919734,
+       24.0,
+       -70
+      ],
+      [
+       0.8099999999999999,
+       -0.2725091133453317,
+       0.5941196203290153,
+       316.3726080919734,
+       18.0,
+       -70
+      ],
+      [
+       1.56,
+       -0.2725091133453317,
+       0.5941196203290153,
+       316.3726080919734,
+       0.0,
+       -10
+      ]
+     ]
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "sfx": [
+    [
+     "whoosh",
+     0,
+     0.6
+    ]
+   ],
+   "signs": [
+    {
+     "text": "SALTCREST",
+     "over": "bun",
+     "show": 0,
+     "color": "#7dd3fc"
+    }
+   ],
+   "shots": [
+    {
+     "on": "bun",
+     "size": "medium",
+     "height": "chest",
+     "az": 0,
+     "at": 0,
+     "world_az": true
+    }
+   ]
+  },
+  {
+   "text": "on your twelfth birthday, you eat one bite of a Sea Fruit.",
+   "set": "saltcrest",
+   "place": {
+    "nico": [
+     0,
+     -1.5,
+     0
+    ],
+    "mia": [
+     -5,
+     1.5,
+     25
+    ],
+    "theo": [
+     5,
+     1.5,
+     -25
+    ]
+   },
+   "do": [
+    {
+     "who": "nico",
+     "do": "eat",
+     "item": "sea_fruit",
+     "at": "w5",
+     "until": "sea"
+    },
+    {
+     "who": "nico",
+     "do": "hold",
+     "item": "sea_fruit",
+     "at": 0,
+     "until": "eat",
+     "face": "happy"
+    },
+    {
+     "who": "nico",
+     "do": "power",
+     "at": "w11",
+     "color": "#a855f7",
+     "face": "shock",
+     "keep": false,
+     "pose": true
+    },
+    {
+     "who": "mia",
+     "do": "face",
+     "face": "joy",
+     "at": 0
+    },
+    {
+     "who": "theo",
+     "do": "face",
+     "face": "joy",
+     "at": 0
+    }
+   ],
+   "props": [
+    {
+     "prop": "fruit_table",
+     "name": "table",
+     "pos": [
+      0,
+      -4.5,
+      0
+     ],
+     "yaw": 0
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "signs": [
+    {
+     "text": "SEA FRUIT",
+     "over": "nico",
+     "show": "w9",
+     "color": "#a855f7"
+    }
+   ],
+   "shots": [
+    {
+     "on": [
+      "nico",
+      "prop:table"
+     ],
+     "size": "medium",
+     "height": "chest",
+     "az": 0,
+     "at": 0,
+     "world_az": true
+    },
+    {
+     "on": "nico",
+     "size": "close",
+     "height": "chest",
+     "az": 10,
+     "at": "w5",
+     "world_az": true
+    },
+    {
+     "on": "nico",
+     "size": "medium",
+     "height": "ground",
+     "az": -10,
+     "at": "w9",
+     "world_az": true
+    }
+   ]
+  },
+  {
+   "text": "You get a superpower.",
+   "set": "saltcrest",
+   "place": {
+    "nico": [
+     0,
+     0,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "nico",
+     "do": "hold",
+     "item": "fireball",
+     "at": "w3",
+     "face": "joy"
+    },
+    {
+     "who": "nico",
+     "do": "power",
+     "at": "w3",
+     "color": "#f97316",
+     "face": "joy",
+     "keep": false,
+     "pose": false
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "shots": [
+    {
+     "on": "nico",
+     "size": "medium",
+     "height": "chest",
+     "az": -10,
+     "at": 0,
+     "world_az": true
+    },
+    {
+     "on": "nico",
+     "size": "close",
+     "height": "chest",
+     "az": 10,
+     "at": "w3",
+     "world_az": true
+    }
+   ]
+  },
+  {
+   "text": "But you can never swim again.",
+   "set": "saltcrest",
+   "place": {
+    "theo": [
+     0,
+     -11.8,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "theo",
+     "do": "face",
+     "face": "worried",
+     "at": 0
+    },
+    {
+     "who": "theo",
+     "do": "pose",
+     "pose": "hands_on_head",
+     "at": "w3",
+     "face": "shock",
+     "keep": true
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "signs": [
+    {
+     "text": "NO SWIMMING!",
+     "over": "theo",
+     "show": "w3",
+     "color": "#ef4444"
+    }
+   ],
+   "shots": [
+    {
+     "on": "theo",
+     "size": "medium",
+     "height": "high",
+     "az": 0,
+     "at": 0,
+     "world_az": true
+    }
+   ]
+  },
+  {
+   "text": "My cousin Nico got fire fists.",
+   "set": "saltcrest",
+   "place": {
+    "nico": [
+     0,
+     0,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "nico",
+     "do": "hold",
+     "item": "fireball",
+     "at": 0,
+     "face": "smug"
+    },
+    {
+     "who": "nico",
+     "do": "power",
+     "at": "w4",
+     "color": "#f97316",
+     "face": "furious",
+     "keep": false,
+     "pose": false
+    },
+    {
+     "who": "nico",
+     "do": "pose",
+     "pose": "flex_l",
+     "at": "w5",
+     "face": "furious",
+     "keep": true
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "signs": [
+    {
+     "text": "NICO",
+     "over": "nico",
+     "show": 0,
+     "color": "#f97316"
+    }
+   ],
+   "sfx": [
+    [
+     "whoosh",
+     "w4",
+     0.6
+    ]
+   ],
+   "shots": [
+    {
+     "on": "nico",
+     "size": "medium",
+     "height": "chest",
+     "az": 0,
+     "at": 0,
+     "world_az": true
+    },
+    {
+     "on": "nico",
+     "size": "close",
+     "height": "ground",
+     "az": -10,
+     "at": "w4",
+     "world_az": true
+    }
+   ]
+  },
+  {
+   "text": "The baker's kid made it rain fish.",
+   "set": "saltcrest",
+   "place": {
+    "bun": [
+     0,
+     0,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "bun",
+     "do": "pose",
+     "pose": "both_arms_up",
+     "at": "w3",
+     "face": "joy",
+     "keep": true
+    }
+   ],
+   "props": [
+    {
+     "prop": "fish",
+     "name": "fish0",
+     "pos": [
+      -2.1140068220020516,
+      -2.694904956452988,
+      18.0
+     ],
+     "yaw": 234.33641029434736,
+     "scale": 1.4,
+     "path": [
+      [
+       0,
+       -2.1140068220020516,
+       -2.694904956452988,
+       234.33641029434736,
+       24.0,
+       -70
+      ],
+      [
+       "w4+0.00",
+       -2.1140068220020516,
+       -2.694904956452988,
+       234.33641029434736,
+       18.0,
+       -70
+      ],
+      [
+       "w4+0.75",
+       -2.1140068220020516,
+       -2.694904956452988,
+       234.33641029434736,
+       0.0,
+       -10
+      ]
+     ]
+    },
+    {
+     "prop": "fish",
+     "name": "fish1",
+     "pos": [
+      -5.130764559989487,
+      -0.38470797415986446,
+      18.0
+     ],
+     "yaw": 131.64801008853078,
+     "scale": 1.4,
+     "path": [
+      [
+       0,
+       -5.130764559989487,
+       -0.38470797415986446,
+       131.64801008853078,
+       24.0,
+       -70
+      ],
+      [
+       "w4+0.09",
+       -5.130764559989487,
+       -0.38470797415986446,
+       131.64801008853078,
+       18.0,
+       -70
+      ],
+      [
+       "w4+0.84",
+       -5.130764559989487,
+       -0.38470797415986446,
+       131.64801008853078,
+       0.0,
+       -10
+      ]
+     ]
+    },
+    {
+     "prop": "fish",
+     "name": "fish2",
+     "pos": [
+      -5.304012902703518,
+      -0.5553856008634783,
+      18.0
+     ],
+     "yaw": 13.498437039114556,
+     "scale": 1.4,
+     "path": [
+      [
+       0,
+       -5.304012902703518,
+       -0.5553856008634783,
+       13.498437039114556,
+       24.0,
+       -70
+      ],
+      [
+       "w4+0.18",
+       -5.304012902703518,
+       -0.5553856008634783,
+       13.498437039114556,
+       18.0,
+       -70
+      ],
+      [
+       "w4+0.93",
+       -5.304012902703518,
+       -0.5553856008634783,
+       13.498437039114556,
+       0.0,
+       -10
+      ]
+     ]
+    },
+    {
+     "prop": "fish",
+     "name": "fish3",
+     "pos": [
+      -0.7962517960513695,
+      -3.180867458552286,
+      18.0
+     ],
+     "yaw": 32.65668480379142,
+     "scale": 1.4,
+     "path": [
+      [
+       0,
+       -0.7962517960513695,
+       -3.180867458552286,
+       32.65668480379142,
+       24.0,
+       -70
+      ],
+      [
+       "w4+0.27",
+       -0.7962517960513695,
+       -3.180867458552286,
+       32.65668480379142,
+       18.0,
+       -70
+      ],
+      [
+       "w4+1.02",
+       -0.7962517960513695,
+       -3.180867458552286,
+       32.65668480379142,
+       0.0,
+       -10
+      ]
+     ]
+    },
+    {
+     "prop": "fish",
+     "name": "fish4",
+     "pos": [
+      -0.9057697302898324,
+      1.3611127480322285,
+      18.0
+     ],
+     "yaw": 44.568706013872415,
+     "scale": 1.4,
+     "path": [
+      [
+       0,
+       -0.9057697302898324,
+       1.3611127480322285,
+       44.568706013872415,
+       24.0,
+       -70
+      ],
+      [
+       "w4+0.36",
+       -0.9057697302898324,
+       1.3611127480322285,
+       44.568706013872415,
+       18.0,
+       -70
+      ],
+      [
+       "w4+1.11",
+       -0.9057697302898324,
+       1.3611127480322285,
+       44.568706013872415,
+       0.0,
+       -10
+      ]
+     ]
+    },
+    {
+     "prop": "fish",
+     "name": "fish5",
+     "pos": [
+      -3.3211324247158256,
+      0.16459933443353592,
+      18.0
+     ],
+     "yaw": 341.17521928452203,
+     "scale": 1.4,
+     "path": [
+      [
+       0,
+       -3.3211324247158256,
+       0.16459933443353592,
+       341.17521928452203,
+       24.0,
+       -70
+      ],
+      [
+       "w4+0.45",
+       -3.3211324247158256,
+       0.16459933443353592,
+       341.17521928452203,
+       18.0,
+       -70
+      ],
+      [
+       "w4+1.20",
+       -3.3211324247158256,
+       0.16459933443353592,
+       341.17521928452203,
+       0.0,
+       -10
+      ]
+     ]
+    },
+    {
+     "prop": "fish",
+     "name": "fish6",
+     "pos": [
+      0.9252353834099836,
+      -1.2199171520953187,
+      18.0
+     ],
+     "yaw": 351.4518380134512,
+     "scale": 1.4,
+     "path": [
+      [
+       0,
+       0.9252353834099836,
+       -1.2199171520953187,
+       351.4518380134512,
+       24.0,
+       -70
+      ],
+      [
+       "w4+0.54",
+       0.9252353834099836,
+       -1.2199171520953187,
+       351.4518380134512,
+       18.0,
+       -70
+      ],
+      [
+       "w4+1.29",
+       0.9252353834099836,
+       -1.2199171520953187,
+       351.4518380134512,
+       0.0,
+       -10
+      ]
+     ]
+    },
+    {
+     "prop": "fish",
+     "name": "fish7",
+     "pos": [
+      -5.441007832586925,
+      1.550810754292078,
+      18.0
+     ],
+     "yaw": 104.25934307940345,
+     "scale": 1.4,
+     "path": [
+      [
+       0,
+       -5.441007832586925,
+       1.550810754292078,
+       104.25934307940345,
+       24.0,
+       -70
+      ],
+      [
+       "w4+0.63",
+       -5.441007832586925,
+       1.550810754292078,
+       104.25934307940345,
+       18.0,
+       -70
+      ],
+      [
+       "w4+1.38",
+       -5.441007832586925,
+       1.550810754292078,
+       104.25934307940345,
+       0.0,
+       -10
+      ]
+     ]
+    },
+    {
+     "prop": "fish",
+     "name": "fish8",
+     "pos": [
+      -4.26893899971075,
+      -2.8932465715297893,
+      18.0
+     ],
+     "yaw": 111.05345667669637,
+     "scale": 1.4,
+     "path": [
+      [
+       0,
+       -4.26893899971075,
+       -2.8932465715297893,
+       111.05345667669637,
+       24.0,
+       -70
+      ],
+      [
+       "w4+0.72",
+       -4.26893899971075,
+       -2.8932465715297893,
+       111.05345667669637,
+       18.0,
+       -70
+      ],
+      [
+       "w4+1.47",
+       -4.26893899971075,
+       -2.8932465715297893,
+       111.05345667669637,
+       0.0,
+       -10
+      ]
+     ]
+    },
+    {
+     "prop": "fish",
+     "name": "fish9",
+     "pos": [
+      3.7935163094403777,
+      -2.515641720456375,
+      18.0
+     ],
+     "yaw": 209.37605891848784,
+     "scale": 1.4,
+     "path": [
+      [
+       0,
+       3.7935163094403777,
+       -2.515641720456375,
+       209.37605891848784,
+       24.0,
+       -70
+      ],
+      [
+       "w4+0.81",
+       3.7935163094403777,
+       -2.515641720456375,
+       209.37605891848784,
+       18.0,
+       -70
+      ],
+      [
+       "w4+1.56",
+       3.7935163094403777,
+       -2.515641720456375,
+       209.37605891848784,
+       0.0,
+       -10
+      ]
+     ]
+    },
+    {
+     "prop": "fish",
+     "name": "fish10",
+     "pos": [
+      1.6669616271142083,
+      -1.3656147436456125,
+      18.0
+     ],
+     "yaw": 197.1880076554408,
+     "scale": 1.4,
+     "path": [
+      [
+       0,
+       1.6669616271142083,
+       -1.3656147436456125,
+       197.1880076554408,
+       24.0,
+       -70
+      ],
+      [
+       "w4+0.90",
+       1.6669616271142083,
+       -1.3656147436456125,
+       197.1880076554408,
+       18.0,
+       -70
+      ],
+      [
+       "w4+1.65",
+       1.6669616271142083,
+       -1.3656147436456125,
+       197.1880076554408,
+       0.0,
+       -10
+      ]
+     ]
+    },
+    {
+     "prop": "fish",
+     "name": "fish11",
+     "pos": [
+      -5.246532300320123,
+      -3.2423929802026037,
+      18.0
+     ],
+     "yaw": 74.14513661495755,
+     "scale": 1.4,
+     "path": [
+      [
+       0,
+       -5.246532300320123,
+       -3.2423929802026037,
+       74.14513661495755,
+       24.0,
+       -70
+      ],
+      [
+       "w4+0.99",
+       -5.246532300320123,
+       -3.2423929802026037,
+       74.14513661495755,
+       18.0,
+       -70
+      ],
+      [
+       "w4+1.74",
+       -5.246532300320123,
+       -3.2423929802026037,
+       74.14513661495755,
+       0.0,
+       -10
+      ]
+     ]
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "sfx": [
+    [
+     "whoosh",
+     "w4",
+     0.6
+    ]
+   ],
+   "shots": [
+    {
+     "on": "bun",
+     "size": "medium",
+     "height": "chest",
+     "az": 10,
+     "at": 0,
+     "world_az": true
+    },
+    {
+     "on": "bun",
+     "size": "wide",
+     "height": "chest",
+     "az": -10,
+     "at": "w4",
+     "world_az": true
+    }
+   ]
+  },
+  {
+   "text": "Then it was my turn.",
+   "set": "saltcrest",
+   "place": {
+    "kaito": [
+     -7,
+     -1.5,
+     -90
+    ]
+   },
+   "do": [
+    {
+     "who": "kaito",
+     "do": "walk",
+     "to": [
+      0,
+      -1.5
+     ],
+     "at": 0
+    },
+    {
+     "who": "kaito",
+     "do": "turn",
+     "yaw": 0,
+     "at": "w3"
+    }
+   ],
+   "props": [
+    {
+     "prop": "fruit_table",
+     "name": "table",
+     "pos": [
+      0,
+      -4.5,
+      0
+     ],
+     "yaw": 0
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "shots": [
+    {
+     "on": "kaito",
+     "size": "medium",
+     "height": "chest",
+     "az": 35,
+     "at": 0,
+     "follow": true,
+     "world_az": false
+    }
+   ]
+  },
+  {
+   "text": "I'm Kai.",
+   "set": "saltcrest",
+   "place": {
+    "kaito": [
+     0,
+     -1.5,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "kaito",
+     "do": "wave",
+     "at": 0
+    },
+    {
+     "who": "kaito",
+     "do": "face",
+     "face": "happy",
+     "at": 0
+    }
+   ],
+   "props": [
+    {
+     "prop": "fruit_table",
+     "name": "table",
+     "pos": [
+      0,
+      -4.5,
+      0
+     ],
+     "yaw": 0
+    }
+   ],
+   "signs": [
+    {
+     "text": "KAI",
+     "over": "kaito",
+     "show": 0,
+     "color": "#2dd4bf"
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "shots": [
+    {
+     "on": "kaito",
+     "size": "medium",
+     "height": "chest",
+     "az": 0,
+     "at": 0,
+     "world_az": true
+    }
+   ]
+  },
+  {
+   "text": "I took a bite, and blew a bubble.",
+   "set": "saltcrest",
+   "place": {
+    "kaito": [
+     0,
+     -1.5,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "kaito",
+     "do": "eat",
+     "item": "sea_fruit",
+     "at": "w1",
+     "until": "blew"
+    },
+    {
+     "who": "kaito",
+     "do": "power",
+     "at": "w5",
+     "color": "#7dd3fc",
+     "face": "shock",
+     "keep": false,
+     "pose": false
+    }
+   ],
+   "props": [
+    {
+     "prop": "fruit_table",
+     "name": "table",
+     "pos": [
+      0,
+      -4.5,
+      0
+     ],
+     "yaw": 0
+    },
+    {
+     "prop": "bubble",
+     "name": "tiny",
+     "pos": [
+      0.3,
+      -0.4,
+      4.0
+     ],
+     "yaw": 0,
+     "scale": 0.3,
+     "path": [
+      [
+       0,
+       0.3,
+       -0.6,
+       0,
+       -20,
+       0,
+       0.3
+      ],
+      [
+       "w5",
+       0.3,
+       -0.6,
+       0,
+       4.2,
+       0,
+       0.05
+      ],
+      [
+       "w6",
+       0.3,
+       -0.4,
+       0,
+       4.4,
+       0,
+       0.4
+      ],
+      [
+       "w7",
+       0.5,
+       0.2,
+       0,
+       5.4,
+       0,
+       0.45
+      ]
+     ]
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "sfx": [
+    [
+     "ui_pop",
+     "w7",
+     0.6
+    ]
+   ],
+   "shots": [
+    {
+     "on": "kaito",
+     "size": "medium",
+     "height": "chest",
+     "az": 0,
+     "at": 0,
+     "world_az": true
+    },
+    {
+     "on": "kaito",
+     "size": "close",
+     "height": "chest",
+     "az": 10,
+     "at": "w5",
+     "world_az": true
+    }
+   ]
+  },
+  {
+   "text": "One tiny bubble.",
+   "set": "saltcrest",
+   "place": {
+    "kaito": [
+     0,
+     -1.5,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "kaito",
+     "do": "pose",
+     "pose": "shrug",
+     "at": 0,
+     "face": "worried",
+     "keep": true
+    }
+   ],
+   "props": [
+    {
+     "prop": "bubble",
+     "name": "tiny",
+     "pos": [
+      0.5,
+      -0.2,
+      5.4
+     ],
+     "yaw": 0,
+     "scale": 0.5,
+     "path": [
+      [
+       0,
+       0.5,
+       -0.2,
+       0,
+       5.4,
+       0,
+       0.5
+      ],
+      [
+       1.4,
+       0.8,
+       0.4,
+       0,
+       6.2,
+       0,
+       0.5
+      ]
+     ]
+    }
+   ],
+   "signs": [
+    {
+     "text": "TINY",
+     "over": "kaito",
+     "show": "w1",
+     "color": "#7dd3fc"
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "shots": [
+    {
+     "on": "kaito",
+     "size": "close",
+     "height": "chest",
+     "az": -10,
+     "at": 0,
+     "world_az": true
+    }
+   ]
+  },
+  {
+   "text": "That was it.",
+   "set": "saltcrest",
+   "place": {
+    "kaito": [
+     0,
+     -1.5,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "kaito",
+     "do": "pose",
+     "pose": "facepalm",
+     "at": 0,
+     "face": "sad",
+     "keep": true
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "sfx": [
+    [
+     "ui_pop",
+     0.1,
+     0.4
+    ]
+   ],
+   "shots": [
+    {
+     "on": "kaito",
+     "size": "medium",
+     "height": "chest",
+     "az": 10,
+     "at": 0,
+     "world_az": true
+    }
+   ]
+  },
+  {
+   "text": "Everyone laughed.",
+   "set": "saltcrest",
+   "place": {
+    "mia": [
+     -7.5,
+     1,
+     15
+    ],
+    "lily": [
+     -2.6,
+     0,
+     5
+    ],
+    "milo": [
+     2.6,
+     0,
+     -5
+    ],
+    "tess": [
+     7.5,
+     1,
+     -15
+    ]
+   },
+   "do": [
+    {
+     "who": "mia",
+     "do": "face",
+     "face": "joy",
+     "at": 0
+    },
+    {
+     "who": "lily",
+     "do": "face",
+     "face": "joy",
+     "at": 0
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "face": "joy",
+     "at": 0
+    },
+    {
+     "who": "tess",
+     "do": "face",
+     "face": "joy",
+     "at": 0
+    },
+    {
+     "who": "lily",
+     "do": "point",
+     "xy": [
+      0,
+      8
+     ],
+     "at": 0.1
+    },
+    {
+     "who": "milo",
+     "do": "pose",
+     "pose": "both_arms_up",
+     "at": 0.1,
+     "face": "joy"
+    },
+    {
+     "who": "mia",
+     "do": "pose",
+     "pose": "hips",
+     "at": 0.1,
+     "face": "joy"
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "shots": [
+    {
+     "on": [
+      "lily",
+      "milo"
+     ],
+     "size": "medium",
+     "height": "chest",
+     "az": 0,
+     "at": 0,
+     "world_az": true
+    }
+   ]
+  },
+  {
+   "text": "For a whole year, they called me Bubble Boy.",
+   "set": "saltcrest",
+   "place": {
+    "nico": [
+     -2.4,
+     0,
+     20
+    ],
+    "bun": [
+     2.4,
+     0,
+     -20
+    ]
+   },
+   "do": [
+    {
+     "who": "nico",
+     "do": "face",
+     "face": "smug",
+     "at": 0
+    },
+    {
+     "who": "bun",
+     "do": "face",
+     "face": "joy",
+     "at": 0
+    },
+    {
+     "who": "nico",
+     "do": "point",
+     "xy": [
+      0,
+      8
+     ],
+     "at": "w5"
+    },
+    {
+     "who": "bun",
+     "do": "pose",
+     "pose": "both_arms_up",
+     "at": "w7",
+     "face": "joy"
+    }
+   ],
+   "signs": [
+    {
+     "text": "BUBBLE BOY",
+     "over": "nico",
+     "show": "w7",
+     "color": "#7dd3fc"
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "shots": [
+    {
+     "on": [
+      "nico",
+      "bun"
+     ],
+     "size": "medium",
+     "height": "chest",
+     "az": 0,
+     "at": 0,
+     "world_az": true
+    },
+    {
+     "on": "nico",
+     "size": "close",
+     "height": "chest",
+     "az": 10,
+     "at": "w5",
+     "world_az": true
+    }
+   ]
+  },
+  {
+   "text": "Then one morning, a black ship sailed into the harbor.",
+   "set": "saltcrest",
+   "place": {
+    "mia": [
+     -2.4,
+     -3,
+     20
+    ],
+    "lily": [
+     2.4,
+     -3,
+     -20
+    ]
+   },
+   "do": [
+    {
+     "who": "mia",
+     "do": "face",
+     "face": "terror",
+     "at": 0
+    },
+    {
+     "who": "lily",
+     "do": "face",
+     "face": "shock",
+     "at": 0
+    },
+    {
+     "who": "mia",
+     "do": "point",
+     "xy": [
+      -10,
+      -40
+     ],
+     "at": "w6"
+    },
+    {
+     "who": "lily",
+     "do": "pose",
+     "pose": "hands_on_face",
+     "at": "w6",
+     "face": "terror",
+     "keep": true
+    }
+   ],
+   "props": [
+    {
+     "prop": "pirate_ship",
+     "name": "ship",
+     "pos": [
+      -80,
+      -48,
+      -1.4
+     ],
+     "yaw": -90,
+     "path": [
+      [
+       0,
+       -80,
+       -48,
+       -90,
+       -1.4
+      ],
+      [
+       "w9",
+       -6,
+       -40,
+       -90,
+       -1.4
+      ]
+     ]
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "sfx": [
+    [
+     "rise",
+     0,
+     0.5
+    ]
+   ],
+   "shots": [
+    {
+     "on": "prop:ship",
+     "size": "wide",
+     "height": "chest",
+     "az": 0,
+     "at": 0,
+     "world_az": true
+    },
+    {
+     "on": [
+      "mia",
+      "lily"
+     ],
+     "size": "medium",
+     "height": "chest",
+     "az": 0,
+     "at": "w6",
+     "world_az": true
+    }
+   ]
+  },
+  {
+   "text": "Captain Ironjaw, the scariest pirate on the sea.",
+   "set": "saltcrest",
+   "place": {
+    "ironjaw": [
+     -7,
+     0,
+     -90
+    ]
+   },
+   "do": [
+    {
+     "who": "ironjaw",
+     "do": "walk",
+     "to": [
+      0,
+      0
+     ],
+     "at": 0
+    },
+    {
+     "who": "ironjaw",
+     "do": "turn",
+     "yaw": 0,
+     "at": "w3"
+    },
+    {
+     "who": "ironjaw",
+     "do": "pose",
+     "pose": "hips",
+     "at": "w3",
+     "face": "evil",
+     "keep": true
+    }
+   ],
+   "props": [
+    {
+     "prop": "pirate_ship",
+     "name": "ship",
+     "pos": [
+      -6,
+      -40,
+      -1.4
+     ],
+     "yaw": -90
+    }
+   ],
+   "signs": [
+    {
+     "text": "CAPTAIN IRONJAW",
+     "over": "ironjaw",
+     "show": "w2",
+     "color": "#ef4444"
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "sfx": [
+    [
+     "thud",
+     "w2",
+     0.6
+    ]
+   ],
+   "shots": [
+    {
+     "on": "ironjaw",
+     "size": "medium",
+     "height": "chest",
+     "az": 35,
+     "at": 0,
+     "follow": true,
+     "world_az": false
+    },
+    {
+     "on": "ironjaw",
+     "size": "medium",
+     "height": "ground",
+     "az": 0,
+     "at": "w3",
+     "world_az": true
+    }
+   ]
+  },
+  {
+   "text": "His crew stole everyone's gold.",
+   "set": "saltcrest",
+   "place": {
+    "gull": [
+     -2.5,
+     0,
+     15
+    ],
+    "barnacle": [
+     2.5,
+     0,
+     -15
+    ]
+   },
+   "do": [
+    {
+     "who": "gull",
+     "do": "hold",
+     "item": "gold_sack",
+     "at": 0,
+     "face": "evil"
+    },
+    {
+     "who": "barnacle",
+     "do": "hold",
+     "item": "gold_sack",
+     "at": 0,
+     "face": "grin"
+    },
+    {
+     "who": "gull",
+     "do": "hop",
+     "at": "w2"
+    },
+    {
+     "who": "barnacle",
+     "do": "hop",
+     "at": "w4"
+    }
+   ],
+   "props": [
+    {
+     "prop": "pirate_ship",
+     "name": "ship",
+     "pos": [
+      -6,
+      -40,
+      -1.4
+     ],
+     "yaw": -90
+    }
+   ],
+   "signs": [
+    {
+     "text": "GOLD!",
+     "over": "barnacle",
+     "show": "w3",
+     "color": "#facc15"
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "sfx": [
+    [
+     "metal",
+     "w3",
+     0.5
+    ]
+   ],
+   "shots": [
+    {
+     "on": [
+      "gull",
+      "barnacle"
+     ],
+     "size": "medium",
+     "height": "chest",
+     "az": 0,
+     "at": 0,
+     "world_az": true
+    }
+   ]
+  },
+  {
+   "text": "Nico threw a fire punch.",
+   "set": "saltcrest",
+   "place": {
+    "nico": [
+     0,
+     0,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "nico",
+     "do": "hold",
+     "item": "fireball",
+     "at": 0,
+     "face": "furious"
+    },
+    {
+     "who": "nico",
+     "do": "pose",
+     "pose": "point",
+     "at": "w1",
+     "face": "furious",
+     "keep": true
+    },
+    {
+     "who": "nico",
+     "do": "power",
+     "at": "w4",
+     "color": "#f97316",
+     "face": "furious",
+     "keep": false,
+     "pose": false
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "sfx": [
+    [
+     "punch",
+     "w4",
+     0.8
+    ]
+   ],
+   "shots": [
+    {
+     "on": "nico",
+     "size": "medium",
+     "height": "chest",
+     "az": -10,
+     "at": 0,
+     "world_az": true
+    },
+    {
+     "on": "nico",
+     "size": "close",
+     "height": "ground",
+     "az": 10,
+     "at": "w3",
+     "world_az": true
+    }
+   ]
+  },
+  {
+   "text": "Ironjaw grabbed him and threw him off the dock.",
+   "set": "saltcrest",
+   "place": {
+    "ironjaw": [
+     -1.6,
+     -11.0,
+     -60
+    ],
+    "nico": [
+     1.4,
+     -11.6,
+     60
+    ]
+   },
+   "do": [
+    {
+     "who": "ironjaw",
+     "do": "pose",
+     "pose": "hold_forward",
+     "at": "w1",
+     "face": "evil",
+     "keep": true
+    },
+    {
+     "who": "nico",
+     "do": "face",
+     "face": "terror",
+     "at": "w1"
+    },
+    {
+     "who": "nico",
+     "do": "backwards",
+     "at": "w4",
+     "dur": 0.45,
+     "dist": 6.0
+    },
+    {
+     "who": "nico",
+     "do": "sink",
+     "to": 7.0,
+     "at": "w6",
+     "dur": 0.5
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "contacts": [
+    [
+     "ironjaw",
+     "nico",
+     0,
+     "w4"
+    ]
+   ],
+   "sfx": [
+    [
+     "whoosh",
+     "w4",
+     0.7
+    ],
+    [
+     "bodyfall",
+     "w7",
+     0.6
+    ]
+   ],
+   "shots": [
+    {
+     "on": [
+      "ironjaw",
+      "nico"
+     ],
+     "size": "medium",
+     "height": "chest",
+     "az": 0,
+     "at": 0,
+     "world_az": true
+    },
+    {
+     "on": "nico",
+     "size": "medium",
+     "height": "high",
+     "az": 45,
+     "at": "w5",
+     "world_az": true
+    }
+   ]
+  },
+  {
+   "text": "Right into the water.",
+   "set": "saltcrest",
+   "place": {
+    "nico": [
+     0,
+     -18,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "nico",
+     "do": "sink",
+     "to": 4.0,
+     "at": 0,
+     "dur": 0.01
+    },
+    {
+     "who": "nico",
+     "do": "face",
+     "face": "scream",
+     "at": 0
+    },
+    {
+     "who": "nico",
+     "do": "pose",
+     "pose": "both_arms_up",
+     "at": 0,
+     "face": "scream",
+     "keep": true
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "sfx": [
+    [
+     "hit_soft",
+     0,
+     0.7
+    ]
+   ],
+   "shots": [
+    {
+     "on": "nico",
+     "size": "medium",
+     "height": "high",
+     "az": 0,
+     "at": 0,
+     "world_az": true
+    }
+   ]
+  },
+  {
+   "text": "And fruit eaters sink like rocks.",
+   "set": "saltcrest",
+   "place": {
+    "nico": [
+     0,
+     -18,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "nico",
+     "do": "sink",
+     "to": 4.0,
+     "at": 0,
+     "dur": 0.01
+    },
+    {
+     "who": "nico",
+     "do": "face",
+     "face": "terror",
+     "at": 0
+    },
+    {
+     "who": "nico",
+     "do": "pose",
+     "pose": "both_arms_up",
+     "at": 0,
+     "face": "terror",
+     "keep": true
+    },
+    {
+     "who": "nico",
+     "do": "sink",
+     "to": 7.5,
+     "at": "w3",
+     "dur": 0.9
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "signs": [
+    {
+     "text": "SINKING!",
+     "over": "nico",
+     "show": 0,
+     "color": "#ef4444"
+    }
+   ],
+   "shots": [
+    {
+     "on": "nico",
+     "size": "medium",
+     "height": "high",
+     "az": -10,
+     "at": 0,
+     "world_az": true
+    }
+   ]
+  },
+  {
+   "text": "Nobody could jump in.",
+   "set": "saltcrest",
+   "place": {
+    "mia": [
+     -4.6,
+     -11.5,
+     10
+    ],
+    "bun": [
+     0,
+     -11.8,
+     0
+    ],
+    "tess": [
+     4.6,
+     -11.5,
+     -10
+    ]
+   },
+   "do": [
+    {
+     "who": "mia",
+     "do": "face",
+     "face": "worried",
+     "at": 0
+    },
+    {
+     "who": "bun",
+     "do": "face",
+     "face": "cry",
+     "at": 0
+    },
+    {
+     "who": "tess",
+     "do": "face",
+     "face": "worried",
+     "at": 0
+    },
+    {
+     "who": "bun",
+     "do": "pose",
+     "pose": "hands_on_face",
+     "at": 0,
+     "face": "cry",
+     "keep": true
+    },
+    {
+     "who": "mia",
+     "do": "point",
+     "xy": [
+      0,
+      -20
+     ],
+     "at": "w2"
+    }
+   ],
+   "not_shown": {
+    "jump": "nobody jumps: that is the point of the line"
+   },
+   "life": [
+    0,
+    0
+   ],
+   "shots": [
+    {
+     "on": [
+      "mia",
+      "bun",
+      "tess"
+     ],
+     "size": "medium",
+     "height": "high",
+     "az": 0,
+     "at": 0,
+     "world_az": true
+    }
+   ]
+  },
+  {
+   "text": "Nobody could swim.",
+   "set": "saltcrest",
+   "place": {
+    "theo": [
+     0,
+     -11.8,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "theo",
+     "do": "pose",
+     "pose": "hands_on_head",
+     "at": 0,
+     "face": "sob",
+     "keep": true
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "shots": [
+    {
+     "on": "theo",
+     "size": "close",
+     "height": "chest",
+     "az": 10,
+     "at": 0,
+     "world_az": true
+    }
+   ]
+  },
+  {
+   "text": "So I did the only thing I could.",
+   "set": "saltcrest",
+   "place": {
+    "kaito": [
+     -6,
+     -10,
+     -90
+    ]
+   },
+   "do": [
+    {
+     "who": "kaito",
+     "do": "walk",
+     "to": [
+      0,
+      -11.5
+     ],
+     "at": 0
+    },
+    {
+     "who": "kaito",
+     "do": "turn",
+     "yaw": 0,
+     "at": "w5"
+    },
+    {
+     "who": "kaito",
+     "do": "face",
+     "face": "furious",
+     "at": "w4"
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "shots": [
+    {
+     "on": "kaito",
+     "size": "medium",
+     "height": "chest",
+     "az": 35,
+     "at": 0,
+     "follow": true,
+     "world_az": false
+    },
+    {
+     "on": "kaito",
+     "size": "close",
+     "height": "chest",
+     "az": 0,
+     "at": "w5",
+     "world_az": true
+    }
+   ]
+  },
+  {
+   "text": "I blew the biggest bubble of my life.",
+   "set": "saltcrest",
+   "place": {
+    "kaito": [
+     0,
+     -11.5,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "kaito",
+     "do": "power",
+     "at": "w1",
+     "color": "#7dd3fc",
+     "face": "furious",
+     "keep": false,
+     "pose": true
+    },
+    {
+     "who": "kaito",
+     "do": "pose",
+     "pose": "hold_forward",
+     "at": "w3",
+     "face": "furious",
+     "keep": true
+    }
+   ],
+   "props": [
+    {
+     "prop": "bubble",
+     "name": "big",
+     "pos": [
+      0,
+      -12.5,
+      3.0
+     ],
+     "yaw": 0,
+     "scale": 3.4,
+     "path": [
+      [
+       0,
+       0,
+       -12.6,
+       0,
+       3.4,
+       0,
+       0.1
+      ],
+      [
+       "w2",
+       0,
+       -12.6,
+       0,
+       3.4,
+       0,
+       0.1
+      ],
+      [
+       "w4",
+       0,
+       -13.5,
+       0,
+       2.0,
+       0,
+       3.4
+      ],
+      [
+       "w7",
+       0,
+       -17.0,
+       0,
+       1.0,
+       0,
+       3.6
+      ]
+     ]
+    }
+   ],
+   "signs": [
+    {
+     "text": "BIGGEST BUBBLE",
+     "over": "kaito",
+     "show": "w4",
+     "color": "#7dd3fc"
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "sfx": [
+    [
+     "rise",
+     "w2",
+     0.6
+    ]
+   ],
+   "shots": [
+    {
+     "on": "kaito",
+     "size": "medium",
+     "height": "chest",
+     "az": 0,
+     "at": 0,
+     "world_az": true
+    },
+    {
+     "on": "prop:big",
+     "size": "medium",
+     "height": "high",
+     "az": 10,
+     "at": "w4",
+     "world_az": true
+    }
+   ]
+  },
+  {
+   "text": "It sank down, wrapped around Nico, and floated him back up.",
+   "set": "saltcrest",
+   "place": {
+    "nico": [
+     0,
+     -18,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "nico",
+     "do": "sink",
+     "to": 7.5,
+     "at": 0,
+     "dur": 0.01
+    },
+    {
+     "who": "nico",
+     "do": "face",
+     "face": "terror",
+     "at": 0
+    },
+    {
+     "who": "nico",
+     "do": "sink",
+     "to": 0.0,
+     "at": "w7",
+     "dur": 0.8
+    },
+    {
+     "who": "nico",
+     "do": "fly",
+     "h": 2.0,
+     "at": "w9",
+     "dur": 0.6
+    },
+    {
+     "who": "nico",
+     "do": "face",
+     "face": "joy",
+     "at": "w10"
+    }
+   ],
+   "props": [
+    {
+     "prop": "bubble",
+     "name": "big",
+     "pos": [
+      0,
+      -18,
+      1.0
+     ],
+     "yaw": 0,
+     "scale": 3.2,
+     "path": [
+      [
+       0,
+       0,
+       -18,
+       0,
+       1.0,
+       0,
+       3.2
+      ],
+      [
+       "w3",
+       0,
+       -18,
+       0,
+       -8.2,
+       0,
+       3.2
+      ],
+      [
+       "w7",
+       0,
+       -18,
+       0,
+       -8.2,
+       0,
+       3.2
+      ],
+      [
+       "w9",
+       0,
+       -18,
+       0,
+       -0.7,
+       0,
+       3.2
+      ],
+      [
+       "w10",
+       0,
+       -18,
+       0,
+       1.3,
+       0,
+       3.2
+      ]
+     ]
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "sfx": [
+    [
+     "hit_soft",
+     "w2",
+     0.5
+    ],
+    [
+     "ui_pop",
+     "w7",
+     0.6
+    ]
+   ],
+   "shots": [
+    {
+     "on": "prop:big",
+     "size": "wide",
+     "height": "high",
+     "az": 0,
+     "at": 0,
+     "world_az": true
+    },
+    {
+     "on": "prop:big",
+     "size": "medium",
+     "height": "chest",
+     "az": -10,
+     "at": "w7",
+     "world_az": true
+    }
+   ]
+  },
+  {
+   "text": "Then I blew another one, right around Ironjaw.",
+   "set": "saltcrest",
+   "place": {
+    "ironjaw": [
+     0,
+     0,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "ironjaw",
+     "do": "face",
+     "face": "evil",
+     "at": 0
+    },
+    {
+     "who": "ironjaw",
+     "do": "face",
+     "face": "shock",
+     "at": "w6"
+    },
+    {
+     "who": "ironjaw",
+     "do": "fly",
+     "h": 2.5,
+     "at": "w7",
+     "dur": 0.5
+    }
+   ],
+   "props": [
+    {
+     "prop": "bubble",
+     "name": "b_iron",
+     "pos": [
+      0,
+      0,
+      -0.7000000000000002
+     ],
+     "yaw": 0,
+     "scale": 3.2,
+     "path": [
+      [
+       0,
+       0,
+       0.01,
+       0,
+       2.3,
+       0,
+       0.08
+      ],
+      [
+       "w6",
+       0,
+       0.01,
+       0,
+       2.3,
+       0,
+       0.08
+      ],
+      [
+       "w6+0.35",
+       0,
+       0,
+       0,
+       -0.7000000000000002,
+       0,
+       3.2
+      ],
+      [
+       "w7",
+       0,
+       0,
+       0,
+       -0.7000000000000002,
+       0,
+       3.2
+      ],
+      [
+       "w7+0.5",
+       0,
+       0,
+       0,
+       1.7999999999999998,
+       0,
+       3.2
+      ]
+     ]
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "sfx": [
+    [
+     "ui_pop",
+     "w6",
+     0.6
+    ]
+   ],
+   "shots": [
+    {
+     "on": "ironjaw",
+     "size": "medium",
+     "height": "chest",
+     "az": 0,
+     "at": 0,
+     "world_az": true
+    },
+    {
+     "on": "ironjaw",
+     "size": "medium",
+     "height": "ground",
+     "az": 10,
+     "at": "w6",
+     "world_az": true
+    }
+   ]
+  },
+  {
+   "text": "And another.",
+   "set": "saltcrest",
+   "place": {
+    "gull": [
+     0,
+     0,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "gull",
+     "do": "face",
+     "face": "terror",
+     "at": 0
+    },
+    {
+     "who": "gull",
+     "do": "fly",
+     "h": 2.5,
+     "at": 0.35,
+     "dur": 0.4
+    }
+   ],
+   "props": [
+    {
+     "prop": "bubble",
+     "name": "b_gull",
+     "pos": [
+      0,
+      0,
+      -0.7000000000000002
+     ],
+     "yaw": 0,
+     "scale": 3.2,
+     "path": [
+      [
+       0,
+       0,
+       0.01,
+       0,
+       2.3,
+       0,
+       0.08
+      ],
+      [
+       0.0,
+       0,
+       0.01,
+       0,
+       2.3,
+       0,
+       0.08
+      ],
+      [
+       0.35,
+       0,
+       0,
+       0,
+       -0.7000000000000002,
+       0,
+       3.2
+      ],
+      [
+       0.35,
+       0,
+       0,
+       0,
+       -0.7000000000000002,
+       0,
+       3.2
+      ],
+      [
+       0.75,
+       0,
+       0,
+       0,
+       1.7999999999999998,
+       0,
+       3.2
+      ]
+     ]
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "sfx": [
+    [
+     "ui_pop",
+     0.05,
+     0.6
+    ]
+   ],
+   "shots": [
+    {
+     "on": "gull",
+     "size": "medium",
+     "height": "chest",
+     "az": -10,
+     "at": 0,
+     "world_az": true
+    }
+   ]
+  },
+  {
+   "text": "And another.",
+   "set": "saltcrest",
+   "place": {
+    "barnacle": [
+     0,
+     0,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "barnacle",
+     "do": "face",
+     "face": "scream",
+     "at": 0
+    },
+    {
+     "who": "barnacle",
+     "do": "fly",
+     "h": 2.5,
+     "at": 0.35,
+     "dur": 0.4
+    }
+   ],
+   "props": [
+    {
+     "prop": "bubble",
+     "name": "b_barn",
+     "pos": [
+      0,
+      0,
+      -0.7000000000000002
+     ],
+     "yaw": 0,
+     "scale": 3.2,
+     "path": [
+      [
+       0,
+       0,
+       0.01,
+       0,
+       2.3,
+       0,
+       0.08
+      ],
+      [
+       0.0,
+       0,
+       0.01,
+       0,
+       2.3,
+       0,
+       0.08
+      ],
+      [
+       0.35,
+       0,
+       0,
+       0,
+       -0.7000000000000002,
+       0,
+       3.2
+      ],
+      [
+       0.35,
+       0,
+       0,
+       0,
+       -0.7000000000000002,
+       0,
+       3.2
+      ],
+      [
+       0.75,
+       0,
+       0,
+       0,
+       1.7999999999999998,
+       0,
+       3.2
+      ]
+     ]
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "sfx": [
+    [
+     "ui_pop",
+     0.05,
+     0.6
+    ]
+   ],
+   "shots": [
+    {
+     "on": "barnacle",
+     "size": "medium",
+     "height": "chest",
+     "az": 10,
+     "at": 0,
+     "world_az": true
+    }
+   ]
+  },
+  {
+   "text": "The whole pirate crew, floating away over the sea.",
+   "set": "saltcrest",
+   "place": {
+    "gull": [
+     -7,
+     -16,
+     10
+    ],
+    "ironjaw": [
+     0,
+     -18,
+     0
+    ],
+    "barnacle": [
+     7,
+     -16,
+     -10
+    ]
+   },
+   "do": [
+    {
+     "who": "gull",
+     "do": "fly",
+     "h": 5.0,
+     "at": 0,
+     "dur": 0.01
+    },
+    {
+     "who": "ironjaw",
+     "do": "fly",
+     "h": 6.0,
+     "at": 0,
+     "dur": 0.01
+    },
+    {
+     "who": "barnacle",
+     "do": "fly",
+     "h": 7.0,
+     "at": 0,
+     "dur": 0.01
+    },
+    {
+     "who": "gull",
+     "do": "fly",
+     "h": 13.0,
+     "at": 0.05,
+     "dur": 2.5
+    },
+    {
+     "who": "ironjaw",
+     "do": "fly",
+     "h": 15.0,
+     "at": 0.05,
+     "dur": 2.5
+    },
+    {
+     "who": "barnacle",
+     "do": "fly",
+     "h": 17.0,
+     "at": 0.05,
+     "dur": 2.5
+    },
+    {
+     "who": "gull",
+     "do": "backwards",
+     "at": 0.05,
+     "dur": 2.5,
+     "dist": 14
+    },
+    {
+     "who": "ironjaw",
+     "do": "backwards",
+     "at": 0.05,
+     "dur": 2.5,
+     "dist": 14
+    },
+    {
+     "who": "barnacle",
+     "do": "backwards",
+     "at": 0.05,
+     "dur": 2.5,
+     "dist": 14
+    },
+    {
+     "who": "ironjaw",
+     "do": "face",
+     "face": "cry",
+     "at": 0
+    },
+    {
+     "who": "gull",
+     "do": "face",
+     "face": "terror",
+     "at": 0
+    },
+    {
+     "who": "barnacle",
+     "do": "face",
+     "face": "scream",
+     "at": 0
+    },
+    {
+     "who": "ironjaw",
+     "do": "pose",
+     "pose": "both_arms_up",
+     "at": 0.1,
+     "face": "cry",
+     "keep": true
+    }
+   ],
+   "props": [
+    {
+     "prop": "bubble",
+     "name": "b_gull",
+     "pos": [
+      -7,
+      -16,
+      4.3
+     ],
+     "yaw": 0,
+     "scale": 3.2,
+     "path": [
+      [
+       0,
+       -7,
+       -16,
+       0,
+       4.3,
+       0,
+       3.2
+      ],
+      [
+       2.6,
+       -7,
+       -30,
+       0,
+       12.3,
+       0,
+       3.2
+      ]
+     ]
+    },
+    {
+     "prop": "bubble",
+     "name": "b_ironjaw",
+     "pos": [
+      0,
+      -18,
+      5.3
+     ],
+     "yaw": 0,
+     "scale": 3.2,
+     "path": [
+      [
+       0,
+       0,
+       -18,
+       0,
+       5.3,
+       0,
+       3.2
+      ],
+      [
+       2.6,
+       0,
+       -32,
+       0,
+       14.3,
+       0,
+       3.2
+      ]
+     ]
+    },
+    {
+     "prop": "bubble",
+     "name": "b_barnacle",
+     "pos": [
+      7,
+      -16,
+      6.3
+     ],
+     "yaw": 0,
+     "scale": 3.2,
+     "path": [
+      [
+       0,
+       7,
+       -16,
+       0,
+       6.3,
+       0,
+       3.2
+      ],
+      [
+       2.6,
+       7,
+       -30,
+       0,
+       16.3,
+       0,
+       3.2
+      ]
+     ]
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "sfx": [
+    [
+     "whoosh",
+     0,
+     0.5
+    ]
+   ],
+   "shots": [
+    {
+     "on": [
+      "gull",
+      "ironjaw",
+      "barnacle"
+     ],
+     "size": "wide",
+     "height": "chest",
+     "az": 0,
+     "at": 0,
+     "follow": true,
+     "world_az": true
+    }
+   ]
+  },
+  {
+   "text": "Now nobody calls me Bubble Boy.",
+   "set": "saltcrest",
+   "place": {
+    "kaito_cap": [
+     0,
+     0,
+     0
+    ],
+    "mia": [
+     -6,
+     2,
+     20
+    ],
+    "lily": [
+     -3.4,
+     -2.5,
+     10
+    ],
+    "milo": [
+     3.4,
+     -2.5,
+     -10
+    ],
+    "tess": [
+     6,
+     2,
+     -20
+    ]
+   },
+   "do": [
+    {
+     "who": "kaito_cap",
+     "do": "face",
+     "face": "smug",
+     "at": 0
+    },
+    {
+     "who": "mia",
+     "do": "pose",
+     "pose": "both_arms_up",
+     "at": 0.05,
+     "face": "joy"
+    },
+    {
+     "who": "lily",
+     "do": "pose",
+     "pose": "both_arms_up",
+     "at": 0.05,
+     "face": "joy"
+    },
+    {
+     "who": "milo",
+     "do": "pose",
+     "pose": "both_arms_up",
+     "at": 0.05,
+     "face": "joy"
+    },
+    {
+     "who": "tess",
+     "do": "pose",
+     "pose": "both_arms_up",
+     "at": 0.05,
+     "face": "joy"
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "shots": [
+    {
+     "on": [
+      "lily",
+      "kaito_cap",
+      "milo"
+     ],
+     "size": "wide",
+     "height": "chest",
+     "az": 0,
+     "at": 0,
+     "world_az": true
+    },
+    {
+     "on": "kaito_cap",
+     "size": "medium",
+     "height": "chest",
+     "az": 10,
+     "at": "w3",
+     "world_az": true
+    }
+   ]
+  },
+  {
+   "text": "They call me Captain Kai.",
+   "set": "saltcrest",
+   "place": {
+    "kaito_cap": [
+     0,
+     0,
+     0
+    ],
+    "bun": [
+     -3,
+     2,
+     20
+    ],
+    "theo": [
+     3,
+     2,
+     -20
+    ]
+   },
+   "do": [
+    {
+     "who": "kaito_cap",
+     "do": "pose",
+     "pose": "hips",
+     "at": 0,
+     "face": "smug",
+     "keep": true
+    },
+    {
+     "who": "bun",
+     "do": "pose",
+     "pose": "both_arms_up",
+     "at": 0.05,
+     "face": "joy"
+    },
+    {
+     "who": "theo",
+     "do": "pose",
+     "pose": "both_arms_up",
+     "at": 0.05,
+     "face": "joy"
+    }
+   ],
+   "signs": [
+    {
+     "text": "CAPTAIN KAI",
+     "over": "kaito_cap",
+     "show": "w3",
+     "color": "#2dd4bf"
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "sfx": [
+    [
+     "ding",
+     "w3",
+     0.5
+    ]
+   ],
+   "shots": [
+    {
+     "on": "kaito_cap",
+     "size": "medium",
+     "height": "ground",
+     "az": 0,
+     "at": 0,
+     "world_az": true
+    }
+   ]
+  },
+  {
+   "text": "And Nico still can't swim.",
+   "set": "saltcrest",
+   "place": {
+    "nico": [
+     0,
+     0,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "nico",
+     "do": "pose",
+     "pose": "shrug",
+     "at": 0,
+     "face": "sad",
+     "keep": true
+    }
+   ],
+   "signs": [
+    {
+     "text": "STILL CAN'T SWIM",
+     "over": "nico",
+     "show": "w3",
+     "color": "#f97316"
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "shots": [
+    {
+     "on": "nico",
+     "size": "medium",
+     "height": "chest",
+     "az": -10,
+     "at": 0,
+     "world_az": true
+    }
+   ]
+  },
+  {
+   "text": "Neither can I.",
+   "set": "saltcrest",
+   "place": {
+    "kaito_cap": [
+     0,
+     0,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "kaito_cap",
+     "do": "pose",
+     "pose": "shrug",
+     "at": 0,
+     "face": "smug",
+     "keep": true
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "shots": [
+    {
+     "on": "kaito_cap",
+     "size": "close",
+     "height": "chest",
+     "az": 0,
+     "at": 0,
+     "world_az": true
+    }
+   ]
+  }
+ ]
+}

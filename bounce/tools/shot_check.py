@@ -80,6 +80,9 @@ def _visible_prop(p, t):
     return vis
 
 
+CLEAR_PROPS = ("bubble",)
+
+
 def _prop_boxes(S, t):
     out = []
     for p in S.props:
@@ -89,6 +92,8 @@ def _prop_boxes(S, t):
             if abs(((yaw + 45) % 180) - 45) > 45:          # turned ~90 deg: swap the footprint
                 sx, sy = sy, sx
             if sz < 0.3:                       # flat things on the floor (mud, paper) never block
+                continue
+            if p.get("prop") in CLEAR_PROPS:   # see-through (a soap bubble) never blocks
                 continue
             out.append(((p.get("name") or "prop") + "@(%.0f,%.0f)" % (x, y), [x - sx / 2, y - sy / 2, z], [x + sx / 2, y + sy / 2, z + sz]))
     return out
