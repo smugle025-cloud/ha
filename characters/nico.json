@@ -1,0 +1,46 @@
+{
+ "name": "nico",
+ "body_from": "ben",
+ "role": "Nico, Kai's cousin with fire fists",
+ "height": 1.02,
+ "skin": "#F1C27D",
+ "hair_from": "jax",
+ "hair_tint": "#c2410c",
+ "shirt": {
+  "color": "#f97316",
+  "sleeves": "short",
+  "cuff": "#b91c1c",
+  "front": [
+   {
+    "band": [
+     380,
+     512
+    ],
+    "color": "#b91c1c"
+   },
+   {
+    "star": [
+     256,
+     220,
+     90
+    ],
+    "color": "#fde047"
+   }
+  ],
+  "back": [
+   {
+    "star": [
+     256,
+     240,
+     110
+    ],
+    "color": "#fde047"
+   }
+  ]
+ },
+ "pants": {
+  "color": "#1f2937",
+  "shoes": "#111827",
+  "sole": "#f97316"
+ }
+}

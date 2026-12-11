@@ -1,0 +1,115 @@
+{
+ "name": "barnacle",
+ "body_from": "ben",
+ "role": "a big pirate crewman",
+ "height": 1.18,
+ "skin": "#E0AC86",
+ "hair_from": "bald",
+ "shirt": {
+  "color": "#f8fafc",
+  "sleeves": "short",
+  "front": [
+   {
+    "band": [
+     30,
+     52
+    ],
+    "color": "#b91c1c"
+   },
+   {
+    "band": [
+     110,
+     132
+    ],
+    "color": "#b91c1c"
+   },
+   {
+    "band": [
+     190,
+     212
+    ],
+    "color": "#b91c1c"
+   },
+   {
+    "band": [
+     271,
+     293
+    ],
+    "color": "#b91c1c"
+   },
+   {
+    "band": [
+     351,
+     373
+    ],
+    "color": "#b91c1c"
+   },
+   {
+    "band": [
+     431,
+     453
+    ],
+    "color": "#b91c1c"
+   }
+  ],
+  "back": [
+   {
+    "band": [
+     30,
+     52
+    ],
+    "color": "#b91c1c"
+   },
+   {
+    "band": [
+     110,
+     132
+    ],
+    "color": "#b91c1c"
+   },
+   {
+    "band": [
+     190,
+     212
+    ],
+    "color": "#b91c1c"
+   },
+   {
+    "band": [
+     271,
+     293
+    ],
+    "color": "#b91c1c"
+   },
+   {
+    "band": [
+     351,
+     373
+    ],
+    "color": "#b91c1c"
+   },
+   {
+    "band": [
+     431,
+     453
+    ],
+    "color": "#b91c1c"
+   }
+  ]
+ },
+ "pants": {
+  "color": "#1f2937",
+  "shoes": "#111827",
+  "belt": "#3f2a14"
+ },
+ "gear": [
+  {
+   "kind": "bandana",
+   "hat": "#111827"
+  },
+  {
+   "kind": "patch",
+   "patch": "#0a0a0a"
+  }
+ ]
+}

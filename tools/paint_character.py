@@ -324,6 +324,56 @@ def mask_accessory(out, m):
     return dict(id=1, name="Accessory (BoneMask)", part="Head", texture="acc_mask.png", tint=[1.0, 1.0, 1.0],
                 verts=verts, normals=normals, uvs=uvs, faces=faces)
 
+GEAR = {   # head-local boxes (center, size, color key); the head spans about -0.6..0.6, its front is -z, up is +y
+    "tricorn": [((0, 0.66, 0), (1.95, 0.09, 1.95), "hat"), ((0, 0.92, 0.05), (1.28, 0.5, 1.28), "hat"),
+                ((0, 0.86, -0.97), (1.95, 0.42, 0.09), "hat"), ((-0.97, 0.86, 0), (0.09, 0.42, 1.95), "hat"),
+                ((0.97, 0.86, 0), (0.09, 0.42, 1.95), "hat"), ((0, 1.08, -1.02), (1.97, 0.07, 0.04), "trim"),
+                ((0, 0.86, -1.03), (0.3, 0.26, 0.03), "badge")],
+    "bandana": [((0, 0.38, 0), (1.28, 0.34, 1.28), "hat"), ((0, 0.5, 0), (1.22, 0.24, 1.22), "hat"),
+                ((0, 0.3, 0.72), (0.3, 0.3, 0.2), "hat"), ((0.1, 0.05, 0.78), (0.22, 0.42, 0.08), "hat")],
+    "patch": [((0.19, 0.05, -0.645), (0.33, 0.3, 0.05), "patch"), ((0, 0.3, -0.625), (1.24, 0.05, 0.03), "patch"),
+              ((-0.625, 0.3, 0), (0.03, 0.05, 1.24), "patch"), ((0.625, 0.3, 0), (0.03, 0.05, 1.24), "patch")],
+    "ironjaw": [((0, -0.4, -0.66), (1.0, 0.34, 0.1), "metal"), ((-0.55, -0.32, -0.3), (0.1, 0.3, 0.7), "metal"),
+                ((0.55, -0.32, -0.3), (0.1, 0.3, 0.7), "metal"), ((0, -0.4, -0.72), (0.9, 0.05, 0.02), "trim")]
+    + [((-0.36 + 0.12 * k, -0.4, -0.72), (0.05, 0.22, 0.02), "trim") for k in range(7)],
+}
+
+
+def gear_accessory(out, kind, colors, aid):
+    """A head accessory from GEAR[kind] boxes, painted with colors {key: "#hex"} (a palette texture)."""
+    boxes = GEAR[kind]
+    keys = sorted({b[2] for b in boxes})
+    im = Image.new("RGBA", (16 * len(keys), 16), (255, 255, 255, 255))
+    d = ImageDraw.Draw(im)
+    for i, k in enumerate(keys):
+        d.rectangle([16 * i, 0, 16 * i + 15, 15], fill=rgb(colors.get(k, "#222222")))
+    verts, normals, uvs, faces = [], [], [], []
+    for (c, sz, key) in boxes:
+        u = (keys.index(key) + 0.5) / len(keys)
+        hx, hy, hz = sz[0] / 2, sz[1] / 2, sz[2] / 2
+        for ax in range(3):
+            for sgn in (-1, 1):
+                n = [0.0, 0.0, 0.0]
+                n[ax] = float(sgn)
+                a1, a2 = [i for i in range(3) if i != ax]
+                k0 = len(verts)
+                quad = ((-1, -1), (1, -1), (1, 1), (-1, 1))
+                for (p, q) in quad:
+                    v = [0.0, 0.0, 0.0]
+                    v[ax] = sgn
+                    v[a1], v[a2] = p, q
+                    verts.append([c[0] + v[0] * hx, c[1] + v[1] * hy, c[2] + v[2] * hz])
+                    normals.append(n)
+                    uvs.append([u, 0.5])
+                if sgn > 0:
+                    faces += [[k0, k0 + 1, k0 + 2], [k0, k0 + 2, k0 + 3]]
+                else:
+                    faces += [[k0, k0 + 2, k0 + 1], [k0, k0 + 3, k0 + 2]]
+    fn = "acc_%s.png" % kind
+    im.save(os.path.join(out, fn))
+    return dict(id=aid, name="Accessory (%s)" % kind, part="Head", texture=fn, tint=[1.0, 1.0, 1.0],
+                verts=verts, normals=normals, uvs=uvs, faces=faces)
+
 
 def make(spec_path):
     spec = json.load(open(spec_path, encoding="utf8"))
@@ -357,6 +407,8 @@ def make(spec_path):
             acc["tint"] = t
     if spec.get("mask"):
         av["accessories"] = list(av["accessories"]) + [mask_accessory(out, spec["mask"])]
+    for g in spec.get("gear", []):                       # [{"kind": "tricorn", "hat": "#111", "trim": "#e0b43a"}]
+        av["accessories"] = list(av["accessories"]) + [gear_accessory(out, g["kind"], g, 20 + len(av["accessories"]))]
     atlas = np.zeros((ATLAS[1], ATLAS[0], 4), np.float32)
     atlas[..., :3] = skin * 255
     atlas[..., 3] = 255

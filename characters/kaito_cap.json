@@ -1,0 +1,45 @@
+{
+ "name": "kaito_cap",
+ "body_from": "ben",
+ "role": "Captain Kai",
+ "height": 1.0,
+ "skin": "#8D5524",
+ "hair_from": "theo",
+ "hair_tint": "#24160e",
+ "shirt": {
+  "color": "#dc2626",
+  "sleeves": "short",
+  "front": [
+   {
+    "vband": [
+     200,
+     312
+    ],
+    "color": "#f8fafc"
+   },
+   {
+    "rect": [
+     150,
+     300,
+     200,
+     330
+    ],
+    "color": "#facc15"
+   }
+  ],
+  "back": []
+ },
+ "pants": {
+  "color": "#2563eb",
+  "shoes": "#a16207",
+  "sole": "#3f2a14"
+ },
+ "gear": [
+  {
+   "kind": "tricorn",
+   "hat": "#1e3a8a",
+   "trim": "#facc15",
+   "badge": "#7dd3fc"
+  }
+ ]
+}

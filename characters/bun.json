@@ -1,0 +1,37 @@
+{
+ "name": "bun",
+ "body_from": "ben",
+ "role": "the baker's kid",
+ "height": 0.88,
+ "skin": "#E0AC86",
+ "hair_from": "milo",
+ "hair_tint": "#7c4a1e",
+ "shirt": {
+  "color": "#fde68a",
+  "sleeves": "short",
+  "front": [
+   {
+    "rect": [
+     150,
+     120,
+     362,
+     512
+    ],
+    "color": "#f8fafc"
+   },
+   {
+    "circle": [
+     256,
+     300,
+     40
+    ],
+    "color": "#f59e0b"
+   }
+  ],
+  "back": []
+ },
+ "pants": {
+  "color": "#92400e",
+  "shoes": "#3f2a14"
+ }
+}

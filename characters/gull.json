@@ -1,0 +1,111 @@
+{
+ "name": "gull",
+ "body_from": "ben",
+ "role": "a pirate crewman",
+ "height": 1.08,
+ "skin": "#C68642",
+ "hair_from": "bald",
+ "shirt": {
+  "color": "#f8fafc",
+  "sleeves": "short",
+  "front": [
+   {
+    "band": [
+     30,
+     52
+    ],
+    "color": "#1e3a8a"
+   },
+   {
+    "band": [
+     110,
+     132
+    ],
+    "color": "#1e3a8a"
+   },
+   {
+    "band": [
+     190,
+     212
+    ],
+    "color": "#1e3a8a"
+   },
+   {
+    "band": [
+     271,
+     293
+    ],
+    "color": "#1e3a8a"
+   },
+   {
+    "band": [
+     351,
+     373
+    ],
+    "color": "#1e3a8a"
+   },
+   {
+    "band": [
+     431,
+     453
+    ],
+    "color": "#1e3a8a"
+   }
+  ],
+  "back": [
+   {
+    "band": [
+     30,
+     52
+    ],
+    "color": "#1e3a8a"
+   },
+   {
+    "band": [
+     110,
+     132
+    ],
+    "color": "#1e3a8a"
+   },
+   {
+    "band": [
+     190,
+     212
+    ],
+    "color": "#1e3a8a"
+   },
+   {
+    "band": [
+     271,
+     293
+    ],
+    "color": "#1e3a8a"
+   },
+   {
+    "band": [
+     351,
+     373
+    ],
+    "color": "#1e3a8a"
+   },
+   {
+    "band": [
+     431,
+     453
+    ],
+    "color": "#1e3a8a"
+   }
+  ]
+ },
+ "pants": {
+  "color": "#57534e",
+  "shoes": "#292524",
+  "belt": "#3f2a14"
+ },
+ "gear": [
+  {
+   "kind": "bandana",
+   "hat": "#dc2626"
+  }
+ ]
+}

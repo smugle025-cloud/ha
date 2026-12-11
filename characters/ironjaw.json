@@ -1,0 +1,63 @@
+{
+ "name": "ironjaw",
+ "body_from": "ben",
+ "role": "Captain Ironjaw, the pirate",
+ "height": 1.32,
+ "skin": "#C9A27E",
+ "hair_from": "gary",
+ "hair_tint": "#111111",
+ "shirt": {
+  "color": "#111827",
+  "sleeves": "long",
+  "cuff": "#e0b43a",
+  "front": [
+   {
+    "vneck": 200,
+    "color": "#7f1d1d"
+   },
+   {
+    "band": [
+     330,
+     380
+    ],
+    "color": "#b91c1c"
+   },
+   {
+    "buttons": 4,
+    "color": "#e0b43a"
+   }
+  ],
+  "back": [
+   {
+    "band": [
+     330,
+     380
+    ],
+    "color": "#b91c1c"
+   }
+  ]
+ },
+ "pants": {
+  "color": "#1f2937",
+  "shoes": "#0b0b0b",
+  "sole": "#3f2a14",
+  "belt": "#3f2a14"
+ },
+ "gear": [
+  {
+   "kind": "tricorn",
+   "hat": "#141414",
+   "trim": "#e0b43a",
+   "badge": "#f5f5f0"
+  },
+  {
+   "kind": "patch",
+   "patch": "#0a0a0a"
+  },
+  {
+   "kind": "ironjaw",
+   "metal": "#9ca3af",
+   "trim": "#4b5563"
+  }
+ ]
+}
