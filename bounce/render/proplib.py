@@ -646,22 +646,23 @@ def big_sword(k):
 
 
 def light_bow(k):
-    """Glowing bow made of light (hand item), upright: a cyan arc bowing away from the archer, a thin string."""
+    """Glowing bow made of light (hand item), upright: a cyan arc that bows out to the side, so it reads face-on
+    from the front, with a thin string; the fist holds the middle of the arc."""
     import math as _m
-    n = 14
+    n, r = 14, 2.0
     for i in range(n):
         a0 = -70 + 140 * i / n
         a1 = -70 + 140 * (i + 1) / n
         am = _m.radians((a0 + a1) / 2)
-        r = 2.0
-        y, z = r * _m.cos(am) - r * _m.cos(_m.radians(70)), 1.9 + r * _m.sin(am)
-        k.box((0.16, 0.2, r * _m.radians(140 / n) + 0.06), (0, y, z), "#67e8f9", rot=((a0 + a1) / 2, 0, 0),
+        x, z = r * (1 - _m.cos(am)), 1.9 + r * _m.sin(am)
+        k.box((0.2, 0.18, r * _m.radians(140 / n) + 0.06), (x, 0, z), "#67e8f9", rot=(0, (a0 + a1) / 2, 0),
               rough=0.2, emit=4.0, bevel=0.03)
-    top = 1.9 + 2.0 * _m.sin(_m.radians(70))
-    bot = 1.9 - 2.0 * _m.sin(_m.radians(70))
-    k.box((0.04, 0.04, top - bot), (0, 0, (top + bot) / 2), "#e0f2fe", emit=3.0, bevel=0.0)   # string
-    k.box((0.26, 0.34, 0.7), (0, 1.32, 1.9), "#0e7490", rough=0.4, bevel=0.05)                # grip
-    k.sphere(0.22, (0, 1.4, 2.5), "#a5f3fc", rough=0.1, emit=6.0)                              # light spark
+    top = 1.9 + r * _m.sin(_m.radians(70))
+    bot = 1.9 - r * _m.sin(_m.radians(70))
+    xs = r * (1 - _m.cos(_m.radians(70)))
+    k.box((0.04, 0.04, top - bot), (xs, 0, (top + bot) / 2), "#e0f2fe", emit=3.0, bevel=0.0)   # string
+    k.box((0.34, 0.26, 0.7), (0, 0, 1.9), "#0e7490", rough=0.4, bevel=0.05)                   # grip
+    k.sphere(0.22, (0.1, 0, 2.6), "#a5f3fc", rough=0.1, emit=6.0)                              # light spark
 
 
 BUILDERS = {name: fn for name, fn in globals().items() if callable(fn) and name in (
