@@ -77,11 +77,13 @@ def LOOKUP(names, at=0):
 # ---- 0-5: the town square, the rule ----------------------------------------------------------------------------
 t = "In this town, the clock tower rings once for every person alive."
 beat(t, SQ, dict(CROWD, me=[0.0, 1.5, 0]),
-     [P("me", "point", 0.05, "shock"), *LOOKUP(CROWD), dict(who="mia", do="point", xy=[0, -30], at="rings")],
+     [dict(who="me", do="shock", at=0.0), *LOOKUP(CROWD, 0.3), dict(who="mia", do="point", xy=[0, -30], at=0.1),
+      dict(who="theo", do="point", xy=[0, -30], at=0.25)],
      props=[TOWER, BELL(4.5)], life=[2, 2], sfx=[["bell", 0, 0.9], ["bell", "w8", 0.7]],
      signs=[SIGN("1 RING = 1 PERSON", "every", [0, -2, 9.5], color="#facc15")],
-     shots=[SH("prop:bell", "medium", "chest", az=0, at=0), SH("prop:tower", "wide", "ground", az=10, at="clock"),
-            SH(["me", "mia", "theo"], "medium", "chest", az=15, at="every")])
+     shots=[SH(["me", "mia", "theo"], "medium", "chest", az=15, at=0),
+            SH(["me", "mia", "mom"], "wide", "ground", az=0, at="rings"),
+            SH(["me", "mia"], "medium", "chest", az=20, at="every")])
 t = "Every night at midnight, three hundred rings."
 beat(t, SQ, dict(CROWD, me=[0.0, 1.5, 0]),
      [*LOOKUP(CROWD), F("me", "worried")],
@@ -138,7 +140,7 @@ beat(t, PO, PORCH, [dict(who="grandpa", do="hold", item="mug", at=0, until="drop
              "path": [[0, MUG_X, MUG_Y, 0, -20, 0, 0.01], ["w1", MUG_X, MUG_Y, 0, 3.4, 0, 1.0],
                       ["w1+0.35", MUG_X, MUG_Y + 0.4, 40, 0.0, 85, 1.0]]}],
      life=[0, 0], sfx=[["thud", "w1+0.35", 0.8]],
-     shots=[SH("grandpa", "close", "chest", az=15, at=0), SH("prop:cup", "close", "ground", az=0, at="w2")])
+     shots=[SH("grandpa", "close", "chest", az=15, at=0), SH(["grandpa", "prop:cup"], "medium", "chest", az=35, at="w2")])
 t = "\"Something came into town tonight,\" he whispered."
 beat(t, PO, PORCH, [F("grandpa", "worried", 0), dict(who="grandpa", do="look", turn=-15, at="came")],
      props=[FAR_TOWER], life=[0, 0],
@@ -180,12 +182,12 @@ beat(t, CR, CPLACE, SIT(0, {"kid": "evil", "me": "worried"}), life=[0, 0],
 t = "Nobody saw him come in."
 beat(t, CR, CPLACE, SIT(0, {"kid": "grin", "mia": "sus", "theo": "sus"}) +
      [P("mia", "shrug", "saw"), P("theo", "shrug", "come"), dict(who="lily", do="look", turn=30, at="him")],
-     life=[0, 0], shots=[SH(["mia", "me", "theo"], "wide", "chest", az=0, at=0)])
+     life=[0, 0], shots=[SH(["mia", "me", "theo"], "medium", "chest", az=0, at=0)])
 t = "The teacher didn't know his name."
 beat(t, CR, dict(CPLACE, teacher=[12.0, -2.0, -70]),
      SIT(0, {"kid": "grin"}) + [P("teacher", "think", 0, "sus"), P("teacher", "shrug", "know")], life=[0, 0],
      signs=[SIGN("???", "his", over="kid", color="#facc15")],
-     shots=[SH("teacher", "medium", "chest", az=-20, at=0), SH(["kid", "teacher"], "wide", "high", az=-60, at="his")])
+     shots=[SH("teacher", "medium", "chest", az=-20, at=0), SH("kid", "medium", "high", az=-25, at="his")])
 t = "But he knew mine."
 beat(t, CR, CPLACE, SIT(0, {"kid": "evil", "me": "terror"}), life=[0, 0],
      shots=[SH("kid", "medium", "high", az=25, at=0), SH("me", "xclose", "chest", az=10, at="mine")])
@@ -209,7 +211,7 @@ beat(t, PO, PORCH, [F("grandpa", "worried", 0), F("me", "worried", 0), dict(who=
 t = "The porch light flickered."
 beat(t, PO, PORCH, [F("grandpa", "worried", 0), F("me", "terror", "flickered")],
      props=[FAR_TOWER, GLOW_FL], life=[0, 0], sfx=[["tick", "w3", 0.6], ["tick", "w3+0.3", 0.6]],
-     shots=[SH("prop:light", "medium", "chest", az=-60, at=0), SH(["me", "grandpa"], "medium", "chest", az=15,
+     shots=[SH("prop:light", "wide", "chest", az=-90, at=0), SH(["me", "grandpa"], "medium", "chest", az=15,
                                                                    at="flickered")])
 for (t, num, az, col, f) in (("Two ninety-nine.", "299", -15, WHITE, "worried"), ("Three hundred.", "300", 15, WHITE,
                              "worried"), ("Three hundred and one.", "301", 0, RED, "terror"),
@@ -223,13 +225,13 @@ for (t, num, az, col, f) in (("Two ninety-nine.", "299", -15, WHITE, "worried"),
 t = "Then, from inside our dark house, I heard Grandpa's voice, counting along."
 EYES = {"prop": "dark_eyes", "name": "eyes", "pos": [-12.1, 6.5, 4.6], "yaw": 90}
 beat(t, PO, {"me": [-0.5, -3.0, 0], "grandpa": [-5.5, -3.5, 10]},
-     [dict(who="me", do="turn", yaw=-60, at="dark"), dict(who="grandpa", do="turn", yaw=-70, at="dark"),
+     [dict(who="me", do="look", turn=-35, at="heard"), dict(who="grandpa", do="look", turn=-35, at="voice"),
       F("me", "terror", "heard"), F("grandpa", "terror", "voice")],
      props=[GLOW_ON, EYES], life=[0, 0],
      signs=[SIGN("\"...302...\"", "counting", [-11.0, 3.0, 9.0], color=PURPLE)],
-     shots=[SH("prop:house", "wide", "chest", az=-70, at=0) if False else SH(["me", "grandpa"], "wide", "chest",
-                                                                               az=-40, at=0),
-            SH("prop:eyes", "medium", "chest", az=-80, at="heard", push=True)])
+     shots=[SH("prop:eyes", "wide", "chest", az=-90, at=0),
+            SH(["me", "grandpa"], "medium", "chest", az=0, at="heard", push=True),
+            SH("prop:eyes", "wide", "chest", az=-90, at="counting", push=True)])
 t = "But Grandpa was standing right next to me."
 beat(t, PO, {"me": [-0.5, -3.0, -10], "grandpa": [-5.0, -3.5, 10]},
      [F("me", "terror", 0), F("grandpa", "terror", 0), dict(who="me", do="look", turn=-30, at="grandpa"),

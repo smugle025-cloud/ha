@@ -62,40 +62,38 @@
    "do": [
     {
      "who": "me",
-     "do": "pose",
-     "pose": "point",
-     "at": 0.05,
-     "face": "shock"
+     "do": "shock",
+     "at": 0.0
     },
     {
      "who": "mia",
      "do": "look",
      "nod": -25,
-     "at": 0
+     "at": 0.3
     },
     {
      "who": "theo",
      "do": "look",
      "nod": -25,
-     "at": 0
+     "at": 0.3
     },
     {
      "who": "lily",
      "do": "look",
      "nod": -25,
-     "at": 0
+     "at": 0.3
     },
     {
      "who": "mom",
      "do": "look",
      "nod": -25,
-     "at": 0
+     "at": 0.3
     },
     {
      "who": "gary",
      "do": "look",
      "nod": -25,
-     "at": 0
+     "at": 0.3
     },
     {
      "who": "mia",
@@ -104,7 +102,16 @@
       0,
       -30
      ],
-     "at": "w6"
+     "at": 0.1
+    },
+    {
+     "who": "theo",
+     "do": "point",
+     "xy": [
+      0,
+      -30
+     ],
+     "at": 0.25
     }
    ],
    "props": [
@@ -242,20 +249,6 @@
    ],
    "shots": [
     {
-     "on": "prop:bell",
-     "size": "medium",
-     "height": "chest",
-     "az": 0,
-     "at": 0
-    },
-    {
-     "on": "prop:tower",
-     "size": "wide",
-     "height": "ground",
-     "az": 10,
-     "at": "w4"
-    },
-    {
      "on": [
       "me",
       "mia",
@@ -264,6 +257,27 @@
      "size": "medium",
      "height": "chest",
      "az": 15,
+     "at": 0
+    },
+    {
+     "on": [
+      "me",
+      "mia",
+      "mom"
+     ],
+     "size": "wide",
+     "height": "ground",
+     "az": 0,
+     "at": "w6"
+    },
+    {
+     "on": [
+      "me",
+      "mia"
+     ],
+     "size": "medium",
+     "height": "chest",
+     "az": 20,
      "at": "w9"
     }
    ]
@@ -1380,10 +1394,13 @@
      "at": 0
     },
     {
-     "on": "prop:cup",
-     "size": "close",
-     "height": "ground",
-     "az": 0,
+     "on": [
+      "grandpa",
+      "prop:cup"
+     ],
+     "size": "medium",
+     "height": "chest",
+     "az": 35,
      "at": "w2"
     }
    ]
@@ -1864,7 +1881,7 @@
       "me",
       "theo"
      ],
-     "size": "wide",
+     "size": "medium",
      "height": "chest",
      "az": 0,
      "at": 0
@@ -1990,13 +2007,10 @@
      "at": 0
     },
     {
-     "on": [
-      "kid",
-      "teacher"
-     ],
-     "size": "wide",
+     "on": "kid",
+     "size": "medium",
      "height": "high",
-     "az": -60,
+     "az": -25,
      "at": "w4"
     }
    ]
@@ -2440,9 +2454,9 @@
    "shots": [
     {
      "on": "prop:light",
-     "size": "medium",
+     "size": "wide",
      "height": "chest",
-     "az": -60,
+     "az": -90,
      "at": 0
     },
     {
@@ -2840,15 +2854,15 @@
    "do": [
     {
      "who": "me",
-     "do": "turn",
-     "yaw": -60,
-     "at": "w4"
+     "do": "look",
+     "turn": -35,
+     "at": "w7"
     },
     {
      "who": "grandpa",
-     "do": "turn",
-     "yaw": -70,
-     "at": "w4"
+     "do": "look",
+     "turn": -35,
+     "at": "w9"
     },
     {
      "who": "me",
@@ -2904,21 +2918,29 @@
    ],
    "shots": [
     {
+     "on": "prop:eyes",
+     "size": "wide",
+     "height": "chest",
+     "az": -90,
+     "at": 0
+    },
+    {
      "on": [
       "me",
       "grandpa"
      ],
-     "size": "wide",
+     "size": "medium",
      "height": "chest",
-     "az": -40,
-     "at": 0
+     "az": 0,
+     "at": "w7",
+     "push": true
     },
     {
      "on": "prop:eyes",
-     "size": "medium",
+     "size": "wide",
      "height": "chest",
-     "az": -80,
-     "at": "w7",
+     "az": -90,
+     "at": "w10",
      "push": true
     }
    ]
