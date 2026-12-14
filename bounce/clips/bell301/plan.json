@@ -2922,7 +2922,8 @@
      "size": "wide",
      "height": "chest",
      "az": -90,
-     "at": 0
+     "at": 0,
+     "world_az": true
     },
     {
      "on": [
@@ -2941,7 +2942,8 @@
      "height": "chest",
      "az": -90,
      "at": "w10",
-     "push": true
+     "push": true,
+     "world_az": true
     }
    ]
   },

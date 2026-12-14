@@ -229,9 +229,9 @@ beat(t, PO, {"me": [-0.5, -3.0, 0], "grandpa": [-5.5, -3.5, 10]},
       F("me", "terror", "heard"), F("grandpa", "terror", "voice")],
      props=[GLOW_ON, EYES], life=[0, 0],
      signs=[SIGN("\"...302...\"", "counting", [-11.0, 3.0, 9.0], color=PURPLE)],
-     shots=[SH("prop:eyes", "wide", "chest", az=-90, at=0),
+     shots=[SH("prop:eyes", "wide", "chest", az=-90, at=0, world_az=True),
             SH(["me", "grandpa"], "medium", "chest", az=0, at="heard", push=True),
-            SH("prop:eyes", "wide", "chest", az=-90, at="counting", push=True)])
+            SH("prop:eyes", "wide", "chest", az=-90, at="counting", push=True, world_az=True)])
 t = "But Grandpa was standing right next to me."
 beat(t, PO, {"me": [-0.5, -3.0, -10], "grandpa": [-5.0, -3.5, 10]},
      [F("me", "terror", 0), F("grandpa", "terror", 0), dict(who="me", do="look", turn=-30, at="grandpa"),
