@@ -2903,23 +2903,25 @@
     0,
     0
    ],
-   "signs": [
+   "frames": [
     {
-     "text": "\"...302...\"",
-     "show": "w10",
-     "color": "#a855f7",
-     "size": 1.0,
+     "name": "house",
      "pos": [
-      -11.0,
-      3.0,
-      9.0
+      -12.4,
+      5.2,
+      5.2
+     ],
+     "size": [
+      1.0,
+      8.0,
+      7.0
      ]
     }
    ],
    "shots": [
     {
-     "on": "prop:eyes",
-     "size": "wide",
+     "on": "prop:house",
+     "size": "medium",
      "height": "chest",
      "az": -90,
      "at": 0,
@@ -2937,8 +2939,8 @@
      "push": true
     },
     {
-     "on": "prop:eyes",
-     "size": "wide",
+     "on": "prop:house",
+     "size": "medium",
      "height": "chest",
      "az": -90,
      "at": "w10",
