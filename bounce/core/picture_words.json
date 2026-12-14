@@ -423,7 +423,8 @@
    "need": [
     "set:driveway",
     "set:bedroom",
-    "set:dining_room"
+    "set:dining_room",
+    "set:porch"
    ]
   },
   {

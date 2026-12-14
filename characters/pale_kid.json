@@ -1,0 +1,40 @@
+{
+ "name": "pale_kid",
+ "body_from": "ben",
+ "role": "the new kid nobody saw come in (pale, smiling)",
+ "height": 1.0,
+ "skin": "#E6E4DE",
+ "hair_from": "theo",
+ "hair_tint": "#0b0b0d",
+ "shirt": {
+  "color": "#1f2328",
+  "sleeves": "long",
+  "cuff": "#111317",
+  "front": [
+   {
+    "band": [
+     0,
+     40
+    ],
+    "color": "#d1d5db"
+   },
+   {
+    "vband": [
+     246,
+     266
+    ],
+    "color": "#111317"
+   }
+  ],
+  "back": []
+ },
+ "pants": {
+  "color": "#111317",
+  "shoes": "#0a0a0a",
+  "sole": "#e5e7eb",
+  "belt": "#0a0a0a"
+ },
+ "hair_drop": [
+  "gv"
+ ]
+}

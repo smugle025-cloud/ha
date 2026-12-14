@@ -801,13 +801,66 @@ def pirate_ship(k):
         k.sphere(0.13, (sx * 0.62, 6.2, 4.0 + 22.0 - 1.0), "#0a0a0a")
 
 
+def clock_tower(k):
+    """A tall, creepy stone clock tower (front faces +y, base on z 0, about 12 x 12 x 54): dark stone shaft, a
+    glowing cream clock face on all four sides (hands at midnight), an open belfry with a bronze bell, a spire."""
+    stone, dark, trim = "#3f3a45", "#26222b", "#57505e"
+    k.box((13.0, 13.0, 3.0), (0, 0, 1.5), dark, bevel=0.2)                       # plinth
+    k.box((11.0, 11.0, 30.0), (0, 0, 18.0), stone, bevel=0.15)                   # shaft
+    for z in (8.0, 18.0, 28.0):                                                  # ledges
+        k.box((11.8, 11.8, 0.6), (0, 0, z), trim, bevel=0.1)
+    for (x, y, rz) in ((0, 5.6, 0), (0, -5.6, 180), (5.6, 0, 90), (-5.6, 0, -90)):
+        k.box((2.0, 0.3, 4.4), (x * 0.99, y * 0.99, 13.0), "#1a1720", rot=(0, 0, rz), bevel=0.05)  # slit window
+        k.box((2.4, 0.4, 4.8), (x * 0.985, y * 0.985, 13.0), trim, rot=(0, 0, rz), bevel=0.05)
+    for (dx, dy, rz) in ((0, 1, 0), (0, -1, 0), (1, 0, 90), (-1, 0, 90)):        # clock faces
+        cx, cy, cz = dx * 5.62, dy * 5.62, 25.0
+        k.cyl(3.7, 0.3, (cx, cy, cz), trim, rot=(90, 0, rz), sides=32)
+        k.cyl(3.3, 0.36, (cx, cy, cz), "#f3e9c6", rot=(90, 0, rz), sides=32, emit=2.2)
+        ox, oy = dx * 0.26, dy * 0.26
+        k.box((0.32 if rz == 0 else 0.1, 0.1 if rz == 0 else 0.32, 2.7), (cx + ox, cy + oy, cz + 1.2), "#111111", rot=(0, 0, 0))
+        k.box((0.42 if rz == 0 else 0.1, 0.1 if rz == 0 else 0.42, 2.0), (cx + ox, cy + oy, cz + 0.85), "#111111", rot=(0, 0, 0))
+        for i in range(12):                                                       # hour marks
+            a = i * math.pi / 6
+            u, v = 2.8 * math.sin(a), 2.8 * math.cos(a)
+            k.box((0.22, 0.22, 0.5 if i % 3 else 0.8), (cx + (u if rz == 0 else 0) + ox, cy + (u if rz != 0 else 0) + oy, cz + v), "#111111")
+    k.box((12.0, 12.0, 0.8), (0, 0, 33.4), trim, bevel=0.1)                      # belfry floor
+    for sx in (-1, 1):                                                           # belfry pillars
+        for sy in (-1, 1):
+            k.box((1.6, 1.6, 8.0), (sx * 4.9, sy * 4.9, 37.8), stone, bevel=0.1)
+    k.box((12.0, 12.0, 1.2), (0, 0, 42.4), trim, bevel=0.1)                      # belfry roof slab
+    k.box((7.0, 0.5, 0.5), (0, 0, 41.6), "#2b2b2b")                              # bell beam
+    k.cyl(8.6, 12.0, (0, 0, 49.0), dark, r2=0.2, sides=4, rot=(0, 0, 45))        # spire
+    k.sphere(0.5, (0, 0, 55.2), "#c9a227", emit=0.5)
+
+
+def tower_bell(k):
+    """The big bronze bell (hangs from its pivot at z 0 down to z -3.6; swing it with path pitch)."""
+    k.box((0.5, 0.5, 0.6), (0, 0, -0.3), "#2b2b2b")
+    k.cyl(1.2, 1.4, (0, 0, -1.2), "#b8862b", r2=1.0, sides=28, rough=0.3)
+    k.cyl(2.0, 2.0, (0, 0, -2.6), "#a7741f", r2=1.2, sides=28, rough=0.3)
+    k.cyl(2.2, 0.3, (0, 0, -3.5), "#c08f34", sides=28, rough=0.3)
+    k.sphere(0.45, (0, 0, -3.5), "#3a2a10")
+
+
+def porch_glow(k):
+    """A porch light bulb's glow (a warm glowing ball, radius 0.6): flicker it with path scale 1 <-> 0.01."""
+    k.sphere(0.45, (0, 0, 0), "#ffd27a", emit=14.0)
+    k.sphere(0.75, (0, 0, 0), "#ffb347", emit=3.0)
+
+
+def dark_eyes(k):
+    """Two small glowing white eyes in the dark (face +y; put them just inside a dark window)."""
+    for sx in (-1, 1):
+        k.box((0.32, 0.08, 0.2), (sx * 0.38, 0, 0), "#f8fafc", emit=9.0, bevel=0.02)
+
+
 BUILDERS = {name: fn for name, fn in globals().items() if callable(fn) and name in (
     "controller mug knife soda toothbrush ticket remote remote_floor cookie pizza_slice homework homework_desk lamp "
     "lamp_broken mud cookie_jar plates_broken plate_stack tray pizza_box nest night_light console skateboard bike "
     "swing_set bleachers stairs marker pool_noodle oven_mitt mailbag microphone soccer_ball cereal_bowl wedding_arch "
     "rocking_chair shelf_photo sandbox slide jungle_gym exam_bed medical_cabinet maze_door maze_slab door_leaf "
     "statue_broken puddle fallen_slab map_paper map_stack map_pile pizza_box_open finish_ribbon trophy talent_stage big_sword light_bow light_arrow "
-    "sea_fruit fruit_table fireball fish bubble gold_sack pirate_ship").split()}
+    "sea_fruit fruit_table fireball fish bubble gold_sack pirate_ship clock_tower tower_bell porch_glow dark_eyes").split()}
 
 
 def build(name, parent=None):

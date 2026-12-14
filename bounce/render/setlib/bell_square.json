@@ -1,0 +1,10 @@
+{
+  "use": "the old town square at midnight under the clock tower (place the clock_tower prop per beat), counting the bells, townspeople gathered at night",
+  "look": "night",
+  "surface": "concrete",
+  "ambience": null,
+  "stage": [-14, -10, 14, 8],
+  "regions": [],
+  "lanes": [[-60, 2.0, 60, 2.0]],
+  "spots": [[-12, -2, 20], [12, -1, -20], [-10, 5, 30], [11, 5, -30]]
+}

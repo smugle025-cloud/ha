@@ -402,6 +402,22 @@ def make(spec_path):
         for acc in av["accessories"]:
             if acc.get("texture"):
                 shutil.copyfile(os.path.join(src, acc["texture"]), os.path.join(out, acc["texture"]))
+    if spec.get("hair_drop"):                            # ["gv"]: drop accessories whose name contains these
+        av["accessories"] = [a for a in av["accessories"]
+                             if not any(k in a.get("name", "") for k in spec["hair_drop"])]
+    if spec.get("hair_grey"):                            # "#d4d4d4": repaint the hair textures grey/white
+        from PIL import Image as PImg
+        g = np.array(rgb(spec["hair_grey"]), float) / 255.0
+        for acc in av["accessories"]:
+            if acc.get("texture"):
+                fp = os.path.join(out, acc["texture"])
+                im = np.asarray(PImg.open(fp).convert("RGBA")).astype(float) / 255.0
+                lum = im[..., :3] @ np.array([0.3, 0.59, 0.11])
+                lo, hi = np.percentile(lum, 2), max(np.percentile(lum, 98), 1e-3)
+                k = np.clip((lum - lo) / max(hi - lo, 1e-3), 0, 1) * 0.45 + 0.55
+                im[..., :3] = np.clip(k[..., None] * g, 0, 1)
+                PImg.fromarray((im * 255).astype(np.uint8)).save(fp)
+                acc["tint"] = [1.0, 1.0, 1.0]
     if spec.get("hair_tint"):
         t = [float(v) / 255 for v in rgb(spec["hair_tint"])]
         for acc in av["accessories"]:

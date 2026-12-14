@@ -11,6 +11,10 @@ def build():
         S.look = os.environ["LOOK"]
     leo = S.actor("leo", avatar="red", x=0.0, y=0.0, yaw=0)
     mia = S.actor("mia", avatar="mia", x=2.5, y=0.5, yaw=-30)
+    for spec in filter(None, os.environ.get("PROPS", "").split(";")):   # PROPS="clock_tower,0,-30,0,1;..."
+        nm, x, y, z, sc = spec.split(",")
+        S.props.append(dict(kind="lib", prop=nm, name=nm, pos=(float(x), float(y), float(z)), yaw=0.0,
+                            scale=float(sc)))
     crowd.walkers(S, 0.0, 1.0, n=5, seed=3)
     crowd.groups(S, 0.0, 1.0, n=3, seed=4)
     angles = (("wide", "chest", 0), ("medium", "chest", 30), ("medium", "chest", 180),

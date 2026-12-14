@@ -1,0 +1,58 @@
+{
+ "name": "grandpa",
+ "body_from": "dad",
+ "role": "Grandpa, counts the midnight bells on the porch",
+ "height": 1.1,
+ "skin": "#E8B48A",
+ "hair_from": "principal",
+ "shirt": {
+  "color": "#7c4a2d",
+  "sleeves": "long",
+  "cuff": "#5a3320",
+  "front": [
+   {
+    "vband": [
+     236,
+     276
+    ],
+    "color": "#e7dcc6"
+   },
+   {
+    "vneck": 150,
+    "color": "#e7dcc6"
+   },
+   {
+    "buttons": 4,
+    "color": "#d6b98a"
+   },
+   {
+    "rect": [
+     80,
+     330,
+     180,
+     420
+    ],
+    "color": "#5a3320",
+    "radius": 10
+   },
+   {
+    "rect": [
+     332,
+     330,
+     432,
+     420
+    ],
+    "color": "#5a3320",
+    "radius": 10
+   }
+  ],
+  "back": []
+ },
+ "pants": {
+  "color": "#4b5563",
+  "shoes": "#3f2a1d",
+  "sole": "#1f1510",
+  "belt": "#2b1d14"
+ },
+ "hair_grey": "#dcdcdc"
+}

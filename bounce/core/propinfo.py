@@ -57,6 +57,10 @@ PROPS = {
     "fish":         dict(size=(0.6, 1.8, 0.9)),
     "bubble":       dict(size=(2.0, 2.0, 2.0)),
     "pirate_ship":  dict(size=(11.0, 38.0, 30.0)),
+    "clock_tower":  dict(size=(13.0, 13.0, 56.0)),
+    "tower_bell":   dict(size=(4.4, 4.4, 3.8)),
+    "porch_glow":   dict(size=(1.5, 1.5, 1.5)),
+    "dark_eyes":    dict(size=(1.2, 0.2, 0.4)),
     "trophy":       dict(size=(1.3, 0.9, 1.7), hand=True),
     "talent_stage": dict(size=(17.0, 8.0, 9.6)),
     "mailbag":      dict(size=(1.5, 0.6, 1.4), hand=True),
@@ -92,6 +96,8 @@ SURFACES = {
     "bedroom": {"desk": (8.7, -0.5, 11.6, 5.3, 3.15), "bed": (-11.4, -8.0, -5.4, 2.0, 2.5)},
     "cafeteria": {"caf_table_l": (-26.0, 3.8, -17.0, 6.2, 3.1), "caf_table_r": (17.0, 3.8, 26.0, 6.2, 3.1)},
     "map_room": {"desk": (-4.0, -4.4, 4.0, -1.6, 3.1)},
+    "classroom": {"desk%d" % (r * 3 + c + 1): (x - 1.5, y + 1.0, x + 1.5, y + 2.8, 2.86)
+                  for r, y in enumerate((1.0, -4.5, -10.0)) for c, x in enumerate((-7.0, 0.0, 7.0))},
 }
 
 
@@ -102,6 +108,8 @@ SEATS = {
     "school_front": {"bench": (30.0, 3.9, 0.0, 1.6)},
     "bedroom": {"bed": (-5.9, -3.0, -90.0, 2.5)},
     "map_room": {"chair": (0.0, -6.4, 0.0, 1.6)},
+    "classroom": {"seat%d" % (r * 3 + c + 1): (x, y, 0.0, 1.55)
+                  for r, y in enumerate((1.0, -4.5, -10.0)) for c, x in enumerate((-7.0, 0.0, 7.0))},
 }
 SWING_SEATS = ((-2.2, 0.0), (2.2, 0.0))       # seat offsets inside a swing_set prop; seat top 1.66
 

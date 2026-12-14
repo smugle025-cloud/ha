@@ -1,0 +1,10 @@
+{
+  "use": "a school classroom: rows of desks and chairs, kids sitting in class, the teacher, someone sitting behind you",
+  "look": "hall",
+  "surface": "tile",
+  "ambience": null,
+  "stage": [-12, -12, 12, 9],
+  "regions": [],
+  "lanes": [],
+  "spots": []
+}
