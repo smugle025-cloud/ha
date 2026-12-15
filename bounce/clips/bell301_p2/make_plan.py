@@ -77,7 +77,7 @@ def LOOKUP(names, at=0):
 PORCH = {"me": [-0.5, -3.0, 0], "grandpa": [-5.5, -3.5, 10]}
 GLOW_ON = {"prop": "porch_glow", "name": "light", "pos": [-11.7, 4.2, 6.0], "yaw": 0}
 EYES = {"prop": "dark_eyes", "name": "eyes", "pos": [-12.1, 6.5, 4.6], "yaw": 90}
-HOUSE = [{"name": "house", "pos": [-12.4, 4.0, 5.0], "size": [1.0, 9.0, 7.0]}]
+HOUSE = [{"name": "house", "pos": [-12.4, 5.0, 4.2], "size": [1.0, 7.0, 6.0]}]
 DOOR_SHUT = {"prop": "door_leaf", "name": "door", "pos": [-12.15, 0.0, 0.0], "yaw": 90}
 THREE = {"a": [-4.5, -3.5, 15], "me": [0.0, -2.8, 0], "b": [4.5, -3.5, -15]}
 SIDE = {"a": [-8.0, -2.5, 15], "b": [-4.0, -3.2, 10], "me": [0.0, -2.0, 0], "kid": [4.0, -6.0, -10]}
@@ -147,7 +147,7 @@ beat(t, PO, THREE, [dict(who="a", do="point", xy=[4.5, -3.5], at=0, face="furiou
      props=[GLOW_ON], life=[0, 0], shots=[SH(["a", "b"], "medium", "chest", az=0, at=0, push=True)])
 t = "I looked at one."
 beat(t, PO, THREE, [dict(who="me", do="look", turn=40, at=0.05), F("me", "sus", 0)], props=[GLOW_ON], life=[0, 0],
-     shots=[SH(["a", "me"], "medium", "chest", az=20, at=0)])
+     shots=[SH(["a", "me"], "medium", "chest", az=0, at=0)])
 t = "Then the other."
 beat(t, PO, THREE, [dict(who="me", do="look", turn=-40, at=0.05), F("me", "sus", 0)], props=[GLOW_ON], life=[0, 0],
      shots=[SH(["me", "b"], "medium", "chest", az=-20, at=0)])
@@ -157,14 +157,14 @@ beat(t, PO, THREE, [F("me", "worried", 0), F("a", "neutral", 0), F("b", "neutral
      shots=[SH(["a", "me", "b"], "wide", "chest", az=0, at=0)])
 t = "Then I saw the new kid."
 beat(t, PO, SIDE, [F("kid", "blank", 0), dict(who="me", do="shock", at="saw")], props=[GLOW_ON], life=[0, 0],
-     shots=[SH(["me", "kid"], "medium", "chest", az=-15, at=0)])
+     shots=[SH("me", "medium", "chest", az=0, at=0), SH("kid", "medium", "chest", az=0, at="new")])
 beat("Pale.", PO, SIDE, [F("kid", "blank", 0)], props=[GLOW_ON], life=[0, 0],
      shots=[SH("kid", "xclose", "chest", az=0, at=0, push=True)])
 beat("Smiling.", PO, SIDE, [F("kid", "evil", 0)], props=[GLOW_ON], life=[0, 0], sfx=[["fall", 0.05, 0.4]],
      shots=[SH("kid", "xclose", "chest", az=12, at=0, push=True)])
 beat("Standing on our porch steps.", PO, SIDE, [F("kid", "evil", 0)], props=[GLOW_ON], life=[0, 0],
      not_shown={"steps": "the porch steps are built into the porch set, right behind him"},
-     shots=[SH("kid", "wide", "chest", az=-20, at=0)])
+     shots=[SH("kid", "medium", "ground", az=0, at=0)])
 t = "He pointed at himself."
 beat(t, PO, SIDE, [dict(who="kid", do="point", xy=[4.0, 4.0], at="pointed", face="evil")], props=[GLOW_ON],
      life=[0, 0], shots=[SH("kid", "medium", "chest", az=0, at=0)])
