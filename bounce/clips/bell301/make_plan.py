@@ -140,7 +140,7 @@ beat(t, PO, PORCH, [dict(who="grandpa", do="hold", item="mug", at=0, until="drop
              "path": [[0, MUG_X, MUG_Y, 0, -20, 0, 0.01], ["w1", MUG_X, MUG_Y, 0, 3.4, 0, 1.0],
                       ["w1+0.35", MUG_X, MUG_Y + 0.4, 40, 0.0, 85, 1.0]]}],
      life=[0, 0], sfx=[["thud", "w1+0.35", 0.8]],
-     shots=[SH("grandpa", "close", "chest", az=15, at=0), SH(["grandpa", "prop:cup"], "medium", "chest", az=35, at="w2")])
+     shots=[SH("grandpa", "close", "chest", az=15, at=0), SH(["grandpa", "prop:cup"], "medium", "chest", az=-30, at="w2")])
 t = "\"Something came into town tonight,\" he whispered."
 beat(t, PO, PORCH, [F("grandpa", "worried", 0), dict(who="grandpa", do="look", turn=-15, at="came")],
      props=[FAR_TOWER], life=[0, 0],
