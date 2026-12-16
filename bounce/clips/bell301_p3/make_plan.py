@@ -106,20 +106,19 @@ beat(t, SQ, dict(CROWD, me=[0.0, 1.5, 0]),
             SH(["me", "mia"], "medium", "chest", az=20, at="every")])
 t = "Last night, there were two Grandpas."
 beat(t, PO, THREE, [F("me", "worried", 0), F("a", "worried", 0), F("b", "worried", 0)], props=[GLOW_ON, FAR_TOWER],
-     life=[0, 0], shots=[SH(["a", "me", "b"], "wide", "chest", az=0, at=0)])
+     life=[0, 0], shots=[SH("a", "close", "chest", az=0, at=0), SH("b", "close", "chest", az=0, at="two")])
 t = "And I had to pick the real one."
 beat(t, PO, THREE, [dict(who="me", do="look", turn=40, at=0.05), dict(who="me", do="look", turn=-40, at="pick"),
                     F("me", "worried", 0)], props=[GLOW_ON], life=[0, 0],
      signs=[SIGN("?", "real", [0, -5.5, 8.5], color="#facc15", size=1.6)],
-     shots=[SH(["a", "me", "b"], "medium", "chest", az=0, at=0, push=True)])
+     shots=[SH("me", "close", "chest", az=0, at=0), SH(["a", "b"], "medium", "chest", az=0, at="real")])
 FLICK = [["w3+%.2f" % (i * 0.09), -11.7, 4.2, 0, 6.0, 0, s] for i, s in
          enumerate((1, 0.01, 1, 0.01, 0.01, 1, 0.01, 1, 0.01, 0.01, 0.01))]
 t = "Then the porch light flickered."
 beat(t, PO, THREE, [F("me", "terror", "flickered")],
      props=[dict(GLOW_ON, path=[[0, -11.7, 4.2, 0, 6.0, 0, 1]] + FLICK)], life=[0, 0],
      sfx=[["tick", "w3", 0.6], ["tick", "w3+0.3", 0.6]],
-     shots=[SH("prop:light", "wide", "chest", az=-90, at=0), SH(["a", "me", "b"], "medium", "chest", az=0,
-                                                                at="flickered")])
+     shots=[SH("prop:light", "wide", "chest", az=-90, at=0), SH("me", "close", "chest", az=0, at="flickered")])
 BX, BY, BYAW = 4.5, -3.5, -15
 EYES_B = {"prop": "dark_eyes", "name": "eyes", "pos": [BX + 0.17, BY + 0.66, 4.95], "yaw": BYAW}
 GLOW_OFF = dict(GLOW_ON, path=[[0, -11.7, 4.2, 0, 6.0, 0, 0.01]])
@@ -130,7 +129,7 @@ beat(t, PO, THREE, [F("b", "evil", 0), F("a", "worried", 0), F("me", "terror", "
                                          ["w5+0.06", EYES_B["pos"][0], EYES_B["pos"][1], BYAW, 4.95, 0, 1]])],
      life=[0, 0], sfx=[["fall", "w5", 0.5]], look="night_out",
      not_shown={"eyes": "the glowing eyes sit on the fake Grandpa's face in the extreme close-up"},
-     shots=[SH(["a", "me", "b"], "medium", "chest", az=0, at=0), SH("b", "xclose", "chest", az=0, at="eyes",
+     shots=[SH("me", "close", "chest", az=0, at=0), SH("b", "xclose", "chest", az=0, at="eyes",
                                                                     push=True)])
 t = "Real Grandpa's eyes don't glow."
 beat(t, PO, THREE, [F("a", "worried", 0), F("b", "evil", 0)], props=[GLOW_ON, EYES_B], life=[0, 0],
@@ -150,12 +149,12 @@ beat(t, PO, {"me": [-2.0, -2.0, 0], "a": [-6.0, -3.0, 15], "kid": [3.0, -5.0, 0]
                                                                                          xy=[9, -4], at="ran")],
      props=[GLOW_ON], life=[0, 0], shots=[SH(["kid", "me"], "medium", "chest", az=0, at=0, follow=True)])
 t = "We chased him all the way to the clock tower."
-beat(t, SQ, {"kid": [-5.0, 4.0, 180], "me": [0.0, 8.0, 180], "grandpa": [5.0, 8.5, 180]},
-     [dict(who="kid", do="run", to=[-5.0, -7.0], at=0), dict(who="me", do="run", to=[0.0, -4.0], at=0.15),
-      dict(who="grandpa", do="run", to=[5.0, -4.5], at=0.3), F("me", "angry", 0)],
-     props=[NEAR_TOWER], life=[0, 0],
-     shots=[SH(["me", "grandpa"], "wide", "chest", az=35, at=0, follow=True),
-            SH("prop:tower", "wide", "ground", az=0, at="clock")])
+beat(t, SQ, {"kid": [-12.0, 3.0, 180], "me": [-4.0, 8.0, 180], "grandpa": [2.5, 9.0, 180]},
+     [dict(who="kid", do="run", to=[-11.0, -7.0], at=0), dict(who="me", do="run", to=[-4.0, -4.0], at=0.15),
+      dict(who="grandpa", do="run", to=[2.5, -4.0], at=0.3), F("me", "angry", 0)],
+     props=[NEAR_TOWER], life=[0, 0], frames=[{"name": "clockface", "pos": [0, -11.4, 26], "size": [9, 1, 14]}],
+     shots=[SH(["me", "grandpa"], "wide", "chest", az=150, at=0, follow=True, world_az=True),
+            SH("prop:clockface", "wide", "chest", az=0, at="clock")])
 t = "Grandpa grabbed the bell rope and pulled it backwards."
 ROPE_PULL = dict(ROPE, path=[[0, 3.4, -11.0, 0, 0.0], ["w2", 3.4, -11.0, 0, 0.0], ["w5", 3.4, -11.0, 0, -1.8],
                              ["w6+0.2", 3.4, -11.0, 0, 0.2], ["w8", 3.4, -11.0, 0, -1.8]])
@@ -165,7 +164,7 @@ beat(t, SQ, {"grandpa": [2.0, -10.0, 0], "me": [-2.5, -7.0, 15]},
      props=[NEAR_TOWER, BELLAT(-18, 2.5), ROPE_PULL], life=[0, 0], sfx=[["bell", "pulled", 0.9]],
      frames=[{"name": "grip", "pos": [3.4, -11.0, 3.2], "size": [1, 1, 3]}],
      shots=[SH(["grandpa", "prop:grip"], "medium", "chest", az=0, at=0),
-            SH("prop:rope", "wide", "chest", az=0, at="pulled"),
+            SH("prop:rope", "medium", "chest", az=0, at="pulled"),
             SH("prop:bell", "wide", "chest", az=0, at="backwards")])
 t = "The bell rang in reverse."
 beat(t, SQ, {"grandpa": [2.0, -10.0, 0], "me": [-2.5, -7.0, 15]}, [P("grandpa", "both_arms_up", 0, "angry", True)],
@@ -208,11 +207,11 @@ beat(t, CR, CPLACE, SITS + [dict(who="me", do="look", turn=60, at="seat"), F("me
 t = "Nobody remembered his name."
 beat(t, CR, dict(CPLACE, teacher=[12.0, -2.0, -70]), SITS + [P("mia", "shrug", "nobody"), P("theo", "shrug", "his"),
                                                             P("teacher", "shrug", "remembered", "sus")],
-     life=[0, 0], shots=[SH(["mia", "me", "theo"], "medium", "chest", az=0, at=0)])
+     life=[0, 0], shots=[SH("mia", "close", "chest", az=0, at=0), SH("teacher", "medium", "chest", az=0, at="remembered")])
 t = "That night, Grandpa and I counted again."
 beat(t, PO, PORCH, [F("grandpa", "neutral", 0), F("me", "neutral", 0), dict(who="grandpa", do="nod", at="counted")],
      props=[FAR_TOWER, GLOW_ON], life=[0, 0], sfx=[["bell", "w4", 0.4]],
-     shots=[SH(["me", "grandpa"], "wide", "chest", az=0, at=0)])
+     shots=[SH(["me", "grandpa"], "medium", "chest", az=0, at=0)])
 for (t, num, az) in (("Two ninety-eight.", "298", -15), ("Two ninety-nine.", "299", 15), ("Three hundred.", "300", 0)):
     beat(t, PO, PORCH, [F("grandpa", "talk", 0), F("me", "worried" if num == "300" else "neutral", 0)],
          props=[FAR_TOWER, GLOW_ON], life=[0, 0], sfx=[["bell", 0, 0.8]],

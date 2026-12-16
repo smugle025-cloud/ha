@@ -357,15 +357,18 @@
    ],
    "shots": [
     {
-     "on": [
-      "a",
-      "me",
-      "b"
-     ],
-     "size": "wide",
+     "on": "a",
+     "size": "close",
      "height": "chest",
      "az": 0,
      "at": 0
+    },
+    {
+     "on": "b",
+     "size": "close",
+     "height": "chest",
+     "az": 0,
+     "at": "w4"
     }
    ]
   },
@@ -440,16 +443,21 @@
    ],
    "shots": [
     {
+     "on": "me",
+     "size": "close",
+     "height": "chest",
+     "az": 0,
+     "at": 0
+    },
+    {
      "on": [
       "a",
-      "me",
       "b"
      ],
      "size": "medium",
      "height": "chest",
      "az": 0,
-     "at": 0,
-     "push": true
+     "at": "w6"
     }
    ]
   },
@@ -628,12 +636,8 @@
      "at": 0
     },
     {
-     "on": [
-      "a",
-      "me",
-      "b"
-     ],
-     "size": "medium",
+     "on": "me",
+     "size": "close",
      "height": "chest",
      "az": 0,
      "at": "w4"
@@ -759,12 +763,8 @@
    },
    "shots": [
     {
-     "on": [
-      "a",
-      "me",
-      "b"
-     ],
-     "size": "medium",
+     "on": "me",
+     "size": "close",
      "height": "chest",
      "az": 0,
      "at": 0
@@ -1095,18 +1095,18 @@
    "set": "bell_square",
    "place": {
     "kid": [
-     -5.0,
-     4.0,
+     -12.0,
+     3.0,
      180
     ],
     "me": [
-     0.0,
+     -4.0,
      8.0,
      180
     ],
     "grandpa": [
-     5.0,
-     8.5,
+     2.5,
+     9.0,
      180
     ]
    },
@@ -1115,7 +1115,7 @@
      "who": "kid",
      "do": "run",
      "to": [
-      -5.0,
+      -11.0,
       -7.0
      ],
      "at": 0
@@ -1124,7 +1124,7 @@
      "who": "me",
      "do": "run",
      "to": [
-      0.0,
+      -4.0,
       -4.0
      ],
      "at": 0.15
@@ -1133,8 +1133,8 @@
      "who": "grandpa",
      "do": "run",
      "to": [
-      5.0,
-      -4.5
+      2.5,
+      -4.0
      ],
      "at": 0.3
     },
@@ -1161,6 +1161,21 @@
     0,
     0
    ],
+   "frames": [
+    {
+     "name": "clockface",
+     "pos": [
+      0,
+      -11.4,
+      26
+     ],
+     "size": [
+      9,
+      1,
+      14
+     ]
+    }
+   ],
    "shots": [
     {
      "on": [
@@ -1169,14 +1184,15 @@
      ],
      "size": "wide",
      "height": "chest",
-     "az": 35,
+     "az": 150,
      "at": 0,
-     "follow": true
+     "follow": true,
+     "world_az": true
     },
     {
-     "on": "prop:tower",
+     "on": "prop:clockface",
      "size": "wide",
-     "height": "ground",
+     "height": "chest",
      "az": 0,
      "at": "w8"
     }
@@ -1376,7 +1392,7 @@
     },
     {
      "on": "prop:rope",
-     "size": "wide",
+     "size": "medium",
      "height": "chest",
      "az": 0,
      "at": "w6"
@@ -2324,15 +2340,18 @@
    ],
    "shots": [
     {
-     "on": [
-      "mia",
-      "me",
-      "theo"
-     ],
-     "size": "medium",
+     "on": "mia",
+     "size": "close",
      "height": "chest",
      "az": 0,
      "at": 0
+    },
+    {
+     "on": "teacher",
+     "size": "medium",
+     "height": "chest",
+     "az": 0,
+     "at": "w1"
     }
    ]
   },
@@ -2410,7 +2429,7 @@
       "me",
       "grandpa"
      ],
-     "size": "wide",
+     "size": "medium",
      "height": "chest",
      "az": 0,
      "at": 0
