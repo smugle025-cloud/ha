@@ -854,13 +854,21 @@ def dark_eyes(k):
         k.box((0.32, 0.08, 0.2), (sx * 0.38, 0, 0), "#f8fafc", emit=9.0, bevel=0.02)
 
 
+def bell_rope(k):
+    """The clock tower's bell rope: a thick rope hanging from z 32 down to z 1 with a red-and-white sally grip."""
+    k.cyl(0.14, 31.0, (0, 0, 16.5), "#b08a55", sides=8, rough=0.9)
+    k.cyl(0.32, 1.6, (0, 0, 3.6), "#dc2626", sides=12, rough=0.8)
+    k.cyl(0.33, 0.3, (0, 0, 2.7), "#f8fafc", sides=12, rough=0.8)
+    k.torus(0.35, 0.09, (0, 0, 1.1), "#b08a55", rot=(90, 0, 0))
+
+
 BUILDERS = {name: fn for name, fn in globals().items() if callable(fn) and name in (
     "controller mug knife soda toothbrush ticket remote remote_floor cookie pizza_slice homework homework_desk lamp "
     "lamp_broken mud cookie_jar plates_broken plate_stack tray pizza_box nest night_light console skateboard bike "
     "swing_set bleachers stairs marker pool_noodle oven_mitt mailbag microphone soccer_ball cereal_bowl wedding_arch "
     "rocking_chair shelf_photo sandbox slide jungle_gym exam_bed medical_cabinet maze_door maze_slab door_leaf "
     "statue_broken puddle fallen_slab map_paper map_stack map_pile pizza_box_open finish_ribbon trophy talent_stage big_sword light_bow light_arrow "
-    "sea_fruit fruit_table fireball fish bubble gold_sack pirate_ship clock_tower tower_bell porch_glow dark_eyes").split()}
+    "sea_fruit fruit_table fireball fish bubble gold_sack pirate_ship clock_tower tower_bell porch_glow dark_eyes bell_rope").split()}
 
 
 def build(name, parent=None):

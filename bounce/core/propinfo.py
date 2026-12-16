@@ -61,6 +61,7 @@ PROPS = {
     "tower_bell":   dict(size=(4.4, 4.4, 3.8)),
     "porch_glow":   dict(size=(1.5, 1.5, 1.5)),
     "dark_eyes":    dict(size=(1.2, 0.2, 0.4)),
+    "bell_rope":    dict(size=(0.8, 0.8, 32.0)),
     "trophy":       dict(size=(1.3, 0.9, 1.7), hand=True),
     "talent_stage": dict(size=(17.0, 8.0, 9.6)),
     "mailbag":      dict(size=(1.5, 0.6, 1.4), hand=True),

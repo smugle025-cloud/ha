@@ -1,0 +1,3085 @@
+{
+ "cast": {
+  "me": "red",
+  "grandpa": "grandpa",
+  "a": "grandpa",
+  "b": "grandpa",
+  "kid": "pale_kid",
+  "teacher": "teacher",
+  "mia": "mia",
+  "theo": "theo",
+  "lily": "lily",
+  "mom": "mom",
+  "gary": "gary",
+  "jax": "jax"
+ },
+ "extras": [
+  "mia",
+  "theo",
+  "lily",
+  "mom",
+  "dad",
+  "jax",
+  "nora",
+  "tess",
+  "milo",
+  "ivy"
+ ],
+ "beats": [
+  {
+   "text": "In this town, the clock tower rings once for every person alive.",
+   "set": "bell_square",
+   "place": {
+    "mia": [
+     -6.5,
+     -2.0,
+     15
+    ],
+    "theo": [
+     -2.5,
+     -4.0,
+     5
+    ],
+    "lily": [
+     2.5,
+     -3.5,
+     -5
+    ],
+    "mom": [
+     6.5,
+     -1.5,
+     -15
+    ],
+    "gary": [
+     9.5,
+     -4.5,
+     -25
+    ],
+    "me": [
+     0.0,
+     1.5,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "me",
+     "do": "shock",
+     "at": 0.0
+    },
+    {
+     "who": "mia",
+     "do": "look",
+     "nod": -25,
+     "at": 0.3
+    },
+    {
+     "who": "theo",
+     "do": "look",
+     "nod": -25,
+     "at": 0.3
+    },
+    {
+     "who": "lily",
+     "do": "look",
+     "nod": -25,
+     "at": 0.3
+    },
+    {
+     "who": "mom",
+     "do": "look",
+     "nod": -25,
+     "at": 0.3
+    },
+    {
+     "who": "gary",
+     "do": "look",
+     "nod": -25,
+     "at": 0.3
+    },
+    {
+     "who": "mia",
+     "do": "point",
+     "xy": [
+      0,
+      -30
+     ],
+     "at": 0.1
+    },
+    {
+     "who": "theo",
+     "do": "point",
+     "xy": [
+      0,
+      -30
+     ],
+     "at": 0.25
+    }
+   ],
+   "props": [
+    {
+     "prop": "clock_tower",
+     "name": "tower",
+     "pos": [
+      0,
+      -30,
+      0
+     ],
+     "yaw": 0
+    },
+    {
+     "prop": "tower_bell",
+     "name": "bell",
+     "pos": [
+      0,
+      -30,
+      41.4
+     ],
+     "yaw": 0,
+     "path": [
+      [
+       0.0,
+       0,
+       -30,
+       0,
+       41.4,
+       28
+      ],
+      [
+       0.55,
+       0,
+       -30,
+       0,
+       41.4,
+       -28
+      ],
+      [
+       1.1,
+       0,
+       -30,
+       0,
+       41.4,
+       28
+      ],
+      [
+       1.65,
+       0,
+       -30,
+       0,
+       41.4,
+       -28
+      ],
+      [
+       2.2,
+       0,
+       -30,
+       0,
+       41.4,
+       28
+      ],
+      [
+       2.75,
+       0,
+       -30,
+       0,
+       41.4,
+       -28
+      ],
+      [
+       3.3,
+       0,
+       -30,
+       0,
+       41.4,
+       28
+      ],
+      [
+       3.85,
+       0,
+       -30,
+       0,
+       41.4,
+       -28
+      ],
+      [
+       4.4,
+       0,
+       -30,
+       0,
+       41.4,
+       28
+      ]
+     ]
+    }
+   ],
+   "life": [
+    2,
+    2
+   ],
+   "sfx": [
+    [
+     "bell",
+     0,
+     0.9
+    ],
+    [
+     "bell",
+     "w8",
+     0.7
+    ]
+   ],
+   "signs": [
+    {
+     "text": "FINAL PART",
+     "show": 0,
+     "color": "#ef4444",
+     "size": 1.1,
+     "pos": [
+      0,
+      -2,
+      10.5
+     ],
+     "hide": "w5"
+    },
+    {
+     "text": "1 RING = 1 PERSON",
+     "show": "w9",
+     "color": "#facc15",
+     "size": 1.0,
+     "pos": [
+      0,
+      -2,
+      9.5
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "on": [
+      "me",
+      "mia",
+      "theo"
+     ],
+     "size": "medium",
+     "height": "chest",
+     "az": 15,
+     "at": 0
+    },
+    {
+     "on": [
+      "me",
+      "mia",
+      "mom"
+     ],
+     "size": "wide",
+     "height": "ground",
+     "az": 0,
+     "at": "w6"
+    },
+    {
+     "on": [
+      "me",
+      "mia"
+     ],
+     "size": "medium",
+     "height": "chest",
+     "az": 20,
+     "at": "w9"
+    }
+   ]
+  },
+  {
+   "text": "Last night, there were two Grandpas.",
+   "set": "porch",
+   "place": {
+    "a": [
+     -4.5,
+     -3.5,
+     15
+    ],
+    "me": [
+     0.0,
+     -2.8,
+     0
+    ],
+    "b": [
+     4.5,
+     -3.5,
+     -15
+    ]
+   },
+   "do": [
+    {
+     "who": "me",
+     "do": "face",
+     "face": "worried",
+     "at": 0
+    },
+    {
+     "who": "a",
+     "do": "face",
+     "face": "worried",
+     "at": 0
+    },
+    {
+     "who": "b",
+     "do": "face",
+     "face": "worried",
+     "at": 0
+    }
+   ],
+   "props": [
+    {
+     "prop": "porch_glow",
+     "name": "light",
+     "pos": [
+      -11.7,
+      4.2,
+      6.0
+     ],
+     "yaw": 0
+    },
+    {
+     "prop": "clock_tower",
+     "name": "tower",
+     "pos": [
+      26,
+      -150,
+      -14
+     ],
+     "yaw": 0,
+     "scale": 1.3
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "shots": [
+    {
+     "on": [
+      "a",
+      "me",
+      "b"
+     ],
+     "size": "wide",
+     "height": "chest",
+     "az": 0,
+     "at": 0
+    }
+   ]
+  },
+  {
+   "text": "And I had to pick the real one.",
+   "set": "porch",
+   "place": {
+    "a": [
+     -4.5,
+     -3.5,
+     15
+    ],
+    "me": [
+     0.0,
+     -2.8,
+     0
+    ],
+    "b": [
+     4.5,
+     -3.5,
+     -15
+    ]
+   },
+   "do": [
+    {
+     "who": "me",
+     "do": "look",
+     "turn": 40,
+     "at": 0.05
+    },
+    {
+     "who": "me",
+     "do": "look",
+     "turn": -40,
+     "at": "w4"
+    },
+    {
+     "who": "me",
+     "do": "face",
+     "face": "worried",
+     "at": 0
+    }
+   ],
+   "props": [
+    {
+     "prop": "porch_glow",
+     "name": "light",
+     "pos": [
+      -11.7,
+      4.2,
+      6.0
+     ],
+     "yaw": 0
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "signs": [
+    {
+     "text": "?",
+     "show": "w6",
+     "color": "#facc15",
+     "size": 1.6,
+     "pos": [
+      0,
+      -5.5,
+      8.5
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "on": [
+      "a",
+      "me",
+      "b"
+     ],
+     "size": "medium",
+     "height": "chest",
+     "az": 0,
+     "at": 0,
+     "push": true
+    }
+   ]
+  },
+  {
+   "text": "Then the porch light flickered.",
+   "set": "porch",
+   "place": {
+    "a": [
+     -4.5,
+     -3.5,
+     15
+    ],
+    "me": [
+     0.0,
+     -2.8,
+     0
+    ],
+    "b": [
+     4.5,
+     -3.5,
+     -15
+    ]
+   },
+   "do": [
+    {
+     "who": "me",
+     "do": "face",
+     "face": "terror",
+     "at": "w4"
+    }
+   ],
+   "props": [
+    {
+     "prop": "porch_glow",
+     "name": "light",
+     "pos": [
+      -11.7,
+      4.2,
+      6.0
+     ],
+     "yaw": 0,
+     "path": [
+      [
+       0,
+       -11.7,
+       4.2,
+       0,
+       6.0,
+       0,
+       1
+      ],
+      [
+       "w3+0.00",
+       -11.7,
+       4.2,
+       0,
+       6.0,
+       0,
+       1
+      ],
+      [
+       "w3+0.09",
+       -11.7,
+       4.2,
+       0,
+       6.0,
+       0,
+       0.01
+      ],
+      [
+       "w3+0.18",
+       -11.7,
+       4.2,
+       0,
+       6.0,
+       0,
+       1
+      ],
+      [
+       "w3+0.27",
+       -11.7,
+       4.2,
+       0,
+       6.0,
+       0,
+       0.01
+      ],
+      [
+       "w3+0.36",
+       -11.7,
+       4.2,
+       0,
+       6.0,
+       0,
+       0.01
+      ],
+      [
+       "w3+0.45",
+       -11.7,
+       4.2,
+       0,
+       6.0,
+       0,
+       1
+      ],
+      [
+       "w3+0.54",
+       -11.7,
+       4.2,
+       0,
+       6.0,
+       0,
+       0.01
+      ],
+      [
+       "w3+0.63",
+       -11.7,
+       4.2,
+       0,
+       6.0,
+       0,
+       1
+      ],
+      [
+       "w3+0.72",
+       -11.7,
+       4.2,
+       0,
+       6.0,
+       0,
+       0.01
+      ],
+      [
+       "w3+0.81",
+       -11.7,
+       4.2,
+       0,
+       6.0,
+       0,
+       0.01
+      ],
+      [
+       "w3+0.90",
+       -11.7,
+       4.2,
+       0,
+       6.0,
+       0,
+       0.01
+      ]
+     ]
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "sfx": [
+    [
+     "tick",
+     "w3",
+     0.6
+    ],
+    [
+     "tick",
+     "w3+0.3",
+     0.6
+    ]
+   ],
+   "shots": [
+    {
+     "on": "prop:light",
+     "size": "wide",
+     "height": "chest",
+     "az": -90,
+     "at": 0
+    },
+    {
+     "on": [
+      "a",
+      "me",
+      "b"
+     ],
+     "size": "medium",
+     "height": "chest",
+     "az": 0,
+     "at": "w4"
+    }
+   ]
+  },
+  {
+   "text": "In the dark, one Grandpa's eyes glowed white.",
+   "set": "porch",
+   "place": {
+    "a": [
+     -4.5,
+     -3.5,
+     15
+    ],
+    "me": [
+     0.0,
+     -2.8,
+     0
+    ],
+    "b": [
+     4.5,
+     -3.5,
+     -15
+    ]
+   },
+   "do": [
+    {
+     "who": "b",
+     "do": "face",
+     "face": "evil",
+     "at": 0
+    },
+    {
+     "who": "a",
+     "do": "face",
+     "face": "worried",
+     "at": 0
+    },
+    {
+     "who": "me",
+     "do": "face",
+     "face": "terror",
+     "at": "w6"
+    }
+   ],
+   "props": [
+    {
+     "prop": "porch_glow",
+     "name": "light",
+     "pos": [
+      -11.7,
+      4.2,
+      6.0
+     ],
+     "yaw": 0,
+     "path": [
+      [
+       0,
+       -11.7,
+       4.2,
+       0,
+       6.0,
+       0,
+       0.01
+      ]
+     ]
+    },
+    {
+     "prop": "dark_eyes",
+     "name": "eyes",
+     "pos": [
+      4.67,
+      -2.84,
+      4.95
+     ],
+     "yaw": -15,
+     "path": [
+      [
+       0,
+       4.67,
+       -2.84,
+       -15,
+       4.95,
+       0,
+       0.01
+      ],
+      [
+       "w5",
+       4.67,
+       -2.84,
+       -15,
+       4.95,
+       0,
+       0.01
+      ],
+      [
+       "w5+0.06",
+       4.67,
+       -2.84,
+       -15,
+       4.95,
+       0,
+       1
+      ]
+     ]
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "sfx": [
+    [
+     "fall",
+     "w5",
+     0.5
+    ]
+   ],
+   "look": "night_out",
+   "not_shown": {
+    "eyes": "the glowing eyes sit on the fake Grandpa's face in the extreme close-up"
+   },
+   "shots": [
+    {
+     "on": [
+      "a",
+      "me",
+      "b"
+     ],
+     "size": "medium",
+     "height": "chest",
+     "az": 0,
+     "at": 0
+    },
+    {
+     "on": "b",
+     "size": "xclose",
+     "height": "chest",
+     "az": 0,
+     "at": "w5",
+     "push": true
+    }
+   ]
+  },
+  {
+   "text": "Real Grandpa's eyes don't glow.",
+   "set": "porch",
+   "place": {
+    "a": [
+     -4.5,
+     -3.5,
+     15
+    ],
+    "me": [
+     0.0,
+     -2.8,
+     0
+    ],
+    "b": [
+     4.5,
+     -3.5,
+     -15
+    ]
+   },
+   "do": [
+    {
+     "who": "a",
+     "do": "face",
+     "face": "worried",
+     "at": 0
+    },
+    {
+     "who": "b",
+     "do": "face",
+     "face": "evil",
+     "at": 0
+    }
+   ],
+   "props": [
+    {
+     "prop": "porch_glow",
+     "name": "light",
+     "pos": [
+      -11.7,
+      4.2,
+      6.0
+     ],
+     "yaw": 0
+    },
+    {
+     "prop": "dark_eyes",
+     "name": "eyes",
+     "pos": [
+      4.67,
+      -2.84,
+      4.95
+     ],
+     "yaw": -15
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "shots": [
+    {
+     "on": "a",
+     "size": "xclose",
+     "height": "chest",
+     "az": 0,
+     "at": 0
+    },
+    {
+     "on": "prop:eyes",
+     "size": "close",
+     "height": "chest",
+     "az": 0,
+     "at": "w4"
+    }
+   ]
+  },
+  {
+   "text": "I grabbed the other hand.",
+   "set": "porch",
+   "place": {
+    "a": [
+     -2.6,
+     -3.3,
+     20
+    ],
+    "me": [
+     0.0,
+     -2.8,
+     -15
+    ],
+    "b": [
+     4.5,
+     -3.5,
+     -15
+    ]
+   },
+   "do": [
+    {
+     "who": "me",
+     "do": "pose",
+     "pose": "hold_forward",
+     "at": "w1",
+     "face": "angry",
+     "keep": true
+    },
+    {
+     "who": "a",
+     "do": "face",
+     "face": "happy",
+     "at": "w4"
+    },
+    {
+     "who": "b",
+     "do": "face",
+     "face": "angry",
+     "at": "w4"
+    }
+   ],
+   "props": [
+    {
+     "prop": "porch_glow",
+     "name": "light",
+     "pos": [
+      -11.7,
+      4.2,
+      6.0
+     ],
+     "yaw": 0
+    },
+    {
+     "prop": "dark_eyes",
+     "name": "eyes",
+     "pos": [
+      4.67,
+      -2.84,
+      4.95
+     ],
+     "yaw": -15
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "contacts": [
+    [
+     "a",
+     "me",
+     0,
+     "end"
+    ]
+   ],
+   "shots": [
+    {
+     "on": [
+      "a",
+      "me"
+     ],
+     "size": "medium",
+     "height": "chest",
+     "az": 0,
+     "at": 0
+    }
+   ]
+  },
+  {
+   "text": "The fake Grandpa screamed.",
+   "set": "porch",
+   "place": {
+    "a": [
+     -4.5,
+     -3.5,
+     15
+    ],
+    "me": [
+     0.0,
+     -2.8,
+     0
+    ],
+    "b": [
+     4.5,
+     -3.5,
+     -15
+    ]
+   },
+   "do": [
+    {
+     "who": "b",
+     "do": "power",
+     "color": "#a855f7",
+     "face": "scream",
+     "at": "w3"
+    },
+    {
+     "who": "me",
+     "do": "face",
+     "face": "terror",
+     "at": 0
+    }
+   ],
+   "props": [
+    {
+     "prop": "porch_glow",
+     "name": "light",
+     "pos": [
+      -11.7,
+      4.2,
+      6.0
+     ],
+     "yaw": 0
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "sfx": [
+    [
+     "fall",
+     "w3",
+     0.7
+    ]
+   ],
+   "shots": [
+    {
+     "on": "b",
+     "size": "close",
+     "height": "chest",
+     "az": 0,
+     "at": 0,
+     "push": true
+    }
+   ]
+  },
+  {
+   "text": "The pale kid ran.",
+   "set": "porch",
+   "place": {
+    "me": [
+     -2.0,
+     -2.0,
+     0
+    ],
+    "a": [
+     -6.0,
+     -3.0,
+     15
+    ],
+    "kid": [
+     3.0,
+     -5.0,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "kid",
+     "do": "run",
+     "to": [
+      9.0,
+      -4.0
+     ],
+     "at": "w3"
+    },
+    {
+     "who": "kid",
+     "do": "face",
+     "face": "terror",
+     "at": 0
+    },
+    {
+     "who": "me",
+     "do": "point",
+     "xy": [
+      9,
+      -4
+     ],
+     "at": "w3"
+    }
+   ],
+   "props": [
+    {
+     "prop": "porch_glow",
+     "name": "light",
+     "pos": [
+      -11.7,
+      4.2,
+      6.0
+     ],
+     "yaw": 0
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "shots": [
+    {
+     "on": [
+      "kid",
+      "me"
+     ],
+     "size": "medium",
+     "height": "chest",
+     "az": 0,
+     "at": 0,
+     "follow": true
+    }
+   ]
+  },
+  {
+   "text": "We chased him all the way to the clock tower.",
+   "set": "bell_square",
+   "place": {
+    "kid": [
+     -5.0,
+     4.0,
+     180
+    ],
+    "me": [
+     0.0,
+     8.0,
+     180
+    ],
+    "grandpa": [
+     5.0,
+     8.5,
+     180
+    ]
+   },
+   "do": [
+    {
+     "who": "kid",
+     "do": "run",
+     "to": [
+      -5.0,
+      -7.0
+     ],
+     "at": 0
+    },
+    {
+     "who": "me",
+     "do": "run",
+     "to": [
+      0.0,
+      -4.0
+     ],
+     "at": 0.15
+    },
+    {
+     "who": "grandpa",
+     "do": "run",
+     "to": [
+      5.0,
+      -4.5
+     ],
+     "at": 0.3
+    },
+    {
+     "who": "me",
+     "do": "face",
+     "face": "angry",
+     "at": 0
+    }
+   ],
+   "props": [
+    {
+     "prop": "clock_tower",
+     "name": "tower",
+     "pos": [
+      0,
+      -18,
+      0
+     ],
+     "yaw": 0
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "shots": [
+    {
+     "on": [
+      "me",
+      "grandpa"
+     ],
+     "size": "wide",
+     "height": "chest",
+     "az": 35,
+     "at": 0,
+     "follow": true
+    },
+    {
+     "on": "prop:tower",
+     "size": "wide",
+     "height": "ground",
+     "az": 0,
+     "at": "w8"
+    }
+   ]
+  },
+  {
+   "text": "Grandpa grabbed the bell rope and pulled it backwards.",
+   "set": "bell_square",
+   "place": {
+    "grandpa": [
+     2.0,
+     -10.0,
+     0
+    ],
+    "me": [
+     -2.5,
+     -7.0,
+     15
+    ]
+   },
+   "do": [
+    {
+     "who": "grandpa",
+     "do": "pose",
+     "pose": "both_arms_up",
+     "at": "w1",
+     "face": "angry",
+     "keep": true
+    },
+    {
+     "who": "grandpa",
+     "do": "nod",
+     "at": "w6"
+    },
+    {
+     "who": "me",
+     "do": "face",
+     "face": "worried",
+     "at": 0
+    }
+   ],
+   "props": [
+    {
+     "prop": "clock_tower",
+     "name": "tower",
+     "pos": [
+      0,
+      -18,
+      0
+     ],
+     "yaw": 0
+    },
+    {
+     "prop": "tower_bell",
+     "name": "bell",
+     "pos": [
+      0,
+      -18,
+      41.4
+     ],
+     "yaw": 0,
+     "path": [
+      [
+       0.0,
+       0,
+       -18,
+       0,
+       41.4,
+       28
+      ],
+      [
+       0.55,
+       0,
+       -18,
+       0,
+       41.4,
+       -28
+      ],
+      [
+       1.1,
+       0,
+       -18,
+       0,
+       41.4,
+       28
+      ],
+      [
+       1.65,
+       0,
+       -18,
+       0,
+       41.4,
+       -28
+      ],
+      [
+       2.2,
+       0,
+       -18,
+       0,
+       41.4,
+       28
+      ],
+      [
+       2.75,
+       0,
+       -18,
+       0,
+       41.4,
+       -28
+      ]
+     ]
+    },
+    {
+     "prop": "bell_rope",
+     "name": "rope",
+     "pos": [
+      3.4,
+      -11.0,
+      0.0
+     ],
+     "yaw": 0,
+     "path": [
+      [
+       0,
+       3.4,
+       -11.0,
+       0,
+       0.0
+      ],
+      [
+       "w2",
+       3.4,
+       -11.0,
+       0,
+       0.0
+      ],
+      [
+       "w5",
+       3.4,
+       -11.0,
+       0,
+       -1.8
+      ],
+      [
+       "w6+0.2",
+       3.4,
+       -11.0,
+       0,
+       0.2
+      ],
+      [
+       "w8",
+       3.4,
+       -11.0,
+       0,
+       -1.8
+      ]
+     ]
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "sfx": [
+    [
+     "bell",
+     "pulled",
+     0.9
+    ]
+   ],
+   "frames": [
+    {
+     "name": "grip",
+     "pos": [
+      3.4,
+      -11.0,
+      3.2
+     ],
+     "size": [
+      1,
+      1,
+      3
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "on": [
+      "grandpa",
+      "prop:grip"
+     ],
+     "size": "medium",
+     "height": "chest",
+     "az": 0,
+     "at": 0
+    },
+    {
+     "on": "prop:rope",
+     "size": "wide",
+     "height": "chest",
+     "az": 0,
+     "at": "w6"
+    },
+    {
+     "on": "prop:bell",
+     "size": "wide",
+     "height": "chest",
+     "az": 0,
+     "at": "w8"
+    }
+   ]
+  },
+  {
+   "text": "The bell rang in reverse.",
+   "set": "bell_square",
+   "place": {
+    "grandpa": [
+     2.0,
+     -10.0,
+     0
+    ],
+    "me": [
+     -2.5,
+     -7.0,
+     15
+    ]
+   },
+   "do": [
+    {
+     "who": "grandpa",
+     "do": "pose",
+     "pose": "both_arms_up",
+     "at": 0,
+     "face": "angry",
+     "keep": true
+    }
+   ],
+   "props": [
+    {
+     "prop": "clock_tower",
+     "name": "tower",
+     "pos": [
+      0,
+      -18,
+      0
+     ],
+     "yaw": 0
+    },
+    {
+     "prop": "tower_bell",
+     "name": "bell",
+     "pos": [
+      0,
+      -18,
+      41.4
+     ],
+     "yaw": 0,
+     "path": [
+      [
+       0.0,
+       0,
+       -18,
+       0,
+       41.4,
+       -28
+      ],
+      [
+       0.55,
+       0,
+       -18,
+       0,
+       41.4,
+       28
+      ],
+      [
+       1.1,
+       0,
+       -18,
+       0,
+       41.4,
+       -28
+      ],
+      [
+       1.65,
+       0,
+       -18,
+       0,
+       41.4,
+       28
+      ]
+     ]
+    },
+    {
+     "prop": "bell_rope",
+     "name": "rope",
+     "pos": [
+      3.4,
+      -11.0,
+      0.0
+     ],
+     "yaw": 0
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "sfx": [
+    [
+     "bell",
+     "w2",
+     1.0
+    ]
+   ],
+   "signs": [
+    {
+     "text": "<< REVERSE <<",
+     "show": "w4",
+     "color": "#a855f7",
+     "size": 0.9,
+     "pos": [
+      0,
+      -12,
+      12
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "on": "prop:bell",
+     "size": "wide",
+     "height": "chest",
+     "az": 0,
+     "at": 0
+    }
+   ]
+  },
+  {
+   "text": "Three hundred and two.",
+   "set": "bell_square",
+   "place": {
+    "me": [
+     -3.0,
+     -6.5,
+     10
+    ],
+    "grandpa": [
+     2.0,
+     -8.8,
+     -10
+    ],
+    "b": [
+     -7.5,
+     -7.0,
+     20
+    ],
+    "kid": [
+     7.0,
+     -7.0,
+     -20
+    ]
+   },
+   "do": [
+    {
+     "who": "b",
+     "do": "face",
+     "face": "scream",
+     "at": 0
+    },
+    {
+     "who": "kid",
+     "do": "face",
+     "face": "terror",
+     "at": 0
+    },
+    {
+     "who": "me",
+     "do": "face",
+     "face": "worried",
+     "at": 0
+    }
+   ],
+   "props": [
+    {
+     "prop": "clock_tower",
+     "name": "tower",
+     "pos": [
+      0,
+      -18,
+      0
+     ],
+     "yaw": 0
+    },
+    {
+     "prop": "tower_bell",
+     "name": "bell",
+     "pos": [
+      0,
+      -18,
+      41.4
+     ],
+     "yaw": 0,
+     "path": [
+      [
+       0.0,
+       0,
+       -18,
+       0,
+       41.4,
+       -28
+      ],
+      [
+       0.55,
+       0,
+       -18,
+       0,
+       41.4,
+       28
+      ],
+      [
+       1.1,
+       0,
+       -18,
+       0,
+       41.4,
+       -28
+      ],
+      [
+       1.65,
+       0,
+       -18,
+       0,
+       41.4,
+       28
+      ]
+     ]
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "sfx": [
+    [
+     "bell",
+     0,
+     0.9
+    ]
+   ],
+   "signs": [
+    {
+     "text": "302",
+     "show": 0,
+     "color": "#a855f7",
+     "size": 1.6,
+     "pos": [
+      0,
+      -10,
+      9.5
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "on": [
+      "me",
+      "grandpa"
+     ],
+     "size": "medium",
+     "height": "chest",
+     "az": 0,
+     "at": 0
+    }
+   ]
+  },
+  {
+   "text": "Three hundred and one.",
+   "set": "bell_square",
+   "place": {
+    "me": [
+     -3.0,
+     -6.5,
+     10
+    ],
+    "grandpa": [
+     2.0,
+     -8.8,
+     -10
+    ],
+    "b": [
+     -7.5,
+     -7.0,
+     20
+    ],
+    "kid": [
+     7.0,
+     -7.0,
+     -20
+    ]
+   },
+   "do": [
+    {
+     "who": "b",
+     "do": "face",
+     "face": "scream",
+     "at": 0
+    },
+    {
+     "who": "kid",
+     "do": "face",
+     "face": "terror",
+     "at": 0
+    },
+    {
+     "who": "me",
+     "do": "face",
+     "face": "worried",
+     "at": 0
+    }
+   ],
+   "props": [
+    {
+     "prop": "clock_tower",
+     "name": "tower",
+     "pos": [
+      0,
+      -18,
+      0
+     ],
+     "yaw": 0
+    },
+    {
+     "prop": "tower_bell",
+     "name": "bell",
+     "pos": [
+      0,
+      -18,
+      41.4
+     ],
+     "yaw": 0,
+     "path": [
+      [
+       0.0,
+       0,
+       -18,
+       0,
+       41.4,
+       -28
+      ],
+      [
+       0.55,
+       0,
+       -18,
+       0,
+       41.4,
+       28
+      ],
+      [
+       1.1,
+       0,
+       -18,
+       0,
+       41.4,
+       -28
+      ],
+      [
+       1.65,
+       0,
+       -18,
+       0,
+       41.4,
+       28
+      ]
+     ]
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "sfx": [
+    [
+     "bell",
+     0,
+     0.9
+    ]
+   ],
+   "signs": [
+    {
+     "text": "301",
+     "show": 0,
+     "color": "#ef4444",
+     "size": 1.6,
+     "pos": [
+      0,
+      -10,
+      9.5
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "on": [
+      "me",
+      "grandpa"
+     ],
+     "size": "medium",
+     "height": "chest",
+     "az": 0,
+     "at": 0
+    }
+   ]
+  },
+  {
+   "text": "The fake Grandpa vanished.",
+   "set": "bell_square",
+   "place": {
+    "me": [
+     -3.0,
+     -6.5,
+     10
+    ],
+    "grandpa": [
+     2.0,
+     -8.8,
+     -10
+    ],
+    "b": [
+     -7.5,
+     -7.0,
+     20
+    ],
+    "kid": [
+     7.0,
+     -7.0,
+     -20
+    ]
+   },
+   "do": [
+    {
+     "who": "b",
+     "do": "vanish",
+     "at": "w3"
+    },
+    {
+     "who": "b",
+     "do": "face",
+     "face": "scream",
+     "at": 0
+    }
+   ],
+   "props": [
+    {
+     "prop": "clock_tower",
+     "name": "tower",
+     "pos": [
+      0,
+      -18,
+      0
+     ],
+     "yaw": 0
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "shots": [
+    {
+     "on": "b",
+     "size": "medium",
+     "height": "chest",
+     "az": 0,
+     "at": 0
+    }
+   ]
+  },
+  {
+   "text": "The pale kid vanished.",
+   "set": "bell_square",
+   "place": {
+    "me": [
+     -3.0,
+     -6.5,
+     10
+    ],
+    "grandpa": [
+     2.0,
+     -8.8,
+     -10
+    ],
+    "b": [
+     -30,
+     -60,
+     0
+    ],
+    "kid": [
+     7.0,
+     -7.0,
+     -20
+    ]
+   },
+   "do": [
+    {
+     "who": "kid",
+     "do": "vanish",
+     "at": "w3"
+    },
+    {
+     "who": "kid",
+     "do": "face",
+     "face": "scream",
+     "at": 0
+    },
+    {
+     "who": "b",
+     "do": "hide",
+     "at": 0
+    }
+   ],
+   "props": [
+    {
+     "prop": "clock_tower",
+     "name": "tower",
+     "pos": [
+      0,
+      -18,
+      0
+     ],
+     "yaw": 0
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "shots": [
+    {
+     "on": "kid",
+     "size": "medium",
+     "height": "chest",
+     "az": 0,
+     "at": 0
+    }
+   ]
+  },
+  {
+   "text": "And the bell stopped.",
+   "set": "bell_square",
+   "place": {
+    "me": [
+     -3.0,
+     -6.5,
+     10
+    ],
+    "grandpa": [
+     2.0,
+     -8.8,
+     -10
+    ]
+   },
+   "do": [
+    {
+     "who": "me",
+     "do": "face",
+     "face": "worried",
+     "at": 0
+    }
+   ],
+   "props": [
+    {
+     "prop": "clock_tower",
+     "name": "tower",
+     "pos": [
+      0,
+      -18,
+      0
+     ],
+     "yaw": 0
+    },
+    {
+     "prop": "tower_bell",
+     "name": "bell",
+     "pos": [
+      0,
+      -18,
+      41.4
+     ],
+     "yaw": 0,
+     "path": [
+      [
+       0.0,
+       0,
+       -18,
+       0,
+       41.4,
+       28
+      ],
+      [
+       0.55,
+       0,
+       -18,
+       0,
+       41.4,
+       0
+      ],
+      [
+       1.1,
+       0,
+       -18,
+       0,
+       41.4,
+       0
+      ]
+     ]
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "shots": [
+    {
+     "on": "prop:bell",
+     "size": "wide",
+     "height": "chest",
+     "az": 0,
+     "at": 0
+    }
+   ]
+  },
+  {
+   "text": "Three hundred.",
+   "set": "bell_square",
+   "place": {
+    "me": [
+     -3.0,
+     -6.5,
+     10
+    ],
+    "grandpa": [
+     2.0,
+     -8.8,
+     -10
+    ]
+   },
+   "do": [
+    {
+     "who": "me",
+     "do": "face",
+     "face": "shock",
+     "at": 0
+    }
+   ],
+   "props": [
+    {
+     "prop": "clock_tower",
+     "name": "tower",
+     "pos": [
+      0,
+      -18,
+      0
+     ],
+     "yaw": 0
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "signs": [
+    {
+     "text": "300",
+     "show": 0,
+     "color": "#f8fafc",
+     "size": 1.6,
+     "pos": [
+      0,
+      -10,
+      9.5
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "on": [
+      "me",
+      "grandpa"
+     ],
+     "size": "medium",
+     "height": "chest",
+     "az": 0,
+     "at": 0
+    }
+   ]
+  },
+  {
+   "text": "Exactly three hundred.",
+   "set": "bell_square",
+   "place": {
+    "me": [
+     -1.6,
+     -7.0,
+     0
+    ],
+    "grandpa": [
+     1.6,
+     -7.2,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "me",
+     "do": "hug",
+     "to": "grandpa",
+     "at": "w0",
+     "face": "happy"
+    }
+   ],
+   "props": [
+    {
+     "prop": "clock_tower",
+     "name": "tower",
+     "pos": [
+      0,
+      -18,
+      0
+     ],
+     "yaw": 0
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "signs": [
+    {
+     "text": "300",
+     "show": 0,
+     "color": "#4ade80",
+     "size": 1.6,
+     "pos": [
+      0,
+      -10,
+      9.5
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "on": [
+      "me",
+      "grandpa"
+     ],
+     "size": "medium",
+     "height": "chest",
+     "az": 65,
+     "at": 0,
+     "push": true
+    }
+   ]
+  },
+  {
+   "text": "The next morning, the new kid's seat was empty.",
+   "set": "classroom",
+   "place": {
+    "me": [
+     0.0,
+     1.0,
+     0
+    ],
+    "mia": [
+     -7.0,
+     1.0,
+     0
+    ],
+    "theo": [
+     7.0,
+     1.0,
+     0
+    ],
+    "lily": [
+     -7.0,
+     -4.5,
+     0
+    ],
+    "jax": [
+     7.0,
+     -4.5,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "me",
+     "do": "sit",
+     "on": "seat2",
+     "at": 0
+    },
+    {
+     "who": "mia",
+     "do": "sit",
+     "on": "seat1",
+     "at": 0
+    },
+    {
+     "who": "theo",
+     "do": "sit",
+     "on": "seat3",
+     "at": 0
+    },
+    {
+     "who": "lily",
+     "do": "sit",
+     "on": "seat4",
+     "at": 0
+    },
+    {
+     "who": "jax",
+     "do": "sit",
+     "on": "seat6",
+     "at": 0
+    },
+    {
+     "who": "me",
+     "do": "look",
+     "turn": 60,
+     "at": "w6"
+    },
+    {
+     "who": "me",
+     "do": "face",
+     "face": "sus",
+     "at": 0
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "shots": [
+    {
+     "on": [
+      "me",
+      "lily"
+     ],
+     "size": "medium",
+     "height": "high",
+     "az": 30,
+     "at": 0
+    }
+   ]
+  },
+  {
+   "text": "Nobody remembered his name.",
+   "set": "classroom",
+   "place": {
+    "me": [
+     0.0,
+     1.0,
+     0
+    ],
+    "mia": [
+     -7.0,
+     1.0,
+     0
+    ],
+    "theo": [
+     7.0,
+     1.0,
+     0
+    ],
+    "lily": [
+     -7.0,
+     -4.5,
+     0
+    ],
+    "jax": [
+     7.0,
+     -4.5,
+     0
+    ],
+    "teacher": [
+     12.0,
+     -2.0,
+     -70
+    ]
+   },
+   "do": [
+    {
+     "who": "me",
+     "do": "sit",
+     "on": "seat2",
+     "at": 0
+    },
+    {
+     "who": "mia",
+     "do": "sit",
+     "on": "seat1",
+     "at": 0
+    },
+    {
+     "who": "theo",
+     "do": "sit",
+     "on": "seat3",
+     "at": 0
+    },
+    {
+     "who": "lily",
+     "do": "sit",
+     "on": "seat4",
+     "at": 0
+    },
+    {
+     "who": "jax",
+     "do": "sit",
+     "on": "seat6",
+     "at": 0
+    },
+    {
+     "who": "mia",
+     "do": "pose",
+     "pose": "shrug",
+     "at": "w0"
+    },
+    {
+     "who": "theo",
+     "do": "pose",
+     "pose": "shrug",
+     "at": "w2"
+    },
+    {
+     "who": "teacher",
+     "do": "pose",
+     "pose": "shrug",
+     "at": "w1",
+     "face": "sus"
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "shots": [
+    {
+     "on": [
+      "mia",
+      "me",
+      "theo"
+     ],
+     "size": "medium",
+     "height": "chest",
+     "az": 0,
+     "at": 0
+    }
+   ]
+  },
+  {
+   "text": "That night, Grandpa and I counted again.",
+   "set": "porch",
+   "place": {
+    "me": [
+     -0.5,
+     -3.0,
+     0
+    ],
+    "grandpa": [
+     -5.5,
+     -3.5,
+     10
+    ]
+   },
+   "do": [
+    {
+     "who": "grandpa",
+     "do": "face",
+     "face": "neutral",
+     "at": 0
+    },
+    {
+     "who": "me",
+     "do": "face",
+     "face": "neutral",
+     "at": 0
+    },
+    {
+     "who": "grandpa",
+     "do": "nod",
+     "at": "w5"
+    }
+   ],
+   "props": [
+    {
+     "prop": "clock_tower",
+     "name": "tower",
+     "pos": [
+      26,
+      -150,
+      -14
+     ],
+     "yaw": 0,
+     "scale": 1.3
+    },
+    {
+     "prop": "porch_glow",
+     "name": "light",
+     "pos": [
+      -11.7,
+      4.2,
+      6.0
+     ],
+     "yaw": 0
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "sfx": [
+    [
+     "bell",
+     "w4",
+     0.4
+    ]
+   ],
+   "shots": [
+    {
+     "on": [
+      "me",
+      "grandpa"
+     ],
+     "size": "wide",
+     "height": "chest",
+     "az": 0,
+     "at": 0
+    }
+   ]
+  },
+  {
+   "text": "Two ninety-eight.",
+   "set": "porch",
+   "place": {
+    "me": [
+     -0.5,
+     -3.0,
+     0
+    ],
+    "grandpa": [
+     -5.5,
+     -3.5,
+     10
+    ]
+   },
+   "do": [
+    {
+     "who": "grandpa",
+     "do": "face",
+     "face": "talk",
+     "at": 0
+    },
+    {
+     "who": "me",
+     "do": "face",
+     "face": "neutral",
+     "at": 0
+    }
+   ],
+   "props": [
+    {
+     "prop": "clock_tower",
+     "name": "tower",
+     "pos": [
+      26,
+      -150,
+      -14
+     ],
+     "yaw": 0,
+     "scale": 1.3
+    },
+    {
+     "prop": "porch_glow",
+     "name": "light",
+     "pos": [
+      -11.7,
+      4.2,
+      6.0
+     ],
+     "yaw": 0
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "sfx": [
+    [
+     "bell",
+     0,
+     0.8
+    ]
+   ],
+   "signs": [
+    {
+     "text": "298",
+     "show": 0,
+     "color": "#f8fafc",
+     "size": 1.4,
+     "pos": [
+      -3.0,
+      -6.0,
+      8.5
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "on": [
+      "me",
+      "grandpa"
+     ],
+     "size": "medium",
+     "height": "chest",
+     "az": -15,
+     "at": 0
+    }
+   ]
+  },
+  {
+   "text": "Two ninety-nine.",
+   "set": "porch",
+   "place": {
+    "me": [
+     -0.5,
+     -3.0,
+     0
+    ],
+    "grandpa": [
+     -5.5,
+     -3.5,
+     10
+    ]
+   },
+   "do": [
+    {
+     "who": "grandpa",
+     "do": "face",
+     "face": "talk",
+     "at": 0
+    },
+    {
+     "who": "me",
+     "do": "face",
+     "face": "neutral",
+     "at": 0
+    }
+   ],
+   "props": [
+    {
+     "prop": "clock_tower",
+     "name": "tower",
+     "pos": [
+      26,
+      -150,
+      -14
+     ],
+     "yaw": 0,
+     "scale": 1.3
+    },
+    {
+     "prop": "porch_glow",
+     "name": "light",
+     "pos": [
+      -11.7,
+      4.2,
+      6.0
+     ],
+     "yaw": 0
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "sfx": [
+    [
+     "bell",
+     0,
+     0.8
+    ]
+   ],
+   "signs": [
+    {
+     "text": "299",
+     "show": 0,
+     "color": "#f8fafc",
+     "size": 1.4,
+     "pos": [
+      -3.0,
+      -6.0,
+      8.5
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "on": [
+      "me",
+      "grandpa"
+     ],
+     "size": "medium",
+     "height": "chest",
+     "az": 15,
+     "at": 0
+    }
+   ]
+  },
+  {
+   "text": "Three hundred.",
+   "set": "porch",
+   "place": {
+    "me": [
+     -0.5,
+     -3.0,
+     0
+    ],
+    "grandpa": [
+     -5.5,
+     -3.5,
+     10
+    ]
+   },
+   "do": [
+    {
+     "who": "grandpa",
+     "do": "face",
+     "face": "talk",
+     "at": 0
+    },
+    {
+     "who": "me",
+     "do": "face",
+     "face": "worried",
+     "at": 0
+    }
+   ],
+   "props": [
+    {
+     "prop": "clock_tower",
+     "name": "tower",
+     "pos": [
+      26,
+      -150,
+      -14
+     ],
+     "yaw": 0,
+     "scale": 1.3
+    },
+    {
+     "prop": "porch_glow",
+     "name": "light",
+     "pos": [
+      -11.7,
+      4.2,
+      6.0
+     ],
+     "yaw": 0
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "sfx": [
+    [
+     "bell",
+     0,
+     0.8
+    ]
+   ],
+   "signs": [
+    {
+     "text": "300",
+     "show": 0,
+     "color": "#f8fafc",
+     "size": 1.4,
+     "pos": [
+      -3.0,
+      -6.0,
+      8.5
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "on": [
+      "me",
+      "grandpa"
+     ],
+     "size": "medium",
+     "height": "chest",
+     "az": 0,
+     "at": 0
+    }
+   ]
+  },
+  {
+   "text": "Silence.",
+   "set": "porch",
+   "place": {
+    "me": [
+     -0.5,
+     -3.0,
+     0
+    ],
+    "grandpa": [
+     -5.5,
+     -3.5,
+     10
+    ]
+   },
+   "do": [
+    {
+     "who": "me",
+     "do": "face",
+     "face": "worried",
+     "at": 0
+    },
+    {
+     "who": "grandpa",
+     "do": "face",
+     "face": "neutral",
+     "at": 0
+    }
+   ],
+   "props": [
+    {
+     "prop": "clock_tower",
+     "name": "tower",
+     "pos": [
+      26,
+      -150,
+      -14
+     ],
+     "yaw": 0,
+     "scale": 1.3
+    },
+    {
+     "prop": "porch_glow",
+     "name": "light",
+     "pos": [
+      -11.7,
+      4.2,
+      6.0
+     ],
+     "yaw": 0
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "shots": [
+    {
+     "on": "me",
+     "size": "close",
+     "height": "chest",
+     "az": 0,
+     "at": 0,
+     "push": true
+    }
+   ]
+  },
+  {
+   "text": "Grandpa smiled.",
+   "set": "porch",
+   "place": {
+    "me": [
+     -0.5,
+     -3.0,
+     0
+    ],
+    "grandpa": [
+     -5.5,
+     -3.5,
+     10
+    ]
+   },
+   "do": [
+    {
+     "who": "grandpa",
+     "do": "face",
+     "face": "happy",
+     "at": "w1"
+    }
+   ],
+   "props": [
+    {
+     "prop": "clock_tower",
+     "name": "tower",
+     "pos": [
+      26,
+      -150,
+      -14
+     ],
+     "yaw": 0,
+     "scale": 1.3
+    },
+    {
+     "prop": "porch_glow",
+     "name": "light",
+     "pos": [
+      -11.7,
+      4.2,
+      6.0
+     ],
+     "yaw": 0
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "shots": [
+    {
+     "on": "grandpa",
+     "size": "close",
+     "height": "chest",
+     "az": 0,
+     "at": 0
+    }
+   ]
+  },
+  {
+   "text": "\"Never more.",
+   "set": "porch",
+   "place": {
+    "me": [
+     -0.5,
+     -3.0,
+     0
+    ],
+    "grandpa": [
+     -5.5,
+     -3.5,
+     10
+    ]
+   },
+   "do": [
+    {
+     "who": "grandpa",
+     "do": "face",
+     "face": "grin",
+     "at": 0
+    },
+    {
+     "who": "grandpa",
+     "do": "nod",
+     "at": 0.1
+    }
+   ],
+   "props": [
+    {
+     "prop": "clock_tower",
+     "name": "tower",
+     "pos": [
+      26,
+      -150,
+      -14
+     ],
+     "yaw": 0,
+     "scale": 1.3
+    },
+    {
+     "prop": "porch_glow",
+     "name": "light",
+     "pos": [
+      -11.7,
+      4.2,
+      6.0
+     ],
+     "yaw": 0
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "shots": [
+    {
+     "on": "grandpa",
+     "size": "xclose",
+     "height": "chest",
+     "az": 10,
+     "at": 0
+    }
+   ]
+  },
+  {
+   "text": "Never less.\"",
+   "set": "porch",
+   "place": {
+    "me": [
+     -0.5,
+     -3.0,
+     0
+    ],
+    "grandpa": [
+     -5.5,
+     -3.5,
+     10
+    ]
+   },
+   "do": [
+    {
+     "who": "grandpa",
+     "do": "face",
+     "face": "happy",
+     "at": 0
+    },
+    {
+     "who": "me",
+     "do": "face",
+     "face": "happy",
+     "at": 0
+    }
+   ],
+   "props": [
+    {
+     "prop": "clock_tower",
+     "name": "tower",
+     "pos": [
+      26,
+      -150,
+      -14
+     ],
+     "yaw": 0,
+     "scale": 1.3
+    },
+    {
+     "prop": "porch_glow",
+     "name": "light",
+     "pos": [
+      -11.7,
+      4.2,
+      6.0
+     ],
+     "yaw": 0
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "shots": [
+    {
+     "on": [
+      "me",
+      "grandpa"
+     ],
+     "size": "medium",
+     "height": "chest",
+     "az": 0,
+     "at": 0
+    }
+   ]
+  },
+  {
+   "text": "Then, far away, in the next town over, a bell rang three hundred and one.",
+   "set": "porch",
+   "place": {
+    "me": [
+     -0.5,
+     -3.0,
+     0
+    ],
+    "grandpa": [
+     -5.5,
+     -3.5,
+     10
+    ]
+   },
+   "do": [
+    {
+     "who": "me",
+     "do": "face",
+     "face": "happy",
+     "at": 0
+    },
+    {
+     "who": "grandpa",
+     "do": "face",
+     "face": "happy",
+     "at": 0
+    },
+    {
+     "who": "me",
+     "do": "shock",
+     "at": "w10"
+    },
+    {
+     "who": "me",
+     "do": "face",
+     "face": "terror",
+     "at": "w10"
+    },
+    {
+     "who": "grandpa",
+     "do": "face",
+     "face": "terror",
+     "at": "w11"
+    }
+   ],
+   "props": [
+    {
+     "prop": "clock_tower",
+     "name": "tower",
+     "pos": [
+      26,
+      -150,
+      -14
+     ],
+     "yaw": 0,
+     "scale": 1.3
+    },
+    {
+     "prop": "porch_glow",
+     "name": "light",
+     "pos": [
+      -11.7,
+      4.2,
+      6.0
+     ],
+     "yaw": 0
+    },
+    {
+     "prop": "clock_tower",
+     "name": "town",
+     "pos": [
+      -40,
+      -170,
+      -14
+     ],
+     "yaw": 0,
+     "scale": 1.3
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "sfx": [
+    [
+     "bell",
+     "rang",
+     0.6
+    ],
+    [
+     "fall",
+     "three",
+     0.5
+    ]
+   ],
+   "signs": [
+    {
+     "text": "301",
+     "show": "w11",
+     "color": "#ef4444",
+     "size": 1.7,
+     "pos": [
+      -3.0,
+      -6.0,
+      8.5
+     ]
+    }
+   ],
+   "not_shown": {
+    "bell": "the bell is far away in the next town; you see that town's clock tower behind them"
+   },
+   "shots": [
+    {
+     "on": [
+      "me",
+      "grandpa"
+     ],
+     "size": "wide",
+     "height": "chest",
+     "az": 0,
+     "at": 0
+    },
+    {
+     "on": [
+      "me",
+      "grandpa"
+     ],
+     "size": "medium",
+     "height": "chest",
+     "az": 0,
+     "at": "w10",
+     "push": true
+    }
+   ]
+  }
+ ]
+}
