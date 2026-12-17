@@ -1,0 +1,59 @@
+{
+  "use": "big modern city plaza, downtown, skyscrapers, city square, crowd gathering, roads, taxis; sunny day",
+  "look": "city",
+  "surface": "concrete",
+  "ambience": null,
+  "stage": [
+    -30,
+    -30,
+    30,
+    30
+  ],
+  "regions": [
+    [
+      [
+        -41,
+        -41,
+        41,
+        41
+      ],
+      "concrete"
+    ]
+  ],
+  "lanes": [
+    [
+      -38,
+      38,
+      38,
+      38
+    ],
+    [
+      -38,
+      -38,
+      38,
+      -38
+    ]
+  ],
+  "spots": [
+    [
+      -30,
+      30,
+      200
+    ],
+    [
+      30,
+      30,
+      160
+    ],
+    [
+      -30,
+      -30,
+      20
+    ],
+    [
+      30,
+      -30,
+      -20
+    ]
+  ]
+}

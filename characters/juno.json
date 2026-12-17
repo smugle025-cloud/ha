@@ -1,0 +1,295 @@
+{
+ "name": "juno",
+ "body_from": "ben",
+ "role": "Juno, the kid who caught the golden ticket (main character)",
+ "height": 1.0,
+ "skin": "#F5CD30",
+ "hair_from": "dad_rain",
+ "hair_tint": "#ff8a2a",
+ "shirt": {
+  "color": "#0d9488",
+  "sleeves": "long",
+  "cuff": "#0d9488",
+  "front": [
+   {
+    "band": [
+     32,
+     64
+    ],
+    "color": "#f8fafc"
+   },
+   {
+    "band": [
+     96,
+     128
+    ],
+    "color": "#f8fafc"
+   },
+   {
+    "band": [
+     160,
+     192
+    ],
+    "color": "#f8fafc"
+   },
+   {
+    "band": [
+     224,
+     256
+    ],
+    "color": "#f8fafc"
+   },
+   {
+    "band": [
+     288,
+     320
+    ],
+    "color": "#f8fafc"
+   },
+   {
+    "band": [
+     352,
+     384
+    ],
+    "color": "#f8fafc"
+   },
+   {
+    "band": [
+     416,
+     448
+    ],
+    "color": "#f8fafc"
+   },
+   {
+    "band": [
+     480,
+     512
+    ],
+    "color": "#f8fafc"
+   },
+   {
+    "rect": [
+     286,
+     150,
+     456,
+     262
+    ],
+    "color": "#b45309",
+    "radius": 14
+   },
+   {
+    "rect": [
+     294,
+     158,
+     448,
+     254
+    ],
+    "color": "#fbbf24",
+    "radius": 10
+   },
+   {
+    "circle": [
+     294,
+     206,
+     14
+    ],
+    "color": "#0d9488"
+   },
+   {
+    "circle": [
+     448,
+     206,
+     14
+    ],
+    "color": "#0d9488"
+   },
+   {
+    "text": "07",
+    "at": [
+     371,
+     206
+    ],
+    "size": 82,
+    "color": "#1e293b"
+   }
+  ],
+  "back": [
+   {
+    "band": [
+     32,
+     64
+    ],
+    "color": "#f8fafc"
+   },
+   {
+    "band": [
+     96,
+     128
+    ],
+    "color": "#f8fafc"
+   },
+   {
+    "band": [
+     160,
+     192
+    ],
+    "color": "#f8fafc"
+   },
+   {
+    "band": [
+     224,
+     256
+    ],
+    "color": "#f8fafc"
+   },
+   {
+    "band": [
+     288,
+     320
+    ],
+    "color": "#f8fafc"
+   },
+   {
+    "band": [
+     352,
+     384
+    ],
+    "color": "#f8fafc"
+   },
+   {
+    "band": [
+     416,
+     448
+    ],
+    "color": "#f8fafc"
+   },
+   {
+    "band": [
+     480,
+     512
+    ],
+    "color": "#f8fafc"
+   }
+  ],
+  "arm": [
+   {
+    "band": [
+     32,
+     64
+    ],
+    "color": "#f8fafc"
+   },
+   {
+    "band": [
+     96,
+     128
+    ],
+    "color": "#f8fafc"
+   },
+   {
+    "band": [
+     160,
+     192
+    ],
+    "color": "#f8fafc"
+   },
+   {
+    "band": [
+     224,
+     256
+    ],
+    "color": "#f8fafc"
+   },
+   {
+    "band": [
+     288,
+     320
+    ],
+    "color": "#f8fafc"
+   },
+   {
+    "band": [
+     352,
+     384
+    ],
+    "color": "#f8fafc"
+   },
+   {
+    "band": [
+     416,
+     448
+    ],
+    "color": "#f8fafc"
+   },
+   {
+    "band": [
+     480,
+     512
+    ],
+    "color": "#f8fafc"
+   },
+   {
+    "band": [
+     544,
+     576
+    ],
+    "color": "#f8fafc"
+   },
+   {
+    "band": [
+     608,
+     640
+    ],
+    "color": "#f8fafc"
+   },
+   {
+    "band": [
+     672,
+     704
+    ],
+    "color": "#f8fafc"
+   },
+   {
+    "band": [
+     736,
+     768
+    ],
+    "color": "#f8fafc"
+   },
+   {
+    "band": [
+     800,
+     832
+    ],
+    "color": "#f8fafc"
+   },
+   {
+    "band": [
+     864,
+     896
+    ],
+    "color": "#f8fafc"
+   },
+   {
+    "band": [
+     928,
+     960
+    ],
+    "color": "#f8fafc"
+   },
+   {
+    "band": [
+     992,
+     1024
+    ],
+    "color": "#f8fafc"
+   }
+  ]
+ },
+ "pants": {
+  "color": "#1e293b",
+  "shoes": "#f8fafc",
+  "sole": "#0f172a",
+  "laces": "#0d9488"
+ }
+}
