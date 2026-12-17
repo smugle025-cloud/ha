@@ -842,6 +842,45 @@ def tower_bell(k):
     k.sphere(0.45, (0, 0, -3.5), "#3a2a10")
 
 
+def golden_ticket(k):
+    """The giant golden wish ticket (6 x 3 studs, standing up, faces +y; bottom at z 0): glowing gold card with a
+    darker border, round notches at both ends and a big star. Scale it 3-4x for the falling-from-the-sky shots."""
+    k.box((6.0, 0.25, 3.0), (0, 0, 1.5), "#f5b400", rough=0.2, emit=0.9, bevel=0.08)
+    for sy in (-1, 1):                                                         # border on both faces
+        k.box((5.6, 0.06, 0.16), (0, sy * 0.14, 2.75), "#b45309", emit=0.4, bevel=0.0)
+        k.box((5.6, 0.06, 0.16), (0, sy * 0.14, 0.25), "#b45309", emit=0.4, bevel=0.0)
+        k.box((0.16, 0.06, 2.66), (-2.72, sy * 0.14, 1.5), "#b45309", emit=0.4, bevel=0.0)
+        k.box((0.16, 0.06, 2.66), (2.72, sy * 0.14, 1.5), "#b45309", emit=0.4, bevel=0.0)
+        k.box((0.06, 0.06, 2.3), (1.6, sy * 0.14, 1.5), "#b45309", emit=0.4, bevel=0.0)    # tear line
+        for i in range(5):                                                     # star (5 slim rays)
+            a = math.radians(90 + i * 72)
+            k.box((0.28, 0.06, 1.0), (-0.6 + 0.42 * math.cos(a), sy * 0.15, 1.5 + 0.42 * math.sin(a)),
+                  "#fff7d6", rot=(0, -(i * 72), 0), emit=3.0, bevel=0.0)
+    for sx in (-1, 1):                                                         # notches
+        k.cyl(0.42, 0.3, (sx * 3.0, 0, 1.5), "#7c2d12", rot=(90, 0, 0), emit=0.2, bevel=0.0)
+
+
+def sky_portal(k):
+    """A glowing hole opening in the sky (lies flat, centre at z 0; put it high, e.g. z 140): a gold ring with a
+    white-gold light inside and rays. Grow it with path scale 0.01 -> 1."""
+    k.torus(30.0, 2.2, (0, 0, 0), "#fbbf24", emit=6.0)
+    k.cyl(28.5, 0.6, (0, 0, 0.2), "#fff3c4", emit=9.0, bevel=0.0, sides=48)
+    k.torus(22.0, 0.8, (0, 0, -0.4), "#ffffff", emit=10.0)
+    for i in range(12):
+        a = 360.0 * i / 12
+        x, y = 38.0 * math.cos(math.radians(a)), 38.0 * math.sin(math.radians(a))
+        k.box((14.0, 1.2, 0.5), (x, y, 0), "#ffd76a", rot=(0, 0, a), emit=5.0, bevel=0.0)
+
+
+def wish_ticket(k):
+    """Hand-size golden wish ticket (1.4 x 0.7), glowing a little, with a star and notches."""
+    k.box((1.4, 0.06, 0.7), (0, 0, 0.35), "#f5b400", rough=0.2, emit=1.2, bevel=0.02)
+    k.box((0.04, 0.07, 0.55), (0.38, 0, 0.35), "#b45309", bevel=0.0)
+    k.box((0.3, 0.07, 0.3), (-0.2, 0, 0.35), "#fff7d6", rot=(0, 45, 0), emit=2.5, bevel=0.0)
+    for sx in (-1, 1):
+        k.cyl(0.1, 0.08, (sx * 0.7, 0, 0.35), "#7c2d12", rot=(90, 0, 0), bevel=0.0)
+
+
 def porch_glow(k):
     """A porch light bulb's glow (a warm glowing ball, radius 0.6): flicker it with path scale 1 <-> 0.01."""
     k.sphere(0.45, (0, 0, 0), "#ffd27a", emit=14.0)
@@ -868,7 +907,7 @@ BUILDERS = {name: fn for name, fn in globals().items() if callable(fn) and name 
     "swing_set bleachers stairs marker pool_noodle oven_mitt mailbag microphone soccer_ball cereal_bowl wedding_arch "
     "rocking_chair shelf_photo sandbox slide jungle_gym exam_bed medical_cabinet maze_door maze_slab door_leaf "
     "statue_broken puddle fallen_slab map_paper map_stack map_pile pizza_box_open finish_ribbon trophy talent_stage big_sword light_bow light_arrow "
-    "sea_fruit fruit_table fireball fish bubble gold_sack pirate_ship clock_tower tower_bell porch_glow dark_eyes bell_rope").split()}
+    "sea_fruit fruit_table fireball fish bubble gold_sack pirate_ship clock_tower tower_bell porch_glow dark_eyes bell_rope golden_ticket sky_portal wish_ticket").split()}
 
 
 def build(name, parent=None):

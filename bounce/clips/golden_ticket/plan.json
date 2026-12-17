@@ -1,0 +1,1712 @@
+{
+ "cast": {
+  "me": "juno",
+  "mia": "mia",
+  "theo": "theo",
+  "lily": "lily",
+  "jax": "jax",
+  "kai": "kai"
+ },
+ "extras": [
+  "mia",
+  "theo",
+  "lily",
+  "jax",
+  "kai",
+  "milo",
+  "ivy",
+  "dex",
+  "nora",
+  "tess",
+  "zoe",
+  "remy",
+  "skye"
+ ],
+ "beats": [
+  {
+   "text": "In this world, once a year, a giant golden ticket falls from the sky.",
+   "set": "metro_plaza",
+   "place": {
+    "me": [
+     0.0,
+     0.0,
+     0
+    ],
+    "mia": [
+     -7.0,
+     -1.0,
+     -90
+    ],
+    "theo": [
+     7.0,
+     -1.0,
+     90
+    ]
+   },
+   "do": [
+    {
+     "who": "mia",
+     "do": "look",
+     "nod": -25,
+     "at": 0
+    },
+    {
+     "who": "theo",
+     "do": "look",
+     "nod": -25,
+     "at": 0
+    },
+    {
+     "who": "me",
+     "do": "face",
+     "face": "shock",
+     "at": 0
+    }
+   ],
+   "frames": [
+    {
+     "name": "city",
+     "pos": [
+      0,
+      0,
+      0
+     ],
+     "size": [
+      110,
+      110,
+      30
+     ]
+    }
+   ],
+   "props": [
+    {
+     "prop": "golden_ticket",
+     "name": "ticket",
+     "pos": [
+      0,
+      -2,
+      70
+     ],
+     "yaw": 0,
+     "path": [
+      [
+       0,
+       0,
+       -2,
+       0,
+       70,
+       0,
+       4.0
+      ],
+      [
+       "w14",
+       0,
+       -2,
+       220,
+       63,
+       0,
+       4.0
+      ]
+     ]
+    }
+   ],
+   "sfx": [
+    [
+     "whoosh",
+     0,
+     0.8
+    ],
+    [
+     "sparkle",
+     "w7",
+     0.7
+    ]
+   ],
+   "look": "aerial",
+   "not_shown": {
+    "falls": "the giant ticket prop falls through the sky (moving prop path)"
+   },
+   "signs": [
+    {
+     "text": "1 TICKET / YEAR",
+     "show": "w3",
+     "color": "#facc15",
+     "size": 1.6,
+     "pos": [
+      0,
+      -2,
+      40
+     ],
+     "hide": "w8"
+    }
+   ],
+   "shots": [
+    {
+     "on": "prop:city",
+     "size": "medium",
+     "height": "top",
+     "az": 20,
+     "at": 0
+    },
+    {
+     "on": "prop:ticket",
+     "size": "wide",
+     "height": "chest",
+     "az": 0,
+     "at": "w8"
+    }
+   ],
+   "followers": [
+    {
+     "leader": "mia",
+     "n": 30,
+     "cols": 6,
+     "gap": 4.6,
+     "back": 3.0,
+     "row": 3.6
+    },
+    {
+     "leader": "theo",
+     "n": 30,
+     "cols": 6,
+     "gap": 4.6,
+     "back": 3.0,
+     "row": 3.6
+    }
+   ],
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "text": "Whoever catches it gets one wish.",
+   "set": "metro_plaza",
+   "place": {
+    "me": [
+     0.0,
+     0.0,
+     0
+    ],
+    "mia": [
+     -7.0,
+     -1.0,
+     -90
+    ],
+    "theo": [
+     7.0,
+     -1.0,
+     90
+    ]
+   },
+   "do": [
+    {
+     "who": "mia",
+     "do": "pose",
+     "pose": "both_arms_up",
+     "at": 0.1,
+     "face": "happy"
+    },
+    {
+     "who": "theo",
+     "do": "pose",
+     "pose": "both_arms_up",
+     "at": 0.2,
+     "face": "happy"
+    },
+    {
+     "who": "me",
+     "do": "look",
+     "nod": -25,
+     "at": 0
+    },
+    {
+     "who": "me",
+     "do": "face",
+     "face": "happy",
+     "at": 0
+    }
+   ],
+   "props": [
+    {
+     "prop": "golden_ticket",
+     "name": "ticket",
+     "pos": [
+      0,
+      -4,
+      26
+     ],
+     "yaw": 20,
+     "path": [
+      [
+       0,
+       0,
+       -4,
+       20,
+       26,
+       0,
+       2.0
+      ],
+      [
+       2.5,
+       0,
+       -4,
+       120,
+       20,
+       0,
+       2.0
+      ]
+     ]
+    }
+   ],
+   "signs": [
+    {
+     "text": "1 WISH",
+     "show": "wish",
+     "color": "#facc15",
+     "size": 1.5,
+     "pos": [
+      0,
+      -4,
+      13
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "on": "mia",
+     "size": "medium",
+     "height": "chest",
+     "az": 0,
+     "at": 0
+    },
+    {
+     "on": "prop:ticket",
+     "size": "medium",
+     "height": "chest",
+     "az": 0,
+     "at": "w3"
+    }
+   ],
+   "followers": [
+    {
+     "leader": "mia",
+     "n": 30,
+     "cols": 6,
+     "gap": 4.6,
+     "back": 3.0,
+     "row": 3.6
+    },
+    {
+     "leader": "theo",
+     "n": 30,
+     "cols": 6,
+     "gap": 4.6,
+     "back": 3.0,
+     "row": 3.6
+    }
+   ],
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "text": "The whole city waits in the square.",
+   "set": "metro_plaza",
+   "place": {
+    "me": [
+     0.0,
+     0.0,
+     0
+    ],
+    "mia": [
+     -7.0,
+     -1.0,
+     -90
+    ],
+    "theo": [
+     7.0,
+     -1.0,
+     90
+    ]
+   },
+   "do": [
+    {
+     "who": "mia",
+     "do": "look",
+     "nod": -25,
+     "at": 0
+    },
+    {
+     "who": "theo",
+     "do": "look",
+     "nod": -25,
+     "at": 0
+    },
+    {
+     "who": "me",
+     "do": "face",
+     "face": "happy",
+     "at": 0
+    }
+   ],
+   "frames": [
+    {
+     "name": "city",
+     "pos": [
+      0,
+      0,
+      0
+     ],
+     "size": [
+      110,
+      110,
+      30
+     ]
+    }
+   ],
+   "look": "aerial",
+   "props": [
+    {
+     "prop": "golden_ticket",
+     "name": "ticket",
+     "pos": [
+      0,
+      -4,
+      22
+     ],
+     "yaw": 120,
+     "path": [
+      [
+       0,
+       0,
+       -4,
+       120,
+       22,
+       0,
+       2.0
+      ],
+      [
+       2.5,
+       0,
+       -4,
+       220,
+       17,
+       0,
+       2.0
+      ]
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "on": "prop:city",
+     "size": "medium",
+     "height": "top",
+     "az": -30,
+     "at": 0
+    },
+    {
+     "on": "theo",
+     "size": "wide",
+     "height": "high",
+     "az": 0,
+     "at": "waits"
+    }
+   ],
+   "followers": [
+    {
+     "leader": "mia",
+     "n": 30,
+     "cols": 6,
+     "gap": 4.6,
+     "back": 3.0,
+     "row": 3.6
+    },
+    {
+     "leader": "theo",
+     "n": 30,
+     "cols": 6,
+     "gap": 4.6,
+     "back": 3.0,
+     "row": 3.6
+    }
+   ],
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "text": "This year, it fell right toward me.",
+   "set": "metro_plaza",
+   "place": {
+    "me": [
+     0.0,
+     0.0,
+     0
+    ],
+    "mia": [
+     -7.0,
+     -1.0,
+     -90
+    ],
+    "theo": [
+     7.0,
+     -1.0,
+     90
+    ]
+   },
+   "do": [
+    {
+     "who": "mia",
+     "do": "look",
+     "nod": -25,
+     "at": 0
+    },
+    {
+     "who": "theo",
+     "do": "look",
+     "nod": -25,
+     "at": 0
+    },
+    {
+     "who": "me",
+     "do": "look",
+     "nod": -30,
+     "at": 0
+    },
+    {
+     "who": "me",
+     "do": "face",
+     "face": "shock",
+     "at": "w3"
+    }
+   ],
+   "props": [
+    {
+     "prop": "golden_ticket",
+     "name": "ticket",
+     "pos": [
+      0,
+      -4,
+      17
+     ],
+     "yaw": 220,
+     "path": [
+      [
+       0,
+       0,
+       -4,
+       220,
+       17,
+       0,
+       2.0
+      ],
+      [
+       "w7",
+       0,
+       -1.0,
+       360,
+       8.5,
+       0,
+       1.2
+      ]
+     ]
+    }
+   ],
+   "sfx": [
+    [
+     "whoosh",
+     "fell",
+     0.7
+    ]
+   ],
+   "not_shown": {
+    "fell": "the ticket prop drops toward Juno (moving prop path)"
+   },
+   "shots": [
+    {
+     "on": "prop:ticket",
+     "size": "medium",
+     "height": "chest",
+     "az": 0,
+     "at": 0
+    },
+    {
+     "on": "me",
+     "size": "close",
+     "height": "chest",
+     "az": 0,
+     "at": "w5"
+    }
+   ],
+   "followers": [
+    {
+     "leader": "mia",
+     "n": 30,
+     "cols": 6,
+     "gap": 4.6,
+     "back": 3.0,
+     "row": 3.6
+    },
+    {
+     "leader": "theo",
+     "n": 30,
+     "cols": 6,
+     "gap": 4.6,
+     "back": 3.0,
+     "row": 3.6
+    }
+   ],
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "text": "I jumped, and I caught it.",
+   "set": "metro_plaza",
+   "place": {
+    "me": [
+     0.0,
+     0.0,
+     0
+    ],
+    "mia": [
+     -7.0,
+     -1.0,
+     -90
+    ],
+    "theo": [
+     7.0,
+     -1.0,
+     90
+    ]
+   },
+   "do": [
+    {
+     "who": "mia",
+     "do": "look",
+     "nod": -25,
+     "at": 0
+    },
+    {
+     "who": "theo",
+     "do": "look",
+     "nod": -25,
+     "at": 0
+    },
+    {
+     "who": "me",
+     "do": "jump",
+     "height": 4.0,
+     "at": "w1"
+    },
+    {
+     "who": "me",
+     "do": "hold",
+     "item": "wish_ticket",
+     "at": "w4",
+     "face": "happy"
+    }
+   ],
+   "props": [
+    {
+     "prop": "golden_ticket",
+     "name": "ticket",
+     "pos": [
+      0,
+      -1.0,
+      8.5
+     ],
+     "yaw": 0,
+     "path": [
+      [
+       0,
+       0,
+       -1.0,
+       0,
+       8.5,
+       0,
+       1.2
+      ],
+      [
+       "w4",
+       0,
+       -0.6,
+       0,
+       7.0,
+       0,
+       0.6
+      ],
+      [
+       "w4+0.05",
+       0,
+       -0.6,
+       0,
+       7.0,
+       0,
+       0.01
+      ]
+     ]
+    }
+   ],
+   "sfx": [
+    [
+     "boing",
+     "jumped",
+     0.8
+    ],
+    [
+     "sparkle",
+     "caught",
+     0.9
+    ]
+   ],
+   "shots": [
+    {
+     "on": "me",
+     "size": "medium",
+     "height": "ground",
+     "az": 0,
+     "at": 0,
+     "push": true
+    }
+   ],
+   "followers": [
+    {
+     "leader": "mia",
+     "n": 30,
+     "cols": 6,
+     "gap": 4.6,
+     "back": 3.0,
+     "row": 3.6
+    },
+    {
+     "leader": "theo",
+     "n": 30,
+     "cols": 6,
+     "gap": 4.6,
+     "back": 3.0,
+     "row": 3.6
+    }
+   ],
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "text": "The crowd went silent.",
+   "set": "metro_plaza",
+   "place": {
+    "me": [
+     0.0,
+     0.0,
+     0
+    ],
+    "mia": [
+     -7.0,
+     -1.0,
+     -90
+    ],
+    "theo": [
+     7.0,
+     -1.0,
+     90
+    ]
+   },
+   "do": [
+    {
+     "who": "mia",
+     "do": "face",
+     "face": "shock",
+     "at": 0
+    },
+    {
+     "who": "theo",
+     "do": "face",
+     "face": "shock",
+     "at": 0
+    },
+    {
+     "who": "me",
+     "do": "hold",
+     "item": "wish_ticket",
+     "at": 0
+    }
+   ],
+   "shots": [
+    {
+     "on": "mia",
+     "size": "close",
+     "height": "chest",
+     "az": 0,
+     "at": 0
+    },
+    {
+     "on": "theo",
+     "size": "wide",
+     "height": "high",
+     "az": 0,
+     "at": "w3"
+    }
+   ],
+   "followers": [
+    {
+     "leader": "mia",
+     "n": 30,
+     "cols": 6,
+     "gap": 4.6,
+     "back": 3.0,
+     "row": 3.6
+    },
+    {
+     "leader": "theo",
+     "n": 30,
+     "cols": 6,
+     "gap": 4.6,
+     "back": 3.0,
+     "row": 3.6
+    }
+   ],
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "text": "I wished for my mom to come home.",
+   "set": "metro_plaza",
+   "place": {
+    "me": [
+     0.0,
+     0.0,
+     0
+    ],
+    "mia": [
+     -7.0,
+     -1.0,
+     -90
+    ],
+    "theo": [
+     7.0,
+     -1.0,
+     90
+    ]
+   },
+   "do": [
+    {
+     "who": "me",
+     "do": "hold",
+     "item": "wish_ticket",
+     "at": 0
+    },
+    {
+     "who": "me",
+     "do": "face",
+     "face": "sad",
+     "at": 0
+    },
+    {
+     "who": "me",
+     "do": "face",
+     "face": "happy",
+     "at": "w7"
+    }
+   ],
+   "signs": [
+    {
+     "text": "COME HOME, MOM",
+     "show": "w4",
+     "color": "#facc15",
+     "size": 1.1,
+     "pos": [
+      0,
+      -3,
+      9.0
+     ]
+    }
+   ],
+   "not_shown": {
+    "mom": "Juno's mom is gone; the wish shows as a gold COME HOME, MOM sign over Juno",
+    "home": "the wish, shown by the COME HOME, MOM sign"
+   },
+   "shots": [
+    {
+     "on": "me",
+     "size": "close",
+     "height": "chest",
+     "az": 15,
+     "at": 0,
+     "push": true
+    }
+   ],
+   "followers": [
+    {
+     "leader": "mia",
+     "n": 30,
+     "cols": 6,
+     "gap": 4.6,
+     "back": 3.0,
+     "row": 3.6
+    },
+    {
+     "leader": "theo",
+     "n": 30,
+     "cols": 6,
+     "gap": 4.6,
+     "back": 3.0,
+     "row": 3.6
+    }
+   ],
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "text": "The ticket glowed, and the sky opened up.",
+   "set": "metro_plaza",
+   "place": {
+    "me": [
+     0.0,
+     0.0,
+     0
+    ],
+    "mia": [
+     -7.0,
+     -1.0,
+     -90
+    ],
+    "theo": [
+     7.0,
+     -1.0,
+     90
+    ]
+   },
+   "do": [
+    {
+     "who": "mia",
+     "do": "look",
+     "nod": -25,
+     "at": 0
+    },
+    {
+     "who": "theo",
+     "do": "look",
+     "nod": -25,
+     "at": 0
+    },
+    {
+     "who": "me",
+     "do": "hold",
+     "item": "wish_ticket",
+     "at": 0
+    },
+    {
+     "who": "me",
+     "do": "face",
+     "face": "shock",
+     "at": "w2"
+    },
+    {
+     "who": "me",
+     "do": "look",
+     "nod": -30,
+     "at": "w5"
+    }
+   ],
+   "props": [
+    {
+     "prop": "sky_portal",
+     "name": "portal",
+     "pos": [
+      0,
+      -70,
+      95
+     ],
+     "yaw": 0,
+     "path": [
+      [
+       0,
+       0,
+       -70,
+       0,
+       95,
+       70,
+       0.01
+      ],
+      [
+       "w4",
+       0,
+       -70,
+       0,
+       95,
+       70,
+       0.01
+      ],
+      [
+       "w7",
+       0,
+       -70,
+       0,
+       95,
+       70,
+       1.0
+      ]
+     ]
+    }
+   ],
+   "sfx": [
+    [
+     "sparkle",
+     "glowed",
+     1.0
+    ],
+    [
+     "rise",
+     "sky",
+     0.9
+    ]
+   ],
+   "not_shown": {
+    "ticket": "Juno is holding the golden ticket (wish_ticket hand prop)"
+   },
+   "effects": [
+    {
+     "at": "glowed",
+     "kind": "flash",
+     "color": "#ffd76a",
+     "peak": 0.5
+    }
+   ],
+   "shots": [
+    {
+     "on": "me",
+     "size": "close",
+     "height": "chest",
+     "az": 0,
+     "at": 0
+    },
+    {
+     "on": "prop:portal",
+     "size": "wide",
+     "height": "ground",
+     "az": 0,
+     "at": "w5"
+    }
+   ],
+   "followers": [
+    {
+     "leader": "mia",
+     "n": 30,
+     "cols": 6,
+     "gap": 4.6,
+     "back": 3.0,
+     "row": 3.6
+    },
+    {
+     "leader": "theo",
+     "n": 30,
+     "cols": 6,
+     "gap": 4.6,
+     "back": 3.0,
+     "row": 3.6
+    }
+   ],
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "text": "But it wasn't my mom who came down.",
+   "set": "metro_plaza",
+   "place": {
+    "me": [
+     0.0,
+     0.0,
+     0
+    ],
+    "mia": [
+     -7.0,
+     -1.0,
+     -90
+    ],
+    "theo": [
+     7.0,
+     -1.0,
+     90
+    ]
+   },
+   "do": [
+    {
+     "who": "mia",
+     "do": "look",
+     "nod": -25,
+     "at": 0
+    },
+    {
+     "who": "theo",
+     "do": "look",
+     "nod": -25,
+     "at": 0
+    },
+    {
+     "who": "me",
+     "do": "hold",
+     "item": "wish_ticket",
+     "at": 0
+    },
+    {
+     "who": "me",
+     "do": "look",
+     "nod": -30,
+     "at": 0
+    },
+    {
+     "who": "me",
+     "do": "face",
+     "face": "worried",
+     "at": "wasn't"
+    }
+   ],
+   "props": [
+    {
+     "prop": "sky_portal",
+     "name": "portal",
+     "pos": [
+      0,
+      -70,
+      95
+     ],
+     "yaw": 0,
+     "path": [
+      [
+       0,
+       0,
+       -70,
+       0,
+       95,
+       70,
+       1.0
+      ]
+     ]
+    }
+   ],
+   "not_shown": {
+    "mom": "the point is that she does NOT come down"
+   },
+   "shots": [
+    {
+     "on": "me",
+     "size": "wide",
+     "height": "ground",
+     "az": 0,
+     "at": 0
+    }
+   ],
+   "followers": [
+    {
+     "leader": "mia",
+     "n": 30,
+     "cols": 6,
+     "gap": 4.6,
+     "back": 3.0,
+     "row": 3.6
+    },
+    {
+     "leader": "theo",
+     "n": 30,
+     "cols": 6,
+     "gap": 4.6,
+     "back": 3.0,
+     "row": 3.6
+    }
+   ],
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "text": "It was a second ticket.",
+   "set": "metro_plaza",
+   "place": {
+    "me": [
+     0.0,
+     0.0,
+     0
+    ],
+    "mia": [
+     -7.0,
+     -1.0,
+     -90
+    ],
+    "theo": [
+     7.0,
+     -1.0,
+     90
+    ]
+   },
+   "do": [
+    {
+     "who": "mia",
+     "do": "look",
+     "nod": -25,
+     "at": 0
+    },
+    {
+     "who": "theo",
+     "do": "look",
+     "nod": -25,
+     "at": 0
+    },
+    {
+     "who": "me",
+     "do": "hold",
+     "item": "wish_ticket",
+     "at": 0
+    },
+    {
+     "who": "me",
+     "do": "face",
+     "face": "shock",
+     "at": "w3"
+    }
+   ],
+   "props": [
+    {
+     "prop": "sky_portal",
+     "name": "portal",
+     "pos": [
+      0,
+      -70,
+      95
+     ],
+     "yaw": 0,
+     "path": [
+      [
+       0,
+       0,
+       -70,
+       0,
+       95,
+       70,
+       1.0
+      ]
+     ]
+    },
+    {
+     "prop": "golden_ticket",
+     "name": "ticket",
+     "pos": [
+      0,
+      -6,
+      20
+     ],
+     "yaw": 0,
+     "path": [
+      [
+       0,
+       0,
+       -6,
+       0,
+       20,
+       0,
+       1.5
+      ],
+      [
+       "w4",
+       0,
+       -5,
+       180,
+       8,
+       0,
+       1.5
+      ]
+     ]
+    }
+   ],
+   "sfx": [
+    [
+     "whoosh",
+     0,
+     0.7
+    ],
+    [
+     "ding",
+     "ticket",
+     0.8
+    ]
+   ],
+   "signs": [
+    {
+     "text": "#2",
+     "show": "w3",
+     "color": "#facc15",
+     "size": 1.4,
+     "pos": [
+      0,
+      -5,
+      14
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "on": "prop:ticket",
+     "size": "wide",
+     "height": "chest",
+     "az": 0,
+     "at": 0
+    }
+   ],
+   "followers": [
+    {
+     "leader": "mia",
+     "n": 30,
+     "cols": 6,
+     "gap": 4.6,
+     "back": 3.0,
+     "row": 3.6
+    },
+    {
+     "leader": "theo",
+     "n": 30,
+     "cols": 6,
+     "gap": 4.6,
+     "back": 3.0,
+     "row": 3.6
+    }
+   ],
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "text": "And on the back, in gold letters, it said:",
+   "set": "metro_plaza",
+   "place": {
+    "me": [
+     0.0,
+     0.0,
+     0
+    ],
+    "mia": [
+     -7.0,
+     -1.0,
+     -90
+    ],
+    "theo": [
+     7.0,
+     -1.0,
+     90
+    ]
+   },
+   "do": [
+    {
+     "who": "me",
+     "do": "hold",
+     "item": "wish_ticket",
+     "at": 0
+    },
+    {
+     "who": "me",
+     "do": "face",
+     "face": "worried",
+     "at": 0
+    }
+   ],
+   "props": [
+    {
+     "prop": "golden_ticket",
+     "name": "ticket",
+     "pos": [
+      0,
+      -5,
+      8
+     ],
+     "yaw": 180,
+     "path": [
+      [
+       0,
+       0,
+       -5,
+       180,
+       8,
+       0,
+       1.5
+      ],
+      [
+       "w3",
+       0,
+       -5,
+       360,
+       8,
+       0,
+       1.5
+      ]
+     ]
+    }
+   ],
+   "signs": [
+    {
+     "text": "...",
+     "show": "w6",
+     "color": "#7c2d12",
+     "size": 1.0,
+     "pos": [
+      0,
+      -5.4,
+      10.6
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "on": "prop:ticket",
+     "size": "close",
+     "height": "chest",
+     "az": 0,
+     "at": 0,
+     "push": true
+    }
+   ],
+   "followers": [
+    {
+     "leader": "mia",
+     "n": 30,
+     "cols": 6,
+     "gap": 4.6,
+     "back": 3.0,
+     "row": 3.6
+    },
+    {
+     "leader": "theo",
+     "n": 30,
+     "cols": 6,
+     "gap": 4.6,
+     "back": 3.0,
+     "row": 3.6
+    }
+   ],
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "text": "Now you have to give one away.",
+   "set": "metro_plaza",
+   "place": {
+    "me": [
+     0.0,
+     0.0,
+     0
+    ],
+    "mia": [
+     -7.0,
+     -1.0,
+     -90
+    ],
+    "theo": [
+     7.0,
+     -1.0,
+     90
+    ]
+   },
+   "do": [
+    {
+     "who": "me",
+     "do": "hold",
+     "item": "wish_ticket",
+     "at": 0
+    },
+    {
+     "who": "me",
+     "do": "face",
+     "face": "terror",
+     "at": "w4"
+    }
+   ],
+   "props": [
+    {
+     "prop": "golden_ticket",
+     "name": "ticket",
+     "pos": [
+      0,
+      -5,
+      8
+     ],
+     "yaw": 0,
+     "path": [
+      [
+       0,
+       0,
+       -5,
+       0,
+       8,
+       0,
+       1.5
+      ]
+     ]
+    }
+   ],
+   "sfx": [
+    [
+     "fall",
+     "give",
+     0.8
+    ]
+   ],
+   "not_shown": {
+    "give": "the ticket's back says GIVE ONE AWAY (gold sign); nobody gives anything yet"
+   },
+   "signs": [
+    {
+     "text": "GIVE ONE AWAY",
+     "show": "w4",
+     "color": "#facc15",
+     "size": 1.3,
+     "pos": [
+      0,
+      -5.4,
+      13.5
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "on": "prop:ticket",
+     "size": "medium",
+     "height": "chest",
+     "az": 0,
+     "at": 0
+    },
+    {
+     "on": "me",
+     "size": "xclose",
+     "height": "chest",
+     "az": 0,
+     "at": "w4"
+    }
+   ],
+   "followers": [
+    {
+     "leader": "mia",
+     "n": 30,
+     "cols": 6,
+     "gap": 4.6,
+     "back": 3.0,
+     "row": 3.6
+    },
+    {
+     "leader": "theo",
+     "n": 30,
+     "cols": 6,
+     "gap": 4.6,
+     "back": 3.0,
+     "row": 3.6
+    }
+   ],
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "text": "I looked up.",
+   "set": "metro_plaza",
+   "place": {
+    "me": [
+     0.0,
+     0.0,
+     0
+    ],
+    "mia": [
+     -7.0,
+     -1.0,
+     -90
+    ],
+    "theo": [
+     7.0,
+     -1.0,
+     90
+    ]
+   },
+   "do": [
+    {
+     "who": "me",
+     "do": "hold",
+     "item": "wish_ticket",
+     "at": 0
+    },
+    {
+     "who": "me",
+     "do": "look",
+     "nod": -15,
+     "at": 0.1
+    },
+    {
+     "who": "me",
+     "do": "face",
+     "face": "worried",
+     "at": 0
+    }
+   ],
+   "shots": [
+    {
+     "on": "me",
+     "size": "xclose",
+     "height": "chest",
+     "az": 0,
+     "at": 0,
+     "push": true
+    }
+   ],
+   "followers": [
+    {
+     "leader": "mia",
+     "n": 30,
+     "cols": 6,
+     "gap": 4.6,
+     "back": 3.0,
+     "row": 3.6
+    },
+    {
+     "leader": "theo",
+     "n": 30,
+     "cols": 6,
+     "gap": 4.6,
+     "back": 3.0,
+     "row": 3.6
+    }
+   ],
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "text": "And every single person in the city was staring at me.",
+   "set": "metro_plaza",
+   "place": {
+    "me": [
+     0.0,
+     0.0,
+     0
+    ],
+    "mia": [
+     -7.0,
+     -1.0,
+     -90
+    ],
+    "theo": [
+     7.0,
+     -1.0,
+     90
+    ]
+   },
+   "do": [
+    {
+     "who": "mia",
+     "do": "face",
+     "face": "evil",
+     "at": 0
+    },
+    {
+     "who": "theo",
+     "do": "face",
+     "face": "evil",
+     "at": 0
+    },
+    {
+     "who": "me",
+     "do": "face",
+     "face": "terror",
+     "at": "w8"
+    },
+    {
+     "who": "me",
+     "do": "hold",
+     "item": "wish_ticket",
+     "at": 0
+    }
+   ],
+   "frames": [
+    {
+     "name": "city",
+     "pos": [
+      0,
+      0,
+      0
+     ],
+     "size": [
+      110,
+      110,
+      30
+     ]
+    }
+   ],
+   "look": "aerial",
+   "sfx": [
+    [
+     "fall",
+     "staring",
+     0.9
+    ]
+   ],
+   "shots": [
+    {
+     "on": "prop:city",
+     "size": "medium",
+     "height": "top",
+     "az": 0,
+     "at": 0,
+     "push": true
+    },
+    {
+     "on": "mia",
+     "size": "wide",
+     "height": "chest",
+     "az": 0,
+     "at": "w8"
+    },
+    {
+     "on": "me",
+     "size": "xclose",
+     "height": "chest",
+     "az": 0,
+     "at": "w10"
+    }
+   ],
+   "followers": [
+    {
+     "leader": "mia",
+     "n": 30,
+     "cols": 6,
+     "gap": 4.6,
+     "back": 3.0,
+     "row": 3.6
+    },
+    {
+     "leader": "theo",
+     "n": 30,
+     "cols": 6,
+     "gap": 4.6,
+     "back": 3.0,
+     "row": 3.6
+    }
+   ],
+   "life": [
+    0,
+    0
+   ]
+  }
+ ]
+}
