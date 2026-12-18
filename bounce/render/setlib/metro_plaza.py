@@ -18,6 +18,49 @@ RW = 14.0           # road width
 SW = 3.5            # sidewalk width
 
 
+def _glass(name, color, rough):
+    """Reflective tinted glass: dark base, strong clear-coat style specular, a touch of metal for crisp reflections."""
+    m = mat(name, color, rough, spec=1.0)
+    b = m.node_tree.nodes["Principled BSDF"]
+    try:
+        b.inputs["Metallic"].default_value = 0.55
+        b.inputs["Coat Weight"].default_value = 0.6
+        b.inputs["Coat Roughness"].default_value = 0.02
+    except KeyError:
+        pass
+    return m
+
+
+def _metal(name, color, rough):
+    m = mat(name, color, rough, spec=0.6)
+    try:
+        m.node_tree.nodes["Principled BSDF"].inputs["Metallic"].default_value = 0.8
+    except KeyError:
+        pass
+    return m
+
+
+def _street_light(B, x, y, yaw, pole, head, glow):
+    """Tall curved street light: pole, arm reaching over the road, lamp head."""
+    c, s = math.cos(math.radians(yaw)), math.sin(math.radians(yaw))
+    B.box((x, y, 5.0), (0.35, 0.35, 10.0), pole)
+    B.box((x, y, 0.4), (0.8, 0.8, 0.8), pole)
+    B.box((x + c * 1.6, y + s * 1.6, 10.0), (3.4, 0.25, 0.25), pole, yaw)
+    B.box((x + c * 3.2, y + s * 3.2, 9.8), (1.4, 0.6, 0.3), head, yaw)
+    B.box((x + c * 3.2, y + s * 3.2, 9.62), (1.1, 0.4, 0.06), glow, yaw)
+
+
+def _traffic_light(B, x, y, yaw, pole, box_m, red, amber, green):
+    c, s = math.cos(math.radians(yaw)), math.sin(math.radians(yaw))
+    B.box((x, y, 4.0), (0.3, 0.3, 8.0), pole)
+    B.box((x + c * 2.2, y + s * 2.2, 7.8), (4.4, 0.22, 0.22), pole, yaw)
+    hx, hy = x + c * 4.0, y + s * 4.0
+    B.box((hx, hy, 7.0), (0.7, 0.7, 2.0), box_m, yaw)
+    for (dz, m) in ((0.6, red), (0.0, amber), (-0.6, green)):
+        B.box((hx - s * 0.36, hy + c * 0.36, 7.0 + dz), (0.4, 0.06, 0.4), m, yaw)
+        B.box((hx + s * 0.36, hy - c * 0.36, 7.0 + dz), (0.4, 0.06, 0.4), m, yaw)
+
+
 def _lane_marks(B, white, yellow, c, a0, a1, along_x):
     """Markings on a road whose centre line is at `c`, running from a0 to a1 (along x or along y)."""
     L = a1 - a0
@@ -51,10 +94,16 @@ def _car(B, rng, x, y, yaw, body, glass, tire):
 
 
 def _tree(B, x, y, s, leaf, leaf2, trunk, rng):
-    B.box((x, y, 1.6 * s), (0.7 * s, 0.7 * s, 3.2 * s), trunk)
-    for (dx, dy, dz, w) in ((0, 0, 4.2, 4.2), (0.9, 0.5, 5.4, 3.0), (-0.8, -0.6, 5.2, 3.0), (0.1, 0.2, 6.4, 2.4)):
-        B.box((x + dx * s, y + dy * s, dz * s), (w * s, w * s, w * 0.85 * s), leaf if rng.random() < 0.6 else leaf2,
-              rng.uniform(0, 90))
+    """Leafy round street tree: a tapered trunk and a cluster of rounded many-sided blobs."""
+    B.cone((x, y, 0), 0.45 * s, 0.3 * s, 4.2 * s, trunk, 8)
+    for (dx, dy, dz, r) in ((0, 0, 4.6, 2.6), (1.3, 0.6, 4.2, 1.8), (-1.2, -0.8, 4.4, 1.9), (0.4, -1.3, 5.6, 1.7),
+                            (-0.5, 1.1, 5.9, 1.6), (0.1, 0.1, 6.6, 1.5)):
+        m = leaf if rng.random() < 0.55 else leaf2
+        cx, cy, cz, rr = x + dx * s, y + dy * s, dz * s, r * s * rng.uniform(0.9, 1.1)
+        rot = rng.uniform(0, 1)
+        B.cone((cx, cy, cz), rr * 0.75, rr, rr * 0.55, m, 10, rot)          # lower half of a rounded blob
+        B.cone((cx, cy, cz + rr * 0.55), rr, rr * 0.7, rr * 0.45, m, 10, rot)
+        B.cone((cx, cy, cz + rr), rr * 0.7, 0.0, rr * 0.35, m, 10, rot)
 
 
 def _glass_tower(B, cx, cy, w, d, h, glass, frame, cap, mullion=True):
@@ -122,21 +171,22 @@ def build(rng, lk):
     grid = mat("mp_grid", "#6b7280", 0.8)
     white = mat("mp_white", "#f4f4f4", 0.6)
     yellow = mat("mp_yellow", "#f2c230", 0.6)
-    glass = mat("mp_glass", "#3f86d9", 0.06, spec=1.0)
-    glass2 = mat("mp_glass2", "#5fa6e8", 0.08, spec=1.0)
-    glass3 = mat("mp_glass3", "#2c5f9e", 0.05, spec=1.0)
-    frame = mat("mp_frame", "#dfe6ee", 0.35, spec=0.6)
-    frame2 = mat("mp_frame2", "#2b3442", 0.4)
+    glass = _glass("mp_glass", "#2f6fbf", 0.03)                      # mirror-like curtain walls: they reflect
+    glass2 = _glass("mp_glass2", "#4b8fd6", 0.05)                    # the sky and the towers around them
+    glass3 = _glass("mp_glass3", "#1d4a7a", 0.02)
+    glass4 = _glass("mp_glass4", "#3a5f6e", 0.04)                    # green-grey tint
+    frame = _metal("mp_frame", "#c9d1da", 0.3)
+    frame2 = _metal("mp_frame2", "#2b3442", 0.35)
     wall_w = mat("mp_wallw", "#eef0f2", 0.55)
     wall_g = mat("mp_wallg", "#a9b0bb", 0.6)
-    band = mat("mp_band", "#1f3550", 0.1, spec=0.9)
+    band = _glass("mp_band", "#1b2f47", 0.03)
     brick = S._brick_mat("mp_brick", c1="#a55444", c2="#8e4637", mortar="#c9b8b0", scale=1.3)
     brick2 = mat("mp_brick2", "#7a4436", 0.85)
-    win = emit_mat("mp_winlit", "#ffd98a", 3.0) if lights else mat("mp_win", "#24364d", 0.1, spec=0.9)
+    win = emit_mat("mp_winlit", "#ffd98a", 3.0) if lights else _glass("mp_win", "#24364d", 0.05)
     trim = mat("mp_trim", "#d9cfc4", 0.7)
     roofbox = mat("mp_roofbox", "#8c939e", 0.7)
-    leaf = mat("mp_leaf", "#4f9e3a", 0.85)
-    leaf2 = mat("mp_leaf2", "#6cb84a", 0.85)
+    leaf = mat("mp_leaf", "#3f8a2e", 0.8)
+    leaf2 = mat("mp_leaf2", "#5aa33c", 0.8)
     trunk = mat("mp_trunk", "#6b4a2f", 0.9)
     planter = mat("mp_planter", "#7d8592", 0.7)
     soil = mat("mp_soil", "#4a3628", 0.95)
@@ -157,7 +207,7 @@ def build(rng, lk):
     for k in range(-40, 41, 8):
         P.box((k, 0, 0.25), (0.4, 82.0, 0.03), grid)
         P.box((0, k, 0.25), (82.0, 0.4, 0.03), grid)
-    P.box((0, 0, 0.26), (30.0, 30.0, 0.02), mat("mp_tile2", "#aeb3bd", 0.7))      # lighter centre square
+    P.box((0, 0, 0.26), (30.0, 30.0, 0.02), S.concrete_mat("mp_tile2", tint="#a7acb5"))   # centre square
     for (x, y) in ((-34, -34), (34, -34), (-34, 34), (34, 34), (-34, 0), (34, 0), (0, -34), (0, 34),
                    (-18, -34), (18, -34), (-18, 34), (18, 34), (-34, -18), (-34, 18), (34, -18), (34, 18)):
         P.box((x, y, 0.8), (5.0, 5.0, 1.2), planter)
@@ -208,7 +258,7 @@ def build(rng, lk):
                     bw, bd = lw * rng.uniform(0.75, 1.0), ld * rng.uniform(0.75, 1.0)
                     if r < 0.45:
                         h = rng.uniform(60, 190) * tall
-                        g = (glass, glass2, glass3)[rng.randint(0, 2)]
+                        g = (glass, glass2, glass3, glass4)[rng.randint(0, 3)]
                         _glass_tower(B, bx, by, bw, bd, h, g, frame if rng.random() < 0.6 else frame2, frame2,
                                      mullion=not far)
                         if rng.random() < 0.4:                  # setback crown
@@ -227,6 +277,29 @@ def build(rng, lk):
             if not far and rng.random() < 0.8:                    # street trees on the sidewalks
                 for k in range(3):
                     _tree(B, x0 + 1.8, y0 + (k + 1) * d / 4, 0.9, leaf, leaf2, trunk, rng)
+    # ---- street furniture: street lights along the near roads, traffic lights at the near crossings
+    head = _metal("mp_lhead", "#3b4350", 0.4)
+    glow = emit_mat("mp_lglow", "#fff4d6", 5.0 if lights else 1.5)
+    tbox = mat("mp_tbox", "#1f2329", 0.5)
+    tred, tamb = emit_mat("mp_tred", "#ff3b30", 4.0), mat("mp_tamb", "#5a4a1a", 0.4)
+    tgrn = mat("mp_tgrn", "#1d3b22", 0.4)
+    for c in ROADS:
+        if abs(c) > 130:
+            continue
+        for k in range(-120, 121, 22):
+            if any(abs(k - r) < 10 for r in ROADS):
+                continue
+            off = RW / 2 + 1.2
+            _street_light(B, k, c - off, 90, pole, head, glow)
+            _street_light(B, k + 11, c + off, -90, pole, head, glow)
+            _street_light(B, c - off, k + 11, 0, pole, head, glow)
+            _street_light(B, c + off, k, 180, pole, head, glow)
+        for c2 in ROADS:
+            if abs(c2) > 130:
+                continue
+            o = RW / 2 + 1.0
+            _traffic_light(B, c - o, c2 - o, 0, pole, tbox, tred, tamb, tgrn)
+            _traffic_light(B, c + o, c2 + o, 180, pole, tbox, tred, tamb, tgrn)
     # ---- far skyline ring
     for k in range(70):
         a = 2 * math.pi * k / 70 + rng.uniform(-0.03, 0.03)
