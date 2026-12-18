@@ -147,8 +147,8 @@ beat(t, MP, SIDES, UP + [dict(who="me", do="hold", item="wish_ticket", at=0), F(
 t = "And on the back, in gold letters, it said:"
 beat(t, MP, SIDES, [dict(who="me", do="hold", item="wish_ticket", at=0), F("me", "worried", 0)],
      props=[TICKET([[0, 0, -5, 8, 180, 1.5], ["w3", 0, -5, 8, 360, 1.5]], "ticket")],
-     signs=[SIGN("...", "letters", [0, -5.4, 10.6], color="#7c2d12", size=1.0)],
-     shots=[SH("prop:ticket", "close", "chest", az=0, at=0, push=True)], **common)
+     signs=[SIGN("???", "letters", [1.3, -4.3, 10.2], color=GOLD, size=1.0)],
+     shots=[SH("prop:ticket", "wide", "chest", az=0, at=0, push=True, world_az=True)], **common)
 t = "Now you have to give one away."
 beat(t, MP, SIDES, [dict(who="me", do="hold", item="wish_ticket", at=0), F("me", "terror", "give")],
      props=[TICKET([[0, 0, -5, 8, 0, 1.5]], "ticket")],
