@@ -797,6 +797,25 @@
      "item": "wish_ticket",
      "at": "w4",
      "face": "happy"
+    },
+    {
+     "who": "me",
+     "do": "pose",
+     "pose": {
+      "rarm.swing": 88,
+      "rarm.raise": -4
+     },
+     "at": "w4+0.12",
+     "face": "happy"
+    },
+    {
+     "who": "me",
+     "do": "pose",
+     "pose": {
+      "rarm.swing": 88,
+      "rarm.raise": -4
+     },
+     "at": "w5"
     }
    ],
    "props": [

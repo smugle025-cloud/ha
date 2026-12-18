@@ -104,7 +104,10 @@ beat(t, MP, SIDES, UP + [dict(who="me", do="look", nod=-30, at=0), F("me", "shoc
      **common)
 t = "I jumped, and I caught it."
 beat(t, MP, SIDES, UP + [dict(who="me", do="jump", height=4.0, at="jumped"),
-                         dict(who="me", do="hold", item="wish_ticket", at="caught", face="happy")],
+                         dict(who="me", do="hold", item="wish_ticket", at="caught", face="happy"),
+                         dict(who="me", do="pose", pose={"rarm.swing": 88, "rarm.raise": -4}, at="w4+0.12",
+                              face="happy"),
+                         dict(who="me", do="pose", pose={"rarm.swing": 88, "rarm.raise": -4}, at="it")],
      props=[TICKET([[0, 0, -1.0, 8.5, 0, 1.2], ["w4", 0, -0.6, 7.0, 0, 0.6], ["w4+0.05", 0, -0.6, 7.0, 0, 0.01]])],
      sfx=[["boing", "jumped", 0.8], ["sparkle", "caught", 0.9]],
      shots=[SH("me", "medium", "ground", az=0, at=0, push=True)], **common)
