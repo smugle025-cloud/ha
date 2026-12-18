@@ -80,6 +80,26 @@ class Kit:
                 bm.faces.new((a, b, c, d))
         return self._ob(bm, color, loc, rot, rough, emit, 0.0, True)
 
+    def star(self, R, depth, loc, color, rot=(0, 0, 0), inner=0.45, points=5, rough=0.4, emit=0.0):
+        """A solid star (points up), flat in the x-z plane and depth thick along y."""
+        bm = bmesh.new()
+        rings = []
+        for y in (-depth / 2, depth / 2):
+            ring = []
+            for i in range(points * 2):
+                a = math.pi / 2 + math.pi * i / points
+                r = R if i % 2 == 0 else R * inner
+                ring.append(bm.verts.new((r * math.cos(a), y, r * math.sin(a))))
+            rings.append(ring)
+        cf, cb = bm.verts.new((0, -depth / 2, 0)), bm.verts.new((0, depth / 2, 0))
+        n = points * 2
+        for i in range(n):
+            j = (i + 1) % n
+            bm.faces.new((cf, rings[0][j], rings[0][i]))
+            bm.faces.new((cb, rings[1][i], rings[1][j]))
+            bm.faces.new((rings[0][i], rings[0][j], rings[1][j], rings[1][i]))
+        return self._ob(bm, color, loc, rot, rough, emit, 0.0, False)
+
     def sphere(self, r, loc, color, scale=(1, 1, 1), rough=0.5, emit=0.0):
         bm = bmesh.new()
         bmesh.ops.create_uvsphere(bm, u_segments=20, v_segments=12, radius=r)
@@ -852,10 +872,8 @@ def golden_ticket(k):
         k.box((0.16, 0.06, 2.66), (-2.72, sy * 0.14, 1.5), "#b45309", emit=0.4, bevel=0.0)
         k.box((0.16, 0.06, 2.66), (2.72, sy * 0.14, 1.5), "#b45309", emit=0.4, bevel=0.0)
         k.box((0.06, 0.06, 2.3), (1.6, sy * 0.14, 1.5), "#b45309", emit=0.4, bevel=0.0)    # tear line
-        for i in range(5):                                                     # star (5 slim rays)
-            a = math.radians(90 + i * 72)
-            k.box((0.28, 0.06, 1.0), (-0.6 + 0.42 * math.cos(a), sy * 0.15, 1.5 + 0.42 * math.sin(a)),
-                  "#fff7d6", rot=(0, -(i * 72), 0), emit=3.0, bevel=0.0)
+        k.star(0.95, 0.05, (-0.6, sy * 0.15, 1.5), "#b45309", emit=0.4)       # star with a dark outline
+        k.star(0.78, 0.07, (-0.6, sy * 0.16, 1.5), "#fff7d6", emit=3.0)
     for sx in (-1, 1):                                                         # notches
         k.cyl(0.42, 0.3, (sx * 3.0, 0, 1.5), "#7c2d12", rot=(90, 0, 0), emit=0.2, bevel=0.0)
 
@@ -876,7 +894,8 @@ def wish_ticket(k):
     """Hand-size golden wish ticket (1.4 x 0.7), glowing a little, with a star and notches."""
     k.box((1.4, 0.06, 0.7), (0, 0, 0.35), "#f5b400", rough=0.2, emit=1.2, bevel=0.02)
     k.box((0.04, 0.07, 0.55), (0.38, 0, 0.35), "#b45309", bevel=0.0)
-    k.box((0.3, 0.07, 0.3), (-0.2, 0, 0.35), "#fff7d6", rot=(0, 45, 0), emit=2.5, bevel=0.0)
+    for sy in (-1, 1):
+        k.star(0.2, 0.02, (-0.2, sy * 0.035, 0.35), "#fff7d6", emit=2.5)
     for sx in (-1, 1):
         k.cyl(0.1, 0.08, (sx * 0.7, 0, 0.35), "#7c2d12", rot=(90, 0, 0), bevel=0.0)
 
