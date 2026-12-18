@@ -55,8 +55,8 @@ MP = "metro_plaza"
 GOLD, WHITE = "#facc15", "#f8fafc"
 CITY = {"name": "city", "pos": [0, 0, 0], "size": [110, 110, 30]}
 SIDES = {"me": [0.0, 0.0, 0], "mia": [-7.0, -1.0, -90], "theo": [7.0, -1.0, 90]}
-FOLLOW = [{"leader": "mia", "n": 30, "cols": 6, "gap": 4.6, "back": 3.0, "row": 3.6},
-          {"leader": "theo", "n": 30, "cols": 6, "gap": 4.6, "back": 3.0, "row": 3.6}]
+FOLLOW = [{"leader": "mia", "n": 30, "cols": 6, "gap": 4.6, "back": 3.0, "row": 3.6, "avatars": ["ben", "zoe", "nora", "kai", "lily", "milo", "ivy", "dex", "jax", "remy", "tess", "skye", "rosa", "dad", "mom", "gary", "pizza_guy", "doctor", "lunchlady", "fogg"]},
+          {"leader": "theo", "n": 30, "cols": 6, "gap": 4.6, "back": 3.0, "row": 3.6, "avatars": ["ben", "zoe", "nora", "kai", "lily", "milo", "ivy", "dex", "jax", "remy", "tess", "skye", "rosa", "dad", "mom", "gary", "pizza_guy", "doctor", "lunchlady", "fogg"]}]
 UP = [dict(who=n, do="look", nod=-25, at=0) for n in ("mia", "theo")]
 
 
@@ -76,19 +76,19 @@ common = dict(followers=FOLLOW, life=[0, 0])
 
 # 0 hook: a giant golden ticket tumbles down over the city
 t = "In this world, once a year, a giant golden ticket falls from the sky."
-beat(t, MP, SIDES, UP + [F("me", "shock", 0)], frames=[CITY],
-     props=[TICKET([[0, 0, -2, 70, 0, 4.0], ["w14", 0, -2, 63, 220, 4.0]])],
+beat(t, MP, SIDES, UP + [F("me", "shock", 0)], frames=[CITY, {"name": "sky", "pos": [0, -2, 84], "size": [50, 3, 25]}],
+     props=[TICKET([[0, 0, -2, 100, 0, 7.0], ["w14", 0, -2, 88, 220, 7.0]])],
      sfx=[["whoosh", 0, 0.8], ["sparkle", "w7", 0.7]], look="aerial",
      not_shown={"falls": "the giant ticket prop falls through the sky (moving prop path)"},
-     signs=[SIGN("1 TICKET / YEAR", "once", [0, -2, 40], color=GOLD, size=1.6, hide="w8")],
-     shots=[SH("prop:city", "medium", "top", az=20, at=0), SH("prop:ticket", "wide", "chest", az=0, at="golden")],
+     signs=[SIGN("1 TICKET / YEAR", "once", [0, 8, 60], color=GOLD, size=3.0, hide="w8")],
+     shots=[SH("prop:city", "medium", "top", az=20, at=0), SH("prop:sky", "medium", "chest", az=0, at="golden")],
      **common)
 t = "Whoever catches it gets one wish."
 beat(t, MP, SIDES, [P("mia", "both_arms_up", 0.1, "happy"), P("theo", "both_arms_up", 0.2, "happy"),
                     dict(who="me", do="look", nod=-25, at=0), F("me", "happy", 0)],
      props=[TICKET([[0, 0, -4, 26, 20, 2.0], [2.5, 0, -4, 20, 120, 2.0]])],
      signs=[SIGN("1 WISH", "wish", [0, -4, 13], color=GOLD, size=1.5)],
-     shots=[SH("mia", "medium", "chest", az=0, at=0), SH("prop:ticket", "medium", "chest", az=0, at="gets")],
+     shots=[SH("mia", "medium", "chest", az=0, at=0), SH("prop:ticket", "wide", "chest", az=0, at="gets")],
      **common)
 t = "The whole city waits in the square."
 beat(t, MP, SIDES, UP + [F("me", "happy", 0)], frames=[CITY], look="aerial",
@@ -100,7 +100,7 @@ beat(t, MP, SIDES, UP + [dict(who="me", do="look", nod=-30, at=0), F("me", "shoc
      props=[TICKET([[0, 0, -4, 17, 220, 2.0], ["w7", 0, -1.0, 8.5, 360, 1.2]])],
      sfx=[["whoosh", "fell", 0.7]],
      not_shown={"fell": "the ticket prop drops toward Juno (moving prop path)"},
-     shots=[SH("prop:ticket", "medium", "chest", az=0, at=0), SH("me", "close", "chest", az=0, at="toward")],
+     shots=[SH("prop:ticket", "wide", "chest", az=0, at=0), SH("me", "close", "chest", az=0, at="toward")],
      **common)
 t = "I jumped, and I caught it."
 beat(t, MP, SIDES, UP + [dict(who="me", do="jump", height=4.0, at="jumped"),
@@ -164,8 +164,8 @@ beat(t, MP, SIDES, [F("mia", "evil", 0), F("theo", "evil", 0), F("me", "terror",
      shots=[SH("prop:city", "medium", "top", az=0, at=0, push=True), SH("mia", "wide", "chest", az=0, at="staring"),
             SH("me", "xclose", "chest", az=0, at="me")], **common)
 
-plan = {"cast": {"me": "juno", "mia": "mia", "theo": "theo", "lily": "lily", "jax": "jax", "kai": "kai"},
-        "extras": ["mia", "theo", "lily", "jax", "kai", "milo", "ivy", "dex", "nora", "tess", "zoe", "remy", "skye"],
+plan = {"cast": {"me": "juno", "mia": "mia", "theo": "theo", },
+        "extras": ["lily", "jax", "kai", "milo", "ivy", "dex", "nora", "tess", "zoe", "remy", "skye", "rosa", "ben"],
         "beats": beats}
 json.dump(plan, open(os.path.join(CLIP, "plan.json"), "w"), indent=1)
 print(len(beats), "beats")

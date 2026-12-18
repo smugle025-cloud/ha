@@ -2,14 +2,9 @@
  "cast": {
   "me": "juno",
   "mia": "mia",
-  "theo": "theo",
-  "lily": "lily",
-  "jax": "jax",
-  "kai": "kai"
+  "theo": "theo"
  },
  "extras": [
-  "mia",
-  "theo",
   "lily",
   "jax",
   "kai",
@@ -20,7 +15,9 @@
   "tess",
   "zoe",
   "remy",
-  "skye"
+  "skye",
+  "rosa",
+  "ben"
  ],
  "beats": [
   {
@@ -76,6 +73,19 @@
       110,
       30
      ]
+    },
+    {
+     "name": "sky",
+     "pos": [
+      0,
+      -2,
+      84
+     ],
+     "size": [
+      50,
+      3,
+      25
+     ]
     }
    ],
    "props": [
@@ -85,7 +95,7 @@
      "pos": [
       0,
       -2,
-      70
+      100
      ],
      "yaw": 0,
      "path": [
@@ -94,18 +104,18 @@
        0,
        -2,
        0,
-       70,
+       100,
        0,
-       4.0
+       7.0
       ],
       [
        "w14",
        0,
        -2,
        220,
-       63,
+       88,
        0,
-       4.0
+       7.0
       ]
      ]
     }
@@ -131,11 +141,11 @@
      "text": "1 TICKET / YEAR",
      "show": "w3",
      "color": "#facc15",
-     "size": 1.6,
+     "size": 3.0,
      "pos": [
       0,
-      -2,
-      40
+      8,
+      60
      ],
      "hide": "w8"
     }
@@ -149,8 +159,8 @@
      "at": 0
     },
     {
-     "on": "prop:ticket",
-     "size": "wide",
+     "on": "prop:sky",
+     "size": "medium",
      "height": "chest",
      "az": 0,
      "at": "w8"
@@ -163,7 +173,29 @@
      "cols": 6,
      "gap": 4.6,
      "back": 3.0,
-     "row": 3.6
+     "row": 3.6,
+     "avatars": [
+      "ben",
+      "zoe",
+      "nora",
+      "kai",
+      "lily",
+      "milo",
+      "ivy",
+      "dex",
+      "jax",
+      "remy",
+      "tess",
+      "skye",
+      "rosa",
+      "dad",
+      "mom",
+      "gary",
+      "pizza_guy",
+      "doctor",
+      "lunchlady",
+      "fogg"
+     ]
     },
     {
      "leader": "theo",
@@ -171,7 +203,29 @@
      "cols": 6,
      "gap": 4.6,
      "back": 3.0,
-     "row": 3.6
+     "row": 3.6,
+     "avatars": [
+      "ben",
+      "zoe",
+      "nora",
+      "kai",
+      "lily",
+      "milo",
+      "ivy",
+      "dex",
+      "jax",
+      "remy",
+      "tess",
+      "skye",
+      "rosa",
+      "dad",
+      "mom",
+      "gary",
+      "pizza_guy",
+      "doctor",
+      "lunchlady",
+      "fogg"
+     ]
     }
    ],
    "life": [
@@ -282,7 +336,7 @@
     },
     {
      "on": "prop:ticket",
-     "size": "medium",
+     "size": "wide",
      "height": "chest",
      "az": 0,
      "at": "w3"
@@ -295,7 +349,29 @@
      "cols": 6,
      "gap": 4.6,
      "back": 3.0,
-     "row": 3.6
+     "row": 3.6,
+     "avatars": [
+      "ben",
+      "zoe",
+      "nora",
+      "kai",
+      "lily",
+      "milo",
+      "ivy",
+      "dex",
+      "jax",
+      "remy",
+      "tess",
+      "skye",
+      "rosa",
+      "dad",
+      "mom",
+      "gary",
+      "pizza_guy",
+      "doctor",
+      "lunchlady",
+      "fogg"
+     ]
     },
     {
      "leader": "theo",
@@ -303,7 +379,29 @@
      "cols": 6,
      "gap": 4.6,
      "back": 3.0,
-     "row": 3.6
+     "row": 3.6,
+     "avatars": [
+      "ben",
+      "zoe",
+      "nora",
+      "kai",
+      "lily",
+      "milo",
+      "ivy",
+      "dex",
+      "jax",
+      "remy",
+      "tess",
+      "skye",
+      "rosa",
+      "dad",
+      "mom",
+      "gary",
+      "pizza_guy",
+      "doctor",
+      "lunchlady",
+      "fogg"
+     ]
     }
    ],
    "life": [
@@ -422,7 +520,29 @@
      "cols": 6,
      "gap": 4.6,
      "back": 3.0,
-     "row": 3.6
+     "row": 3.6,
+     "avatars": [
+      "ben",
+      "zoe",
+      "nora",
+      "kai",
+      "lily",
+      "milo",
+      "ivy",
+      "dex",
+      "jax",
+      "remy",
+      "tess",
+      "skye",
+      "rosa",
+      "dad",
+      "mom",
+      "gary",
+      "pizza_guy",
+      "doctor",
+      "lunchlady",
+      "fogg"
+     ]
     },
     {
      "leader": "theo",
@@ -430,7 +550,29 @@
      "cols": 6,
      "gap": 4.6,
      "back": 3.0,
-     "row": 3.6
+     "row": 3.6,
+     "avatars": [
+      "ben",
+      "zoe",
+      "nora",
+      "kai",
+      "lily",
+      "milo",
+      "ivy",
+      "dex",
+      "jax",
+      "remy",
+      "tess",
+      "skye",
+      "rosa",
+      "dad",
+      "mom",
+      "gary",
+      "pizza_guy",
+      "doctor",
+      "lunchlady",
+      "fogg"
+     ]
     }
    ],
    "life": [
@@ -529,7 +671,7 @@
    "shots": [
     {
      "on": "prop:ticket",
-     "size": "medium",
+     "size": "wide",
      "height": "chest",
      "az": 0,
      "at": 0
@@ -549,7 +691,29 @@
      "cols": 6,
      "gap": 4.6,
      "back": 3.0,
-     "row": 3.6
+     "row": 3.6,
+     "avatars": [
+      "ben",
+      "zoe",
+      "nora",
+      "kai",
+      "lily",
+      "milo",
+      "ivy",
+      "dex",
+      "jax",
+      "remy",
+      "tess",
+      "skye",
+      "rosa",
+      "dad",
+      "mom",
+      "gary",
+      "pizza_guy",
+      "doctor",
+      "lunchlady",
+      "fogg"
+     ]
     },
     {
      "leader": "theo",
@@ -557,7 +721,29 @@
      "cols": 6,
      "gap": 4.6,
      "back": 3.0,
-     "row": 3.6
+     "row": 3.6,
+     "avatars": [
+      "ben",
+      "zoe",
+      "nora",
+      "kai",
+      "lily",
+      "milo",
+      "ivy",
+      "dex",
+      "jax",
+      "remy",
+      "tess",
+      "skye",
+      "rosa",
+      "dad",
+      "mom",
+      "gary",
+      "pizza_guy",
+      "doctor",
+      "lunchlady",
+      "fogg"
+     ]
     }
    ],
    "life": [
@@ -682,7 +868,29 @@
      "cols": 6,
      "gap": 4.6,
      "back": 3.0,
-     "row": 3.6
+     "row": 3.6,
+     "avatars": [
+      "ben",
+      "zoe",
+      "nora",
+      "kai",
+      "lily",
+      "milo",
+      "ivy",
+      "dex",
+      "jax",
+      "remy",
+      "tess",
+      "skye",
+      "rosa",
+      "dad",
+      "mom",
+      "gary",
+      "pizza_guy",
+      "doctor",
+      "lunchlady",
+      "fogg"
+     ]
     },
     {
      "leader": "theo",
@@ -690,7 +898,29 @@
      "cols": 6,
      "gap": 4.6,
      "back": 3.0,
-     "row": 3.6
+     "row": 3.6,
+     "avatars": [
+      "ben",
+      "zoe",
+      "nora",
+      "kai",
+      "lily",
+      "milo",
+      "ivy",
+      "dex",
+      "jax",
+      "remy",
+      "tess",
+      "skye",
+      "rosa",
+      "dad",
+      "mom",
+      "gary",
+      "pizza_guy",
+      "doctor",
+      "lunchlady",
+      "fogg"
+     ]
     }
    ],
    "life": [
@@ -761,7 +991,29 @@
      "cols": 6,
      "gap": 4.6,
      "back": 3.0,
-     "row": 3.6
+     "row": 3.6,
+     "avatars": [
+      "ben",
+      "zoe",
+      "nora",
+      "kai",
+      "lily",
+      "milo",
+      "ivy",
+      "dex",
+      "jax",
+      "remy",
+      "tess",
+      "skye",
+      "rosa",
+      "dad",
+      "mom",
+      "gary",
+      "pizza_guy",
+      "doctor",
+      "lunchlady",
+      "fogg"
+     ]
     },
     {
      "leader": "theo",
@@ -769,7 +1021,29 @@
      "cols": 6,
      "gap": 4.6,
      "back": 3.0,
-     "row": 3.6
+     "row": 3.6,
+     "avatars": [
+      "ben",
+      "zoe",
+      "nora",
+      "kai",
+      "lily",
+      "milo",
+      "ivy",
+      "dex",
+      "jax",
+      "remy",
+      "tess",
+      "skye",
+      "rosa",
+      "dad",
+      "mom",
+      "gary",
+      "pizza_guy",
+      "doctor",
+      "lunchlady",
+      "fogg"
+     ]
     }
    ],
    "life": [
@@ -851,7 +1125,29 @@
      "cols": 6,
      "gap": 4.6,
      "back": 3.0,
-     "row": 3.6
+     "row": 3.6,
+     "avatars": [
+      "ben",
+      "zoe",
+      "nora",
+      "kai",
+      "lily",
+      "milo",
+      "ivy",
+      "dex",
+      "jax",
+      "remy",
+      "tess",
+      "skye",
+      "rosa",
+      "dad",
+      "mom",
+      "gary",
+      "pizza_guy",
+      "doctor",
+      "lunchlady",
+      "fogg"
+     ]
     },
     {
      "leader": "theo",
@@ -859,7 +1155,29 @@
      "cols": 6,
      "gap": 4.6,
      "back": 3.0,
-     "row": 3.6
+     "row": 3.6,
+     "avatars": [
+      "ben",
+      "zoe",
+      "nora",
+      "kai",
+      "lily",
+      "milo",
+      "ivy",
+      "dex",
+      "jax",
+      "remy",
+      "tess",
+      "skye",
+      "rosa",
+      "dad",
+      "mom",
+      "gary",
+      "pizza_guy",
+      "doctor",
+      "lunchlady",
+      "fogg"
+     ]
     }
    ],
    "life": [
@@ -1006,7 +1324,29 @@
      "cols": 6,
      "gap": 4.6,
      "back": 3.0,
-     "row": 3.6
+     "row": 3.6,
+     "avatars": [
+      "ben",
+      "zoe",
+      "nora",
+      "kai",
+      "lily",
+      "milo",
+      "ivy",
+      "dex",
+      "jax",
+      "remy",
+      "tess",
+      "skye",
+      "rosa",
+      "dad",
+      "mom",
+      "gary",
+      "pizza_guy",
+      "doctor",
+      "lunchlady",
+      "fogg"
+     ]
     },
     {
      "leader": "theo",
@@ -1014,7 +1354,29 @@
      "cols": 6,
      "gap": 4.6,
      "back": 3.0,
-     "row": 3.6
+     "row": 3.6,
+     "avatars": [
+      "ben",
+      "zoe",
+      "nora",
+      "kai",
+      "lily",
+      "milo",
+      "ivy",
+      "dex",
+      "jax",
+      "remy",
+      "tess",
+      "skye",
+      "rosa",
+      "dad",
+      "mom",
+      "gary",
+      "pizza_guy",
+      "doctor",
+      "lunchlady",
+      "fogg"
+     ]
     }
    ],
    "life": [
@@ -1116,7 +1478,29 @@
      "cols": 6,
      "gap": 4.6,
      "back": 3.0,
-     "row": 3.6
+     "row": 3.6,
+     "avatars": [
+      "ben",
+      "zoe",
+      "nora",
+      "kai",
+      "lily",
+      "milo",
+      "ivy",
+      "dex",
+      "jax",
+      "remy",
+      "tess",
+      "skye",
+      "rosa",
+      "dad",
+      "mom",
+      "gary",
+      "pizza_guy",
+      "doctor",
+      "lunchlady",
+      "fogg"
+     ]
     },
     {
      "leader": "theo",
@@ -1124,7 +1508,29 @@
      "cols": 6,
      "gap": 4.6,
      "back": 3.0,
-     "row": 3.6
+     "row": 3.6,
+     "avatars": [
+      "ben",
+      "zoe",
+      "nora",
+      "kai",
+      "lily",
+      "milo",
+      "ivy",
+      "dex",
+      "jax",
+      "remy",
+      "tess",
+      "skye",
+      "rosa",
+      "dad",
+      "mom",
+      "gary",
+      "pizza_guy",
+      "doctor",
+      "lunchlady",
+      "fogg"
+     ]
     }
    ],
    "life": [
@@ -1272,7 +1678,29 @@
      "cols": 6,
      "gap": 4.6,
      "back": 3.0,
-     "row": 3.6
+     "row": 3.6,
+     "avatars": [
+      "ben",
+      "zoe",
+      "nora",
+      "kai",
+      "lily",
+      "milo",
+      "ivy",
+      "dex",
+      "jax",
+      "remy",
+      "tess",
+      "skye",
+      "rosa",
+      "dad",
+      "mom",
+      "gary",
+      "pizza_guy",
+      "doctor",
+      "lunchlady",
+      "fogg"
+     ]
     },
     {
      "leader": "theo",
@@ -1280,7 +1708,29 @@
      "cols": 6,
      "gap": 4.6,
      "back": 3.0,
-     "row": 3.6
+     "row": 3.6,
+     "avatars": [
+      "ben",
+      "zoe",
+      "nora",
+      "kai",
+      "lily",
+      "milo",
+      "ivy",
+      "dex",
+      "jax",
+      "remy",
+      "tess",
+      "skye",
+      "rosa",
+      "dad",
+      "mom",
+      "gary",
+      "pizza_guy",
+      "doctor",
+      "lunchlady",
+      "fogg"
+     ]
     }
    ],
    "life": [
@@ -1384,7 +1834,29 @@
      "cols": 6,
      "gap": 4.6,
      "back": 3.0,
-     "row": 3.6
+     "row": 3.6,
+     "avatars": [
+      "ben",
+      "zoe",
+      "nora",
+      "kai",
+      "lily",
+      "milo",
+      "ivy",
+      "dex",
+      "jax",
+      "remy",
+      "tess",
+      "skye",
+      "rosa",
+      "dad",
+      "mom",
+      "gary",
+      "pizza_guy",
+      "doctor",
+      "lunchlady",
+      "fogg"
+     ]
     },
     {
      "leader": "theo",
@@ -1392,7 +1864,29 @@
      "cols": 6,
      "gap": 4.6,
      "back": 3.0,
-     "row": 3.6
+     "row": 3.6,
+     "avatars": [
+      "ben",
+      "zoe",
+      "nora",
+      "kai",
+      "lily",
+      "milo",
+      "ivy",
+      "dex",
+      "jax",
+      "remy",
+      "tess",
+      "skye",
+      "rosa",
+      "dad",
+      "mom",
+      "gary",
+      "pizza_guy",
+      "doctor",
+      "lunchlady",
+      "fogg"
+     ]
     }
    ],
    "life": [
@@ -1503,7 +1997,29 @@
      "cols": 6,
      "gap": 4.6,
      "back": 3.0,
-     "row": 3.6
+     "row": 3.6,
+     "avatars": [
+      "ben",
+      "zoe",
+      "nora",
+      "kai",
+      "lily",
+      "milo",
+      "ivy",
+      "dex",
+      "jax",
+      "remy",
+      "tess",
+      "skye",
+      "rosa",
+      "dad",
+      "mom",
+      "gary",
+      "pizza_guy",
+      "doctor",
+      "lunchlady",
+      "fogg"
+     ]
     },
     {
      "leader": "theo",
@@ -1511,7 +2027,29 @@
      "cols": 6,
      "gap": 4.6,
      "back": 3.0,
-     "row": 3.6
+     "row": 3.6,
+     "avatars": [
+      "ben",
+      "zoe",
+      "nora",
+      "kai",
+      "lily",
+      "milo",
+      "ivy",
+      "dex",
+      "jax",
+      "remy",
+      "tess",
+      "skye",
+      "rosa",
+      "dad",
+      "mom",
+      "gary",
+      "pizza_guy",
+      "doctor",
+      "lunchlady",
+      "fogg"
+     ]
     }
    ],
    "life": [
@@ -1576,7 +2114,29 @@
      "cols": 6,
      "gap": 4.6,
      "back": 3.0,
-     "row": 3.6
+     "row": 3.6,
+     "avatars": [
+      "ben",
+      "zoe",
+      "nora",
+      "kai",
+      "lily",
+      "milo",
+      "ivy",
+      "dex",
+      "jax",
+      "remy",
+      "tess",
+      "skye",
+      "rosa",
+      "dad",
+      "mom",
+      "gary",
+      "pizza_guy",
+      "doctor",
+      "lunchlady",
+      "fogg"
+     ]
     },
     {
      "leader": "theo",
@@ -1584,7 +2144,29 @@
      "cols": 6,
      "gap": 4.6,
      "back": 3.0,
-     "row": 3.6
+     "row": 3.6,
+     "avatars": [
+      "ben",
+      "zoe",
+      "nora",
+      "kai",
+      "lily",
+      "milo",
+      "ivy",
+      "dex",
+      "jax",
+      "remy",
+      "tess",
+      "skye",
+      "rosa",
+      "dad",
+      "mom",
+      "gary",
+      "pizza_guy",
+      "doctor",
+      "lunchlady",
+      "fogg"
+     ]
     }
    ],
    "life": [
@@ -1692,7 +2274,29 @@
      "cols": 6,
      "gap": 4.6,
      "back": 3.0,
-     "row": 3.6
+     "row": 3.6,
+     "avatars": [
+      "ben",
+      "zoe",
+      "nora",
+      "kai",
+      "lily",
+      "milo",
+      "ivy",
+      "dex",
+      "jax",
+      "remy",
+      "tess",
+      "skye",
+      "rosa",
+      "dad",
+      "mom",
+      "gary",
+      "pizza_guy",
+      "doctor",
+      "lunchlady",
+      "fogg"
+     ]
     },
     {
      "leader": "theo",
@@ -1700,7 +2304,29 @@
      "cols": 6,
      "gap": 4.6,
      "back": 3.0,
-     "row": 3.6
+     "row": 3.6,
+     "avatars": [
+      "ben",
+      "zoe",
+      "nora",
+      "kai",
+      "lily",
+      "milo",
+      "ivy",
+      "dex",
+      "jax",
+      "remy",
+      "tess",
+      "skye",
+      "rosa",
+      "dad",
+      "mom",
+      "gary",
+      "pizza_guy",
+      "doctor",
+      "lunchlady",
+      "fogg"
+     ]
     }
    ],
    "life": [
