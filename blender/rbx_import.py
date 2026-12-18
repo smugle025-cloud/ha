@@ -33,6 +33,13 @@ def _principled(name, roughness=0.6):
     nt = mat.node_tree
     bsdf = next(n for n in nt.nodes if n.type == "BSDF_PRINCIPLED")
     bsdf.inputs["Roughness"].default_value = roughness
+    if os.environ.get("BOUNCE_PLASTIC"):          # premium toy-plastic look (city look): glossy clear coat
+        bsdf.inputs["Roughness"].default_value = min(roughness, 0.42)
+        for k, v in (("Coat Weight", 0.45), ("Coat Roughness", 0.12), ("Specular IOR Level", 0.55)):
+            try:
+                bsdf.inputs[k].default_value = v
+            except KeyError:
+                pass
     return mat, nt, bsdf
 
 

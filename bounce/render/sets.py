@@ -92,8 +92,8 @@ LOOKS["dusk"] = dict(          # sunset: orange-pink sky, low warm sun, long sha
 LOOKS["city"] = dict(LOOKS["day"], sat=1.16, contrast=0.08, bloom=0.35,      # big sunny city (metro_plaza):
                      haze=dict(color="#d6e8f6", start=90.0, scale=260.0, max=0.6),   # cleaner, cooler, stronger
                      dof=((18.0, 2.0), (10.0, 8.0), (5.5, 13.0)),                    # camera blur in close-ups
-                     ambient=dict(color="#c9d6f0", strength=0.55))
-LOOKS["aerial"] = dict(LOOKS["day"], haze=None,
+                     ambient=dict(color="#c9d6f0", strength=0.55), plastic=True)
+LOOKS["aerial"] = dict(LOOKS["day"], haze=None, plastic=True,
                        dof=((18.0, 0.0), (10.0, 0.0), (5.5, 0.0)))     # high aerials: no haze wash, no blur
 LOOKS["aerial_night"] = dict(LOOKS["night"], haze=None, night=True,
                              sun=dict(energy=1.1, elev=50.0, az=35.0, color="#b8c4ff", angle=2.0),

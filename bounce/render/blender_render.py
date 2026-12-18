@@ -114,6 +114,8 @@ for p in data.get("props", []):
 bsets.finish(LOOK)
 
 # ------------------------------------------------------------------ actors
+if LOOK.get("plastic"):
+    os.environ["BOUNCE_PLASTIC"] = "1"
 rigs = {}
 for name, avatar in data["actors"].items():
     cdir = os.path.join(ROOT, "assets", "avatars_classic", avatar)      # real catalogue shirts/pants
