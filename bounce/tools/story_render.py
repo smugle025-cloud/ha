@@ -101,6 +101,30 @@ sfx.sort(key=lambda e: e[0])
 json.dump(sfx, open(os.path.join(clip, "sfx.json"), "w"))
 json.dump(amb, open(os.path.join(clip, "amb.json"), "w"))
 
+def phrase_caps(words, times, dur, most=3):
+    """2-3 words on screen at a time (chunks break after punctuation), the word being said marked *like this*."""
+    clean = [w.strip('".,!?;:\u00bf\u00a1').lower() for w in words]
+    chunks, cur = [], []
+    for k, w in enumerate(words):
+        if not clean[k]:
+            continue
+        cur.append(k)
+        if len(cur) >= most or w.rstrip('"').endswith((".", ",", "!", "?", ":", ";")):
+            chunks.append(cur)
+            cur = []
+    if cur:
+        chunks.append(cur)
+    out = []
+    for ch in chunks:
+        for j, k in enumerate(ch):
+            t0 = times[k][0]
+            nk = k + 1
+            t1 = times[nk][0] if nk < len(words) else dur
+            text = " ".join(("*%s*" % clean[q]) if q == k else clean[q] for q in ch)
+            out.append([t0, t1, text, "phrase"])
+    return out
+
+
 # ------------------------------------------------------------------ 3. word captions (one word at a time, lowercase)
 tm = json.load(open(os.path.join(clip, "timings.json")))
 words, times = tm["words"], tm["times"]
@@ -115,6 +139,8 @@ for k, w in enumerate(words):
     text = w.strip('".,!?;:¿¡').lower()
     if text:
         caps.append([t0, t1, text, "word"])
+if json.load(open(os.path.join(clip, "plan.json"))).get("caption_style") == "phrase":
+    caps = phrase_caps(words, times, tm["duration"])
 data = dict(fps=FPS, captions=caps, effects=[])
 post.captions(fdir, data)
 

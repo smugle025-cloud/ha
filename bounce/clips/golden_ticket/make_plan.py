@@ -164,7 +164,7 @@ beat(t, MP, SIDES, [F("mia", "evil", 0), F("theo", "evil", 0), F("me", "terror",
      shots=[SH("prop:city", "medium", "top", az=0, at=0, push=True), SH("mia", "wide", "chest", az=0, at="staring"),
             SH("me", "xclose", "chest", az=0, at="me")], **common)
 
-plan = {"cast": {"me": "juno", "mia": "mia", "theo": "theo", },
+plan = {"caption_style": "phrase", "cast": {"me": "juno", "mia": "mia", "theo": "theo", },
         "extras": ["lily", "jax", "kai", "milo", "ivy", "dex", "nora", "tess", "zoe", "remy", "skye", "rosa", "ben"],
         "beats": beats}
 json.dump(plan, open(os.path.join(CLIP, "plan.json"), "w"), indent=1)

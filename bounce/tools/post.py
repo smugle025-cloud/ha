@@ -44,6 +44,10 @@ STYLES = {
 WORD_FONTS = [(os.path.join(ROOT, "assets", "fonts", "Fredoka-var.ttf"), (700, 100))] + TITLE_FONTS
 STYLES["word"] = dict(fonts=WORD_FONTS, cap=34.0 / 540, base=0.61, pitch=56 / 960, stroke=5.0 / 540, track=0.0,
                       wrap=0.9, color=(255, 255, 255), pop=True)
+# "phrase": 2-3 spoken words at a time, the word being said in yellow (user reference "the pit", 2026-12-17).
+# Text marks the spoken word with stars: "in this *world*".
+STYLES["phrase"] = dict(fonts=WORD_FONTS, cap=27.0 / 540, base=0.61, pitch=48 / 960, stroke=4.5 / 540, track=0.0,
+                        wrap=0.94, color=(255, 255, 255), hi=(255, 214, 10), pop=True)
 _font_cache = {}
 
 
@@ -156,6 +160,24 @@ def _draw_caps(img, live, t, fps):
         base = None
         if style == "sub" and last_title_base is not None:
             base = last_title_base + st["below"] * img.size[1]
+        if style == "phrase":
+            ws = text.split()
+            hi = next((k for k, w in enumerate(ws) if w.startswith("*")), -1)
+            clean = " ".join(w.strip("*") for w in ws)
+            items, lb = _layout(img, clean, style, base, 1.0)
+            _render(img, items, st["color"])
+            if hi >= 0:                          # overdraw the spoken word in yellow (fills only)
+                k0 = 0
+                d = ImageDraw.Draw(img)
+                for ln, x, y, font, track, sw in items:
+                    lw = ln.split(" ")
+                    if k0 <= hi < k0 + len(lw):
+                        xs, _ = _advances(font, ln, track)
+                        c0 = len(" ".join(lw[:hi - k0])) + (1 if hi > k0 else 0)
+                        for ch, cx in list(zip(ln, xs))[c0:c0 + len(lw[hi - k0])]:
+                            d.text((x + cx, y), ch, font=font, anchor="ls", fill=st["hi"] + (255,))
+                    k0 += len(lw)
+            continue
         items, lb = _layout(img, text, style, base, scale)
         if style == "title":
             last_title_base = lb
