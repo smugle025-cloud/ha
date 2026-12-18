@@ -139,10 +139,11 @@ beat(t, MP, SIDES, UP + [dict(who="me", do="hold", item="wish_ticket", at=0), di
      shots=[SH("me", "wide", "ground", az=0, at=0)], **common)
 t = "It was a second ticket."
 beat(t, MP, SIDES, UP + [dict(who="me", do="hold", item="wish_ticket", at=0), F("me", "shock", "second")],
-     props=[PORTAL([[0, 1.0]]), TICKET([[0, 0, -6, 20, 0, 1.5], ["w4", 0, -5, 8, 180, 1.5]], "ticket")],
+     props=[PORTAL([[0, 1.0]]), TICKET([[0, 0, -6, 22, 0, 1.5], ["w4+0.35", 0, -5, 10.5, 180, 1.5]], "ticket")],
      sfx=[["whoosh", 0, 0.7], ["ding", "ticket", 0.8]],
-     signs=[SIGN("#2", "second", [0, -5, 14], color=GOLD, size=1.4)],
-     shots=[SH("prop:ticket", "wide", "chest", az=0, at=0)], **common)
+     signs=[SIGN("#2", "second", [0, -6.5, 18.8], color=GOLD, size=1.4)],
+     frames=[{"name": "drop2", "pos": [0, -5, 8], "size": [10, 2, 13]}],
+     shots=[SH("prop:drop2", "medium", "chest", az=0, at=0, move="hold")], **common)
 t = "And on the back, in gold letters, it said:"
 beat(t, MP, SIDES, [dict(who="me", do="hold", item="wish_ticket", at=0), F("me", "worried", 0)],
      props=[TICKET([[0, 0, -5, 8, 180, 1.5], ["w3", 0, -5, 8, 360, 1.5]], "ticket")],
