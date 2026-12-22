@@ -80,8 +80,28 @@ try:
     ee.ray_tracing_options.resolution_scale = "2"
 except Exception:
     pass
-scene.view_settings.view_transform = "Standard"
-scene.view_settings.look = "None"
+CYCLES = LOOK.get("engine") == "cycles"
+if CYCLES:                                 # film looks: path traced, denoised
+    scene.render.engine = "CYCLES"
+    cy = scene.cycles
+    cy.device = "CPU"
+    cy.samples = SAMPLES
+    cy.use_adaptive_sampling = True
+    cy.adaptive_threshold = 0.04 if final else 0.1
+    cy.use_denoising = True
+    cy.denoiser = "OPENIMAGEDENOISE"
+    cy.denoising_input_passes = "RGB_ALBEDO_NORMAL"
+    cy.denoising_prefilter = "ACCURATE" if final else "FAST"
+    cy.max_bounces, cy.diffuse_bounces, cy.glossy_bounces = 4, 3 if final else 2, 2
+    cy.transmission_bounces, cy.transparent_max_bounces, cy.volume_bounces = 2, 12, 0
+    cy.sample_clamp_indirect, cy.sample_clamp_direct = 3.0, 0.0
+    cy.caustics_reflective = cy.caustics_refractive = False
+    cy.blur_glossy = 1.0
+    cy.use_light_tree = True
+    cy.seed = 7
+    scene.render.use_persistent_data = True
+scene.view_settings.view_transform = LOOK.get("view", "Standard")
+scene.view_settings.look = LOOK.get("view_look", "None")
 scene.view_settings.exposure = 0.0
 scene.render.use_motion_blur = BLUR > 0
 if BLUR > 0:
@@ -126,6 +146,8 @@ for name, avatar in data["actors"].items():
     for ob in rig["collection"].objects:
         if ob.type == "MESH":
             ob.visible_shadow = True
+
+bsets.finish_film(LOOK)
 
 # hand props (phone / camera) on the right hand, shown in their windows; belly shell for heavy characters
 HELD = {}

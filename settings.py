@@ -49,6 +49,7 @@ def key(name):
 
 def blender_exe(required=True):
     """Find Blender: settings.json "blender", the BLENDER env var, PATH, then the usual install folders."""
+    os.environ.setdefault("TOWN_PY", sys.executable)          # Blender scripts call our Python through this
     cands = [load().get("blender") or "", os.environ.get("BLENDER", ""), shutil.which("blender") or ""]
     if sys.platform == "win32":
         for base in (os.environ.get("ProgramFiles", r"C:\Program Files"), os.environ.get("LOCALAPPDATA", "")):

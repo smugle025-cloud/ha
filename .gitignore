@@ -8,6 +8,8 @@ bounce/clips/*/
 bounce/out/
 cast_lineup.png
 *.log
+# painted by bounce/tools/make_film_textures.py on first use
+assets/textures/film/
 
 # your own recording notes
 FILMING_NOTES.md

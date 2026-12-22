@@ -101,6 +101,17 @@ LOOKS["aerial_night"] = dict(LOOKS["night"], haze=None, night=True,
                              dof=((18.0, 0.0), (10.0, 0.0), (5.5, 0.0)))     # night aerial: windows lit
 LOOKS["aerial_out"] = dict(LOOKS["aerial_night"], lights_out=True)        # night aerial, every light off
 LOOKS["night_out"] = dict(LOOKS["night"], night=True, lights_out=True)       # night, every light in town off
+# ---- film looks: path traced (Cycles), see render/filmkit.py. engine/view/fog/moon/night_sky are film-only keys
+LOOKS["film_night"] = dict(
+    engine="cycles", film=True, view="AgX", view_look="AgX - Medium High Contrast", night=True,
+    exposure=0.55, sat=1.12, contrast=0.03, lift=(0.0, 0.0, 0.0), bloom=0.5, bloom_threshold=1.0, bloom_size=0.6, haze=None,
+    dof=((18.0, 0.0), (10.0, 2.5), (5.5, 5.5)),
+    moon=dict(az=158.0, elev=24.0, size=1.0, bright=2.2, glow=1.0),
+    sun=dict(energy=2.6, elev=33.0, az=146.0, color="#a9c6ff", angle=1.2),      # rim: from the moon, behind
+    sun2=dict(energy=1.25, elev=38.0, az=-48.0, color="#8fb0f0", angle=9.0),     # soft key from the front left
+    ambient=dict(color="#4668a4", strength=0.42),
+    clouds_film=dict(cover=0.52, color="#2c4263", max=0.55),
+    fog=dict(color="#1d3350", glow="#5f8dc4", glow_max=0.75, density=0.0052, falloff=0.10, air=0.0012, start=26.0, max=0.93))
 SET_LOOK = {"baseplate": "day", "baseplate_night": "night", "driveway": "day", "interior": "interior",
             "school_hall": "hall", "school_hall_night": "hall_night", "cafeteria": "hall", "bedroom": "room",
             "park": "day", "school_front": "day"}
@@ -1036,9 +1047,16 @@ def build(name, scene, look=None):
     rng = random.Random(7)
     lk = look or look_for(name)
     night = lk["name"] == "night" or bool(lk.get("night"))
-    sky(scene, "night" if night else "day", lk)
+    if lk.get("film"):
+        import filmkit
+        filmkit.film_sky(scene, lk)
+    else:
+        sky(scene, "night" if night else "day", lk)
     s = lk["sun"]
     if s["energy"] > 0:
+        sun(s["energy"], s["elev"], s["az"], s["color"], s["angle"], s.get("shadow", True))
+    s = lk.get("sun2")
+    if s:
         sun(s["energy"], s["elev"], s["az"], s["color"], s["angle"], s.get("shadow", True))
     base = name[:-6] if name.endswith("_night") and name != "baseplate_night" else name
     if base == "driveway":
@@ -1061,6 +1079,13 @@ def build(name, scene, look=None):
 def finish(lk):
     """Call after the set and the scene props exist (before actors): haze on everything built so far."""
     apply_haze(lk)
+
+
+def finish_film(lk):
+    """After the actors exist: height fog on everything, characters included (film looks)."""
+    if lk.get("film"):
+        import filmkit
+        filmkit.height_fog(lk)
 
 
 # ------------------------------------------------------------------ cutaways (indoor sets)
@@ -1263,7 +1288,7 @@ def prop(p, fps=24):
         x, y, z = p.get("pos", (0, 0, 0))
         if p.get("kind") == "lib":                    # prop library (render/proplib.py, core/propinfo.py)
             import proplib
-            r = proplib.build(p["prop"])
+            r = proplib.build(p["prop"], args=p.get("args"))
             r.location = (x, y, z)
             r.rotation_euler = (0, 0, math.radians(p.get("yaw", 0)))
             sc = p.get("scale", 1.0)

@@ -492,6 +492,46 @@ def shot(S, t, subject, size="medium", height="chest", az=0.0, move="push", amou
                 follow, lead, start, fg)
 
 
+def raw(S, t, keys, ease="smooth", shake=0.0, fov=40.0, seed=1, floor=True):
+    """Free camera (film shots): keys = [[t, (x, y, z), (look at x, y, z), fov, roll], ...], t in segment seconds; fov and
+    roll may be left out. ease "smooth" | "linear" | "out". A little handheld sway is always on; shake = extra studs."""
+    ks = [(k[0], tuple(k[1]), tuple(k[2]), (k[3] if len(k) > 3 and k[3] else fov), (k[4] if len(k) > 4 else 0.0)) for k in keys]
+    rnd = random.Random(seed)
+    ph = [rnd.uniform(0, 6.28) for _ in range(6)]
+
+    def at(tt):
+        if tt <= ks[0][0] or len(ks) == 1:
+            return ks[0][1:]
+        for a, b in zip(ks, ks[1:]):
+            if tt <= b[0]:
+                u = (tt - a[0]) / max(1e-6, b[0] - a[0])
+                u = u * u * (3 - 2 * u) if ease == "smooth" else (1 - (1 - u) ** 3 if ease == "out" else u)
+                return (tuple(a[1][i] + (b[1][i] - a[1][i]) * u for i in range(3)),
+                        tuple(a[2][i] + (b[2][i] - a[2][i]) * u for i in range(3)), a[3] + (b[3] - a[3]) * u, a[4] + (b[4] - a[4]) * u)
+        return ks[-1][1:]
+    cam = S.cut(t)
+    end = min([c for c, _ in S.cuts if c > t + 1e-6] + [S.duration])
+    n = int((S.duration - t) * 24) + 2
+    for i in range(n):
+        tt = t + i / 24.0
+        p, g, fv, ro = at(tt)
+        d0 = math.dist(p, g)
+        w = 0.0035 * d0
+        g = [g[0] + w * math.sin(tt * 1.7 + ph[0]), g[1], g[2] + w * math.sin(tt * 2.3 + ph[1])]
+        if shake:
+            j = lambda k: math.sin(tt * (31 + 7 * k) + ph[k]) * 0.6 + math.sin(tt * (53 - 5 * k) + ph[k + 1]) * 0.4
+            p = tuple(p[k] + shake * j(k) for k in range(3))
+            g = [g[k] + shake * 1.6 * j(k + 1) for k in range(3)]
+            ro += shake * 6 * j(2)
+        dist, az, el = _orbit_of(p, g)
+        if i and abs(az - last) > 180:
+            az += 360 if az < last else -360
+        last = az
+        cam.key(tt, "linear", tx=g[0], ty=g[1], tz=g[2], dist=dist, az=az, el=el, fov=fv, roll=ro)
+    cam.info = dict(t=t, kind="raw", subjects=[], frame={}, fg=None)
+    return cam
+
+
 def ots(S, t, subject, over, side="right", size=0.30, fov=55.0, height=None, move="push", amount=None,
         drift=None, **kw):
     """Over-the-shoulder (V3 S6/S10, V3 S9): the camera sits behind `over`'s shoulder at shoulder height and

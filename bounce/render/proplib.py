@@ -929,9 +929,12 @@ BUILDERS = {name: fn for name, fn in globals().items() if callable(fn) and name 
     "sea_fruit fruit_table fireball fish bubble gold_sack pirate_ship clock_tower tower_bell porch_glow dark_eyes bell_rope golden_ticket sky_portal wish_ticket").split()}
 
 
-def build(name, parent=None):
+def build(name, parent=None, args=None):
     k = Kit("prop_" + name)
-    BUILDERS[name](k)
+    if name not in BUILDERS:                       # film-quality props (render/filmprops.py), imported on first use
+        import filmprops
+        BUILDERS.update(filmprops.FILM)
+    BUILDERS[name](k, **(args or {}))
     if parent is not None:
         k.root.parent = parent
     return k.root
