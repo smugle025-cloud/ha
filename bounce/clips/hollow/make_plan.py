@@ -103,7 +103,7 @@ beat("Last winter, Mister Finch fell asleep, and his lantern died.", R, {"finch"
      [dict(who="finch", do="sleep", x=-7.2, y=-4.7, z=2.32, yaw=0, at=0, now=True)], look="film_finch", not_shown={"fell": "fell asleep"},
      props=[DOOR, LAMP(keys=[[0, 1], ["@lantern", 1], ["@lantern+0.12", 0.45], ["@lantern+0.24", 0.8], ["@died", 0.25], ["@died+0.18", 0]], fill=FILL),
             giant(0.1, -22, -35.6, 0, move="idle", ribs=False, pose=[[0, {"torso": [-30, 0, 0]}], ["@died", {"torso": [-30, 0, 0]}], ["@died+0.5", {"torso": [-16, 0, 0]}]])],
-     shots=[CAM(0, [0, [-4.6, -0.6, 8.9], [-7.0, -5.3, 3.1], 50], ["@asleep+0.3", [-5.4, -2.0, 8.6], [-7.1, -5.8, 3.3], 44]),
+     shots=[CAM(0, [0, [-5.0, -1.3, 8.9], [-7.0, -5.5, 3.2], 50], ["@asleep+0.3", [-5.9, -2.6, 8.5], [-7.15, -5.8, 3.4], 42]),
             CAM("@and", [0, [2.2, 0.8, 5.4], [0.6, -7, 6.0], 48], [1.6, [1.6, -0.8, 5.5], [0.6, -7, 6.0], 48])],
      sfx=[["whoosh", "@lantern", 0.3], ["sting_low", "@died+0.05", 0.75]])
 
