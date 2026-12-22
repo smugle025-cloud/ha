@@ -34,6 +34,7 @@ ap.add_argument("--ambience", action="store_true", help="add per-set ambience be
 ap.add_argument("--jobs", type=int, default=3, help="segments rendered at the same time")
 ap.add_argument("--grade", default="vivid", help="colour grade preset from grade.py, or none")
 ap.add_argument("--music-db", default="21", help="music bed level under the voice, dB")
+ap.add_argument("--first", type=int, default=None, help="only join the first N scenes (they must be drawn) -> sofar.mp4")
 args = ap.parse_args()
 clip = os.path.abspath(args.clip)
 
@@ -41,6 +42,8 @@ spec = importlib.util.spec_from_file_location("story", os.path.join(clip, "story
 story = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(story)
 FPS = story.FPS
+if args.first:
+    story.SEGMENTS = story.SEGMENTS[:args.first]
 segs = list(range(len(story.SEGMENTS))) if not args.segs else [int(s) for s in args.segs.split(",")]
 
 # ------------------------------------------------------------------ 1. render segments
@@ -127,6 +130,10 @@ def phrase_caps(words, times, dur, most=3):
 
 # ------------------------------------------------------------------ 3. word captions (one word at a time, lowercase)
 tm = json.load(open(os.path.join(clip, "timings.json")))
+if args.first:                                 # a look at the first scenes while the rest is still being drawn
+    tm["duration"] = story.SEGMENTS[-1][2]
+    n = sum(1 for t in tm["times"] if t[0] < tm["duration"])
+    tm["words"], tm["times"] = tm["words"][:n], tm["times"][:n]
 words, times = tm["words"], tm["times"]
 cp = os.path.join(clip, "captions.json")       # a dub (tools/dub.py): staging keeps the source words, captions
 if os.path.exists(cp):                         # show the spoken language
@@ -156,7 +163,7 @@ subprocess.run([sys.executable, os.path.join(ROOT, "audio_tools", "mix.py"), "%.
 post.sheet(fdir, clip, FPS, per=FPS * 3, cols=8, w=120)
 silent = os.path.join(clip, "silent.mp4")
 post.encode(fdir, silent, FPS)
-out = os.path.join(clip, "out.mp4")
+out = os.path.join(clip, "sofar.mp4" if args.first else "out.mp4")
 subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", silent, "-i", os.path.join(clip, "audio", "final_audio.wav"),
                 "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-shortest", out], check=True)
 print("done ->", out)

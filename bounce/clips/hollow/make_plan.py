@@ -80,8 +80,8 @@ beat("In this village, your lantern can never go out at night.", V, {"wren": [-0
 # 1 out of the forest, then its face
 beat("Because when the fog comes, the Hollow walks out of the forest and counts our lights.", V, {},
      look="film_night_air",
-     props=[dict(giant(6, -128, 14, move="walk", pace=0.9), path=[[0, 6, -134, 0, 14], ["@and+0.2", 4, -114, 0, 12]], hide="@and"),
-            dict(giant(0, -60, 5, move="walk", pace=0.9, pose=[[0, {"torso": [-20, 0, 0], "head": [26, 0, 0]}]]), path=[[0, 0, -62, 0, 5], ["@and", 0, -60, 0, 5], [6, 0, -57, 0, 5]], show="@and")],
+     props=[dict(giant(6, -128, 14, move="walk", pace=0.9), path=[[0, 6, -134, 0, 14], ["@and+0.2", 4, -114, 0, 12]], hide="@and+0.04"),
+            dict(giant(0, -60, 5, move="walk", pace=0.9, pose=[[0, {"torso": [-20, 0, 0], "head": [26, 0, 0]}]]), path=[[0, 0, -62, 0, 5], ["@and", 0, -60, 0, 5], [6, 0, -57, 0, 5]], show="@and+0.04")],
      shots=[CAM(0, [0, [-22, -87, 9.6], [2, -124, 31], 60], ["@forest+0.4", [-21, -88, 9.8], [2, -115, 30], 64]),
             CAM("@and", [0, [7, -24, 43], [0.5, -54, 47], 34], [1.4, [5, -27, 42], [0, -52, 47], 30])],
      sfx=[["giant_step", 0.4, 0.8], ["giant_creak", 0.9, 0.45], ["giant_step", 1.45, 0.85], ["giant_breath", "@and", 0.6]])
