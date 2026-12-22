@@ -1,6 +1,12 @@
 {
  "title": "The Hollow",
  "caption_y": 0.7,
+ "caption_y_beats": {
+  "0": 0.8,
+  "12": 0.86,
+  "42": 0.8,
+  "43": 0.8
+ },
  "caption_hold": 0.45,
  "belly": false,
  "cast": {

@@ -144,6 +144,11 @@ _pj = json.load(open(os.path.join(clip, "plan.json"), encoding="utf8"))
 hold = _pj.get("caption_hold")                 # "caption_hold": 0.4 = a word leaves that long after it was said (quiet pauses)
 if _pj.get("caption_y"):                       # "caption_y": 0.66 = lower on the screen, so faces stay clear
     post.STYLES["word"]["base"] = _pj["caption_y"]
+low = {}                                       # "caption_y_beats": {"12": 0.86} = lower in that scene (off a close-up's mouth)
+for b, y in (_pj.get("caption_y_beats") or {}).items():
+    if int(b) < len(story.SEGMENTS):
+        post.STYLES["word_%s" % b] = dict(post.STYLES["word"], base=y)
+        low["word_%s" % b] = story.SEGMENTS[int(b)][1:3]
 for k, w in enumerate(words):
     t0 = times[k][0]
     t1 = times[k + 1][0] if k + 1 < len(words) else tm["duration"]
@@ -151,7 +156,7 @@ for k, w in enumerate(words):
         t1 = min(t1, times[k][1] + hold)
     text = w.strip('".,!?;:¿¡').lower()
     if text:
-        caps.append([t0, t1, text, "word"])
+        caps.append([t0, t1, text, next((n for n, (a, z) in low.items() if a - 0.02 <= t0 < z - 0.02), "word")])
 if json.load(open(os.path.join(clip, "plan.json"))).get("caption_style") == "phrase":
     caps = phrase_caps(words, times, tm["duration"])
 data = dict(fps=FPS, captions=caps, effects=[])

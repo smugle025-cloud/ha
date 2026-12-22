@@ -297,7 +297,7 @@ beat("Forty-two.", V, {}, look="film_night_air",
      shots=[CAM(0, [0, [10.6, -82, 34.5], [17.6, -124, 35.5], 28], [2.4, [11, -83, 34.5], [17.0, -118, 35.0], 30], shake=0.04)],
      sfx=[["sting_low", 0.0, 0.6], ["giant_step", 0.8, 1.0], ["giant_breath", 0.75, 1.0], ["sting_low", 0.95, 1.0]])
 
-json.dump({"title": "The Hollow", "caption_y": 0.70, "caption_hold": 0.45, "belly": False,
+json.dump({"title": "The Hollow", "caption_y": 0.70, "caption_y_beats": {"0": 0.80, "12": 0.86, "42": 0.80, "43": 0.80}, "caption_hold": 0.45, "belly": False,
            "cast": {n: n for n in ("wren", "tam", "finch", "oda", "bram", "elsie")}, "beats": beats}, open(CLIP + "/plan.json", "w"), indent=1)
 have = " ".join(b["text"] for b in beats).split()
 want = open(CLIP + "/script.txt").read().split()
