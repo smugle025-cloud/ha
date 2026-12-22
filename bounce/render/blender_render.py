@@ -102,7 +102,7 @@ if CYCLES:                                 # film looks: path traced, denoised
     scene.render.use_persistent_data = True
     if QUALITY == "film":                  # nearly the look of "final", much faster: for long videos on a slow computer
         cy.adaptive_threshold, cy.adaptive_min_samples = 0.08, 4
-        cy.denoising_prefilter = "ACCURATE" if os.environ.get("FILM_PF") else "FAST"
+        cy.denoising_prefilter = "ACCURATE"                       # FAST leaves glittering dots on bark
         cy.max_bounces, cy.diffuse_bounces, cy.glossy_bounces, cy.transparent_max_bounces = 3, 2, 1, 8
 scene.view_settings.view_transform = LOOK.get("view", "Standard")
 scene.view_settings.look = LOOK.get("view_look", "None")

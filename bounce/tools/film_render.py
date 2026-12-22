@@ -39,10 +39,14 @@ if a.segs:
 t_start = time.time()
 
 
+def samples(i):                              # a beat can ask for more: "samples": 14
+    return str(beats[i].get("samples", a.samples))
+
+
 def stamp(i):
     b = {k: v for k, v in beats[i].items() if not k.startswith("_")}
     n = plan_story.frames_of(beats[i]["_t0"], beats[i]["_t1"])
-    key = json.dumps([b, n[1] - n[0], a.res, a.samples, a.quality, plan.p.get("cast")], sort_keys=True, default=str)
+    key = json.dumps([b, n[1] - n[0], a.res, samples(i), a.quality, plan.p.get("cast")], sort_keys=True, default=str)
     return hashlib.md5(key.encode()).hexdigest(), n[1] - n[0]
 
 
@@ -57,7 +61,7 @@ def one(i):
     t0 = time.time()
     shutil.rmtree(out, ignore_errors=True)
     r = subprocess.run([sys.executable, os.path.join(B, "run.py"), os.path.join(clip, "story.py"), "--fps", str(plan_story.FPS), "--res", a.res,
-                        "--samples", a.samples, "--quality", a.quality, "--sheet-only", "--out", out],
+                        "--samples", samples(i), "--quality", a.quality, "--sheet-only", "--out", out],
                        env=dict(os.environ, SEG=str(i)), capture_output=True, text=True)
     got = len(glob.glob(out + "/frames/*.png"))
     if got != n:

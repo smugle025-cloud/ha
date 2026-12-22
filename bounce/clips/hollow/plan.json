@@ -38,6 +38,7 @@
     }
    ],
    "look": "film_night",
+   "samples": 14,
    "props": [
     {
      "prop": "film_lantern",

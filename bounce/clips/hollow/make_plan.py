@@ -71,7 +71,7 @@ OUT = LAMP(keys=[[0, 0]], fill=FILL)
 
 # 0 hook: the lantern right in our face, then the camera pulls back and IT is standing over the village
 beat("In this village, your lantern can never go out at night.", V, {"wren": [-0.4, 3.2, 14]},
-     [F("wren", "worried"), F("wren", "terror", "@never")], look="film_night",
+     [F("wren", "worried"), F("wren", "terror", "@never")], look="film_night", samples=14,
      props=[dict(prop("film_lantern", 2.1, 6.4, 7.0, 0, "lantern", energy=420), path=[[0, 2.1, 6.4, 0, 7.0], [3, 2.1, 6.4, 0, 7.0]]),
             dict(giant(1, -66, 6, move="walk", pace=1.0), path=[[0, 1, -70, 0, 6], [2.6, 1, -55, 0, 5]])],
      shots=[CAM(0, [0, [1.0, 10.6, 5.2], [1.9, 5.0, 5.7], 44], ["@can", [0.4, 14.6, 3.4], [0.6, -8, 9.6], 58], ["@night+0.4", [0.1, 15.6, 3.0], [0.6, -10, 12.0], 58])],
