@@ -483,7 +483,7 @@ def build_beat(plan, i):
     busy, falls, walkers, reactions = set(), [], [], []
     for d in b.get("do", []):
         verb = d["do"]
-        t = at(d.get("at", 0.0))
+        t = at(d.get("at", 0.0)) if not d.get("now") else -1.0      # "now": already so when the beat starts
         if verb == "sfx":
             S.effect(t, "sfx", name=d["name"], gain=d.get("gain", 0.8), dur=d.get("dur"))
             continue
@@ -843,6 +843,14 @@ def build_beat(plan, i):
             lp = dict(kind="lib", prop=pr["prop"], name=nm, said=said, pos=(px, py, pz),
                       yaw=pr.get("yaw", 0), scale=pr.get("scale", 1.0),
                       size=tuple(v * pr.get("scale", 1.0) for v in propinfo.size(pr["prop"])))
+            if pr.get("args"):          # film props: builder options; "wN" times inside become seconds
+                def _tm(v):
+                    if isinstance(v, str) and re.match(r"w\d+", v):
+                        return at(v)
+                    if isinstance(v, (list, tuple)):
+                        return [_tm(q) for q in v]
+                    return {q: _tm(z) for q, z in v.items()} if isinstance(v, dict) else v
+                lp["args"] = _tm(pr["args"])
             if pr.get("path"):          # moving prop: [[t, x, y, yaw(, z, pitch, scale)], ...], t = seconds or "wN"
                 lp["path"] = [tuple([at(k[0]) if isinstance(k[0], str) else at(k[0])] + [float(v) for v in k[1:]])
                               for k in pr["path"]]
@@ -881,6 +889,12 @@ def build_beat(plan, i):
     group = list(actors.values())
     if b.get("shots"):
         for sh in b["shots"]:
+            if sh.get("cam"):                        # free film camera: {"at", "cam": [[t, [x,y,z], [look x,y,z], fov, roll]..]}
+                t = at(sh.get("at", 0.0))            # t in the keys: "wN" or seconds after this cut
+                t = 0.0 if t < 0.06 else t
+                ks = [[at(k[0]) if isinstance(k[0], str) else t + k[0]] + list(k[1:]) for k in sh["cam"]]
+                C.raw(S, t, ks, ease=sh.get("ease", "smooth"), shake=sh.get("shake", 0.0), fov=sh.get("fov", 40.0), seed=i + 1)
+                continue
             on = sh.get("on")
             if isinstance(on, dict):                 # frame a spot (e.g. a turkey): invisible stand-in actor there
                 px = S.actor("_spot%d" % len(S.actors), avatar="red", x=on["x"], y=on["y"], yaw=on.get("yaw", 0))

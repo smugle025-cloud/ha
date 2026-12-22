@@ -1,0 +1,146 @@
+{
+ "name": "finch",
+ "body_from": "grandpa",
+ "role": "Mister Finch in his red coat with brass buttons (The Hollow)",
+ "height": 1.12,
+ "skin": "#EBC3A0",
+ "hair_from": "grandpa",
+ "shirt": {
+  "color": "#8e1f1c",
+  "sleeves": "long",
+  "cuff": "#5e1210",
+  "front": [
+   {
+    "rect": [
+     226,
+     0,
+     286,
+     512
+    ],
+    "color": "#d8ccb4"
+   },
+   {
+    "rect": [
+     212,
+     0,
+     228,
+     512
+    ],
+    "color": "#5e1210"
+   },
+   {
+    "rect": [
+     284,
+     0,
+     300,
+     512
+    ],
+    "color": "#5e1210"
+   },
+   {
+    "circle": [
+     330,
+     90,
+     19
+    ],
+    "color": "#6b4a14"
+   },
+   {
+    "circle": [
+     330,
+     200,
+     19
+    ],
+    "color": "#6b4a14"
+   },
+   {
+    "circle": [
+     330,
+     310,
+     19
+    ],
+    "color": "#6b4a14"
+   },
+   {
+    "circle": [
+     330,
+     420,
+     19
+    ],
+    "color": "#6b4a14"
+   },
+   {
+    "circle": [
+     329,
+     88,
+     15
+    ],
+    "color": "#d9a73f"
+   },
+   {
+    "circle": [
+     329,
+     198,
+     15
+    ],
+    "color": "#d9a73f"
+   },
+   {
+    "circle": [
+     329,
+     308,
+     15
+    ],
+    "color": "#d9a73f"
+   },
+   {
+    "circle": [
+     329,
+     418,
+     15
+    ],
+    "color": "#d9a73f"
+   },
+   {
+    "rect": [
+     60,
+     330,
+     170,
+     350
+    ],
+    "color": "#5e1210"
+   },
+   {
+    "band": [
+     0,
+     34
+    ],
+    "color": "#74181a"
+   }
+  ],
+  "back": [
+   {
+    "band": [
+     0,
+     34
+    ],
+    "color": "#74181a"
+   },
+   {
+    "rect": [
+     249,
+     250,
+     263,
+     512
+    ],
+    "color": "#5e1210"
+   }
+  ]
+ },
+ "pants": {
+  "color": "#3b3a3d",
+  "shoes": "#2a201a",
+  "sole": "#120d0a",
+  "belt": "#1d1512"
+ }
+}

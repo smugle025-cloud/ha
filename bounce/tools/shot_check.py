@@ -214,7 +214,9 @@ def check(S, fps=12):
         if pr.get("kind") not in ("lib", "box") or not pr.get("said"):   # only props this beat's line names
             continue
         (x, y, z), (sx, sy, sz) = pr["pos"], pr["size"]
-        c = [x, y, z + sz / 2]
+        c = [x, y, z + (sz / 2 if pr.get("prop") != "film_lantern" else -sz / 2)]      # the lantern hangs down
+        if pr.get("prop") == "room_door":                      # hinged at its edge
+            c[0] += sx / 2
         if pr.get("path"):                                 # moving prop: judged where it is during each shot
             c = None
         best = 0.0

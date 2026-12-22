@@ -62,7 +62,7 @@ scene.render.resolution_x, scene.render.resolution_y = RES
 scene.render.resolution_percentage = 100
 scene.render.fps = data["fps"]
 scene.frame_start, scene.frame_end = 1, len(frames)
-if FR:
+if FR and "-" in FR:                       # "a-b", or "3,20,41": just those pictures (quick looks)
     a, b = FR.split("-")
     scene.frame_start, scene.frame_end = int(a), int(b)
 ee = scene.eevee
@@ -663,5 +663,11 @@ os.makedirs(outdir, exist_ok=True)
 scene.render.filepath = os.path.join(outdir, "")
 scene.render.use_file_extension = True
 print("LOOK", LOOK["name"], "quality", QUALITY, "dof", "auto" if DOF == 0 else DOF)
-bpy.ops.render.render(animation=True)
+if FR and "-" not in FR:
+    for f_ in FR.split(","):
+        scene.frame_set(int(f_))
+        scene.render.filepath = os.path.join(outdir, "%04d.png" % int(f_))
+        bpy.ops.render.render(write_still=True)
+else:
+    bpy.ops.render.render(animation=True)
 print("RENDERED", scene.frame_start, scene.frame_end, "->", outdir)

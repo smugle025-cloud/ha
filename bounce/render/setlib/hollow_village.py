@@ -35,6 +35,23 @@ HOUSES = [(-17, -19, 12, 15, 12, 9.0), (19, -22, -14, 16, 12, 9.5), (-41, -25, 2
           (72, -28, -36, 14, 11, 8.5)]
 
 
+def _more(n=40):
+    """The rest of the village: exactly forty houses."""
+    r, out = random.Random(77), list(HOUSES)
+    for _ in range(40000):
+        if len(out) >= n:
+            break
+        x, y = r.uniform(-124, 124), r.uniform(-114, -32)
+        if abs(x + 4) < 27 and y < -84:                                # open meadow where the Hollow comes out
+            continue
+        if all(math.hypot(x - h[0], y - h[1]) > 19.0 for h in out):
+            out.append((x, y, -x * 0.32 + r.uniform(-9, 9), r.uniform(12.5, 14.5), 11, r.uniform(8.0, 9.0)))
+    return out
+
+
+HOUSES = _more()
+
+
 def build(rng, lk, z0=0.0, y0=0.0, near=True, lights=2):
     m = K.mats()
     rng = random.Random(11)
@@ -55,7 +72,8 @@ def build(rng, lk, z0=0.0, y0=0.0, near=True, lights=2):
         lit = lit_all and i != dark
         r = random.Random(100 + i)
         near_h = i < lights
-        K.cottage(H, m, x, y + y0, gz(x, y + y0) + 0.1, yaw, r, w, d, h, lit=lit, lantern_on=lit, light=near_h and lit, detail=i < 10)
+        K.cottage(H, m, x, y + y0, gz(x, y + y0) + 0.1, yaw, r, w, d, h, lit=lit, lantern_on=lit, light=near_h and lit, detail=i < 10 and near,
+                  door_open=72 if i == lk.get("open_house", -1) else 0)
     if near:
         F = K.FB("hv_props", 9)
         K.fence(F, m, [(-46, -8.5), (-28, -7.6), (-24.5, -7.4)], gz)
@@ -77,9 +95,9 @@ def build(rng, lk, z0=0.0, y0=0.0, near=True, lights=2):
         return all(math.hypot(x - hx, y - hy) > r for hx, hy, *_ in HOUSES)
     for _ in range(2600):
         x, y = rng.uniform(-250, 250), rng.uniform(-300, -14)
-        edge = -98 + 14 * noise.noise(Vector((x * 0.03, 0.4, 0))) + 0.42 * max(0, abs(x) - 60)
+        edge = -118 + 14 * noise.noise(Vector((x * 0.03, 0.4, 0))) + 0.42 * max(0, abs(x) - 85)
         if y > edge or y > -12:
-            if not (abs(x) > 84 or rng.random() < 0.02) or y > -12:
+            if not (abs(x) > 118 or rng.random() < 0.02) or y > -12:
                 continue
         if not ok(x, y, 12.5):
             continue

@@ -65,6 +65,7 @@ PROPS = {
     "sky_portal":   dict(size=(80.0, 80.0, 3.0)),
     "wish_ticket":  dict(size=(1.4, 0.08, 0.7), hand=True),
     "hollow":       dict(size=(16.0, 10.0, 46.0)),
+    "room_door":    dict(size=(3.9, 0.4, 7.2)),
     "film_lantern": dict(size=(1.0, 1.0, 1.5), hand=True, hold_rot=(-90.0, 0.0, 0.0), grip=(0.0, 0.0, -1.95)),
     "coat_tree":    dict(size=(9.0, 5.0, 12.5)),
     "root_hand":    dict(size=(5.0, 1.5, 3.0)),

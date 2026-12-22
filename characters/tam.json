@@ -1,0 +1,239 @@
+{
+ "name": "tam",
+ "body_from": "milo",
+ "role": "Tam, Wren's little brother, in striped pyjamas (The Hollow)",
+ "height": 0.78,
+ "skin": "#E0AC86",
+ "hair_from": "dad",
+ "hair_tint": "#ffcf8a",
+ "shirt": {
+  "color": "#dfe8ec",
+  "sleeves": "long",
+  "cuff": "#8fb0c9",
+  "front": [
+   {
+    "vband": [
+     14,
+     26
+    ],
+    "color": "#8fb0c9"
+   },
+   {
+    "vband": [
+     64,
+     76
+    ],
+    "color": "#8fb0c9"
+   },
+   {
+    "vband": [
+     114,
+     126
+    ],
+    "color": "#8fb0c9"
+   },
+   {
+    "vband": [
+     164,
+     176
+    ],
+    "color": "#8fb0c9"
+   },
+   {
+    "vband": [
+     214,
+     226
+    ],
+    "color": "#8fb0c9"
+   },
+   {
+    "vband": [
+     264,
+     276
+    ],
+    "color": "#8fb0c9"
+   },
+   {
+    "vband": [
+     314,
+     326
+    ],
+    "color": "#8fb0c9"
+   },
+   {
+    "vband": [
+     364,
+     376
+    ],
+    "color": "#8fb0c9"
+   },
+   {
+    "vband": [
+     414,
+     426
+    ],
+    "color": "#8fb0c9"
+   },
+   {
+    "vband": [
+     464,
+     476
+    ],
+    "color": "#8fb0c9"
+   },
+   {
+    "buttons": 4,
+    "color": "#5f7f98"
+   }
+  ],
+  "back": [
+   {
+    "vband": [
+     14,
+     26
+    ],
+    "color": "#8fb0c9"
+   },
+   {
+    "vband": [
+     64,
+     76
+    ],
+    "color": "#8fb0c9"
+   },
+   {
+    "vband": [
+     114,
+     126
+    ],
+    "color": "#8fb0c9"
+   },
+   {
+    "vband": [
+     164,
+     176
+    ],
+    "color": "#8fb0c9"
+   },
+   {
+    "vband": [
+     214,
+     226
+    ],
+    "color": "#8fb0c9"
+   },
+   {
+    "vband": [
+     264,
+     276
+    ],
+    "color": "#8fb0c9"
+   },
+   {
+    "vband": [
+     314,
+     326
+    ],
+    "color": "#8fb0c9"
+   },
+   {
+    "vband": [
+     364,
+     376
+    ],
+    "color": "#8fb0c9"
+   },
+   {
+    "vband": [
+     414,
+     426
+    ],
+    "color": "#8fb0c9"
+   },
+   {
+    "vband": [
+     464,
+     476
+    ],
+    "color": "#8fb0c9"
+   }
+  ],
+  "arm": [
+   {
+    "vband": [
+     14,
+     26
+    ],
+    "color": "#8fb0c9"
+   },
+   {
+    "vband": [
+     64,
+     76
+    ],
+    "color": "#8fb0c9"
+   },
+   {
+    "vband": [
+     114,
+     126
+    ],
+    "color": "#8fb0c9"
+   },
+   {
+    "vband": [
+     164,
+     176
+    ],
+    "color": "#8fb0c9"
+   },
+   {
+    "vband": [
+     214,
+     226
+    ],
+    "color": "#8fb0c9"
+   },
+   {
+    "vband": [
+     264,
+     276
+    ],
+    "color": "#8fb0c9"
+   },
+   {
+    "vband": [
+     314,
+     326
+    ],
+    "color": "#8fb0c9"
+   },
+   {
+    "vband": [
+     364,
+     376
+    ],
+    "color": "#8fb0c9"
+   },
+   {
+    "vband": [
+     414,
+     426
+    ],
+    "color": "#8fb0c9"
+   },
+   {
+    "vband": [
+     464,
+     476
+    ],
+    "color": "#8fb0c9"
+   }
+  ]
+ },
+ "pants": {
+  "color": "#dfe8ec",
+  "shoes": "#a9b7c0",
+  "sole": "#8496a1"
+ }
+}

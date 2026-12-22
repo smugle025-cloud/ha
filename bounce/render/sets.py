@@ -112,6 +112,28 @@ LOOKS["film_night"] = dict(
     ambient=dict(color="#4668a4", strength=0.42),
     clouds_film=dict(cover=0.52, color="#2c4263", max=0.55),
     fog=dict(color="#1d3350", glow="#5f8dc4", glow_max=0.75, density=0.0052, falloff=0.10, air=0.0012, start=26.0, max=0.93))
+LOOKS["film_night_air"] = dict(LOOKS["film_night"], exposure=1.15)                 # high shots over the roofs
+LOOKS["film_night_dark"] = dict(LOOKS["film_night"], dark_house=1, exposure=0.95)          # Mr. Finch's lantern is out
+LOOKS["film_dawn"] = dict(
+    LOOKS["film_night"], exposure=0.75, sat=1.05, stars=0, night=False, lights_out=True, open_house=1,
+    moon=dict(az=128.0, elev=4.0, size=0.0, glow=0.9, glow_color="#ffb287"),
+    night_sky=[(0.0, "#c99a86"), (0.07, "#b0909a"), (0.28, "#66719a"), (1.0, "#33446f")],
+    clouds_film=dict(cover=0.47, color="#d8a08e", max=0.6),
+    sun=dict(energy=1.5, elev=11.0, az=122.0, color="#ffb58a", angle=2.0),
+    sun2=dict(energy=1.7, elev=42.0, az=-40.0, color="#b9c4ea", angle=25.0),
+    ambient=dict(color="#8b95bd", strength=0.62),
+    fog=dict(color="#8d8496", glow="#d9a48f", glow_max=0.7, density=0.0075, falloff=0.10, air=0.0014, start=22.0, max=0.9),
+    mist_card=dict(color="#b9a3a6", strength=0.6, alpha=0.55))
+_room = dict(sun=dict(energy=9.0, elev=33.0, az=146.0, color="#a9c6ff", angle=0.6),
+             sun2=dict(energy=0.9, elev=27.0, az=-32.0, color="#7f9fe0", angle=30.0),
+             ambient=dict(color="#4668a4", strength=0.8))
+LOOKS["film_room"] = dict(LOOKS["film_night"], **_room)
+LOOKS["film_window"] = dict(LOOKS["film_room"], front=True, room_fill=dict(color="#ffb27a", energy=260.0), sun=dict(energy=2.6, elev=33.0, az=146.0, color="#a9c6ff", angle=1.0))      # from outside
+LOOKS["film_finch"] = dict(LOOKS["film_night"], room="finch", **_room)
+LOOKS["film_finch_dawn"] = dict(LOOKS["film_dawn"], room="finch", empty=True, open_house=-1, room_fill=dict(color="#c9bccb", energy=6500.0),
+                                sun=dict(energy=4.0, elev=16.0, az=146.0, color="#ffc09a", angle=1.0),
+                                sun2=dict(energy=1.6, elev=27.0, az=-32.0, color="#b9c4ea", angle=30.0),
+                                ambient=dict(color="#8b95bd", strength=0.9))
 SET_LOOK = {"baseplate": "day", "baseplate_night": "night", "driveway": "day", "interior": "interior",
             "school_hall": "hall", "school_hall_night": "hall_night", "cafeteria": "hall", "bedroom": "room",
             "park": "day", "school_front": "day"}

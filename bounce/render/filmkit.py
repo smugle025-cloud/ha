@@ -316,6 +316,8 @@ class FB:
             ob = S._link(bpy.data.objects.new(self.name, me))
             if parent is not None:
                 ob.parent = parent
+            if mat.name.startswith("fk_flame"):          # the lamp sits inside the flame: it must not block it
+                ob.visible_shadow = ob.visible_diffuse = False
             obs.append(ob)
         return obs
 

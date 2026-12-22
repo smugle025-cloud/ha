@@ -39,8 +39,8 @@ def _hm():
             dark=K.film_mat("hl_dark", "bark", 2.4, "#5a5048", 0.9, 0.7, bump=1.4, rough=0.8, sat=0.6),
             tooth=K.film_mat("hl_tooth", "planks", 1.6, "#d9cdb4", 0.6, 1.75, bump=0.8, rough=0.6, sat=0.45),
             moss=S.mat("hl_moss", "#3c4a26", 0.95, 0, 0.1),
-            eye=K.glow("hl_eye", "#ff8a1c", 7.0),
-            core=K.glow("hl_eye_core", "#ffd98a", 16.0))
+            eye=K.glow("hl_eye", "#ff8a1c", 4.5),
+            core=K.glow("hl_eye_core", "#ffd98a", 10.0))
     return _MM
 
 
@@ -335,7 +335,7 @@ def hollow(k, move="idle", pace=0.7, pose=None, blink=(), eyes=1.0, ribs=True, s
                     L.data.keyframe_insert("energy", frame=f + df)
 
 
-def film_lantern(k, keys=None, energy=230.0, flicker=0.12, scale=1.0, far=False):
+def film_lantern(k, keys=None, energy=1500.0, flicker=0.12, scale=1.0, far=False, fill=None):
     m = K.mats()
     B = K.FB("film_lantern")
     fl = {n: v for n, v in m.items()}
@@ -345,6 +345,7 @@ def film_lantern(k, keys=None, energy=230.0, flicker=0.12, scale=1.0, far=False)
     K.lantern(B, fl, (0, 0, 0), scale, True)
     B.build(parent=k.root)
     L = K.lamp((0, 0, -0.85 * scale), energy, "#ff9a45", 0.13, k.root)
+    L2 = K.lamp(fill[:3], fill[3], "#ff9d52", 1.6, k.root) if fill else None      # fill [x, y, z, energy]: warm bounce
     fps = bpy.context.scene.render.fps
     ks = sorted((float(a), float(b)) for a, b in (keys or [[0, 1.0]]))
     em = None
@@ -359,16 +360,21 @@ def film_lantern(k, keys=None, energy=230.0, flicker=0.12, scale=1.0, far=False)
         v *= 1 + flicker * (math.sin(t * 13.1) * 0.5 + math.sin(t * 21.7 + 1) * 0.3 + math.sin(t * 34.0 + 2) * 0.2)
         L.data.energy = energy * max(0.0, v)
         L.data.keyframe_insert("energy", frame=f)
+        if L2:
+            L2.data.energy = fill[3] * max(0.0, v)
+            L2.data.keyframe_insert("energy", frame=f)
         if em:
             em.default_value = 38.0 * max(0.0, v)
             em.keyframe_insert("default_value", frame=f)
 
 
-def coat_tree(k, sway=1.0):
+def coat_tree(k, sway=1.0, key=0.0):
     """Mr. Finch, now: a dead tree about 11 studs tall, arms up, a knot face mid-scream, in his red coat."""
     m = _hm()
     mm = K.mats()
     B = K.FB("coat_tree", 5)
+    if key:                                                                   # low warm morning light on its face
+        K.lamp((3.5, 9.0, 7.5), key, "#ffc4a0", 1.5, k.root)
     rng = random.Random(12)
 
     def R(z):
@@ -481,7 +487,7 @@ def match_stick(k, lit=None, energy=60.0):
     B.build(parent=k.root)
     if lit is not None:
         F = K.FB("match_flame")
-        F.tube([(0, 0, 1.05), (0, 0, 1.15), (0.01, 0, 1.32), (0, 0, 1.55), (0.02, 0, 1.85)], [0.03, 0.13, 0.17, 0.10, 0.005], mm["flame"], 9)
+        F.tube([(0, 0, 1.05), (0, 0, 1.15), (0.01, 0, 1.32), (0, 0, 1.55), (0.02, 0, 1.85)], [0.03, 0.10, 0.13, 0.07, 0.005], mm["flame"], 9)
         fl = F.build(parent=k.root)[0]
         L = K.lamp((0, 0.15, 1.5), energy, "#ffa24a", 0.1, k.root)
         fps = bpy.context.scene.render.fps
@@ -496,4 +502,39 @@ def match_stick(k, lit=None, energy=60.0):
             L.data.keyframe_insert("energy", frame=f)
 
 
-FILM = dict(hollow=hollow, film_lantern=film_lantern, coat_tree=coat_tree, root_hand=root_hand, match_stick=match_stick)
+def room_door(k, open=None, shake=None, glow=0.0, key=0.0, key_color="#7f9fe0"):
+    """Plank door hinged at its left edge (x 0..3.9, 7.2 tall), opening into the room (+y). args: open [[t, deg], ...],
+    shake [[t0, t1, deg], ...] rattles, glow: orange light outside."""
+    mm = K.mats()
+    piv = _empty("door_piv", (0, 0, 0), k.root)
+    B = K.FB("room_door", 3)
+    for j in range(6):
+        B.box((0.33 + 0.65 * j, 0, 3.6), (0.63, 0.26, 7.15), mm["door"], ch=0.035, jit=0.012)
+    for z in (1.3, 5.8):
+        B.box((1.95, 0.18, z), (3.7, 0.12, 0.6), mm["beam"], ch=0.04)
+        B.box((1.5, -0.17, z), (3.0, 0.07, 0.3), mm["iron"], ch=0.02)
+    B.box((1.95, 0.17, 3.55), (0.5, 0.1, 5.2), mm["beam"], (0, 33, 0), ch=0.03)
+    B.box((3.45, 0.2, 3.7), (0.3, 0.1, 0.9), mm["iron"], ch=0.03)
+    B.tube([(3.45 + 0.17 * math.cos(a), 0.34, 3.5 + 0.22 * math.sin(a)) for a in [i * math.pi / 6 for i in range(13)]], 0.045, mm["iron"], 6)
+    B.build(parent=piv)
+    if glow:
+        K.lamp((2.4, -5.0, 5.0), glow, "#ff7a26", 0.8, k.root)
+        K.lamp((4.7, -1.6, 3.6), glow * 0.12, "#ff7a26", 0.4, k.root)
+    if key:                                                                   # light on the inside of the door
+        K.lamp((-1.5, 6.5, 6.5), key, key_color, 1.2, k.root)
+    fps = bpy.context.scene.render.fps
+    ks = [(float(a), float(b)) for a, b in (open or [[0, 0]])]
+    for f in range(1, END):
+        t = (f - 1) / fps
+        v = ks[0][1]
+        for (t0, a), (t1, b) in zip(ks, ks[1:]):
+            if t >= t0:
+                v = a + (b - a) * _sm(t0, t1, t)
+        for t0, t1, dg in (shake or []):
+            if float(t0) <= t <= float(t1):
+                v += float(dg) * (0.5 + 0.5 * math.sin(t * 38)) * abs(math.sin((t - float(t0)) * 9))
+        piv.rotation_euler = (0, 0, math.radians(v))
+        piv.keyframe_insert("rotation_euler", frame=f)
+
+
+FILM = dict(room_door=room_door, hollow=hollow, film_lantern=film_lantern, coat_tree=coat_tree, root_hand=root_hand, match_stick=match_stick)
