@@ -1,0 +1,76 @@
+{
+ "name": "bram",
+ "body_from": "gary",
+ "role": "Bram, a villager (The Hollow)",
+ "height": 1.12,
+ "skin": "#D9A781",
+ "hair_from": "gary",
+ "shirt": {
+  "color": "#cdbf9f",
+  "sleeves": "long",
+  "cuff": "#a8987a",
+  "front": [
+   {
+    "rect": [
+     0,
+     0,
+     190,
+     512
+    ],
+    "color": "#5b4027"
+   },
+   {
+    "rect": [
+     322,
+     0,
+     512,
+     512
+    ],
+    "color": "#5b4027"
+   },
+   {
+    "rect": [
+     178,
+     0,
+     192,
+     512
+    ],
+    "color": "#3d2a19"
+   },
+   {
+    "rect": [
+     320,
+     0,
+     334,
+     512
+    ],
+    "color": "#3d2a19"
+   },
+   {
+    "rect": [
+     30,
+     300,
+     140,
+     390
+    ],
+    "color": "#4b341f",
+    "radius": 8
+   }
+  ],
+  "back": [
+   {
+    "band": [
+     0,
+     512
+    ],
+    "color": "#5b4027"
+   }
+  ]
+ },
+ "pants": {
+  "color": "#3f3a34",
+  "shoes": "#33231a",
+  "sole": "#17100b",
+  "belt": "#1f140d"
+ }
+}

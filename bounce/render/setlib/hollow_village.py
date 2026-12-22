@@ -61,7 +61,7 @@ def build(rng, lk, z0=0.0, y0=0.0, near=True, lights=2):
     def gz(x, y):
         return ground(x, y - y0) + z0
 
-    K.terrain("hv_ground", gz, -260, -320, 260, 90, 4.0, m["ground"])
+    K.terrain("hv_ground", gz, -260, -320, 260, 130, 4.0, m["ground"])
     if near:
         K.terrain("hv_near", lambda x, y: gz(x, y) + 0.02 + 0.10 * noise.noise(Vector((x * 0.5, y * 0.5, 7))), -46, -14, 46, 26, 0.8, m["ground"])
         K.terrain("hv_lane", lambda x, y: gz(x, y) + 0.13 - 0.02 * abs(y - 0.8) ** 1.5 + 0.05 * noise.noise(Vector((x * 0.8, y * 0.8, 2))),
@@ -105,6 +105,12 @@ def build(rng, lk, z0=0.0, y0=0.0, near=True, lights=2):
             continue
         spots.append((x, y, 0))
     spots = [(x, y + y0, gz(x, y + y0) - 0.5) for x, y, _ in spots]
+    if near:                                                              # the other side of the lane, for shots looking back
+        r2 = random.Random(31)
+        for _ in range(170):
+            x, y = r2.uniform(-120, 120), 46 + 48 * r2.random() ** 0.8
+            if all((x - a) ** 2 + (y - b) ** 2 > 42 for a, b, _z in spots):
+                spots.append((x, y, gz(x, y) - 0.5))
     K.scatter(pines, spots, rng, (0.8, 1.28))
 
     rocks = [K.rock_mesh(s, m["rock"]) for s in (1, 2, 3)]

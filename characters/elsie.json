@@ -1,0 +1,76 @@
+{
+ "name": "elsie",
+ "body_from": "mom",
+ "role": "Elsie, a villager (The Hollow)",
+ "height": 1.05,
+ "skin": "#EBC3A0",
+ "hair_from": "mom",
+ "hair_tint": "#d08a5a",
+ "shirt": {
+  "color": "#4e6b78",
+  "sleeves": "long",
+  "cuff": "#e6dcc6",
+  "front": [
+   {
+    "rect": [
+     150,
+     0,
+     176,
+     512
+    ],
+    "color": "#e6dcc6"
+   },
+   {
+    "rect": [
+     336,
+     0,
+     362,
+     512
+    ],
+    "color": "#e6dcc6"
+   },
+   {
+    "rect": [
+     150,
+     230,
+     362,
+     512
+    ],
+    "color": "#e6dcc6"
+   }
+  ],
+  "back": [
+   {
+    "rect": [
+     150,
+     0,
+     176,
+     512
+    ],
+    "color": "#e6dcc6"
+   },
+   {
+    "rect": [
+     336,
+     0,
+     362,
+     512
+    ],
+    "color": "#e6dcc6"
+   },
+   {
+    "band": [
+     440,
+     480
+    ],
+    "color": "#e6dcc6"
+   }
+  ]
+ },
+ "pants": {
+  "color": "#e6dcc6",
+  "shoes": "#3b2a20",
+  "sole": "#1a120d",
+  "belt": "#c9bea6"
+ }
+}

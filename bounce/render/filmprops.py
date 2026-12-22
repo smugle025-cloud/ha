@@ -368,7 +368,7 @@ def film_lantern(k, keys=None, energy=1500.0, flicker=0.12, scale=1.0, far=False
             em.keyframe_insert("default_value", frame=f)
 
 
-def coat_tree(k, sway=1.0, key=0.0):
+def coat_tree(k, sway=1.0, key=0.0, ember=0.0):
     """Mr. Finch, now: a dead tree about 11 studs tall, arms up, a knot face mid-scream, in his red coat."""
     m = _hm()
     mm = K.mats()
@@ -412,6 +412,13 @@ def coat_tree(k, sway=1.0, key=0.0):
         _antler(B, m, (0.5 * math.cos(a), 0.5 * math.sin(a), 8.5), (math.cos(a) * 0.8, math.sin(a) * 0.8, 1), rng.uniform(3.2, 5.5), 0.3, rng, 1)
     B.build(parent=k.root)
 
+    if ember:                                                                 # something is lit inside it
+        K.lamp((0.0, 0.95, 6.4), 16.0 * ember, "#ff6a1e", 0.16, k.root)
+        for s in (-1, 1):
+            K.lamp((s * 0.42, 1.0, 7.55), 7.0 * ember, "#ffa03a", 0.08, k.root)
+            e = K.FB("ct_eye")
+            e.tube([(s * 0.42, 0.62, 7.45), (s * 0.42, 0.62, 7.52), (s * 0.42, 0.62, 7.6), (s * 0.42, 0.62, 7.67)], [0.03, 0.1, 0.1, 0.03], m["core"], 10)
+            e.build(parent=k.root)
     red = K.film_mat("ct_coat", "cloth", 1.2, "#8e1f1c", 1.0, 1.0, bump=0.5, rough=0.92, spec=0.15)
     lin = K.film_mat("ct_lining", "cloth", 1.2, "#3a2420", 1.0, 1.0, bump=0.4, rough=0.95, spec=0.1)
     C = K.FB("coat", 6)
@@ -478,22 +485,41 @@ def root_hand(k, curl=None, seed=4):
             e.keyframe_insert("rotation_euler", frame=f)
 
 
-def match_stick(k, lit=None, energy=60.0):
+def glow_lamp(k, keys=None, energy=500.0, color="#ff9a45", radius=0.8, flicker=0.0):
+    """Just light: args keys [[t, 0..1], ...]."""
+    L = K.lamp((0, 0, 0), energy, color, radius, k.root)
+    ks = sorted((float(a), float(b)) for a, b in (keys or [[0, 1]]))
+    fps = bpy.context.scene.render.fps
+    for f in range(1, END, 2):
+        t = (f - 1) / fps
+        v = ks[0][1]
+        for (t0, a), (t1, b) in zip(ks, ks[1:]):
+            if t >= t0:
+                v = a + (b - a) * _sm(t0, t1, t)
+        L.data.energy = energy * v * (1 + flicker * (0.6 * math.sin(t * 13) + 0.4 * math.sin(t * 22.3 + 1)))
+        L.data.keyframe_insert("energy", frame=f)
+
+
+def match_stick(k, lit=None, energy=60.0, sparks=()):
     B = K.FB("match")
     mm = K.mats()
     wood, red = S.mat("match_wood", "#d8b98a", 0.8), S.mat("match_head", "#7a1f18", 0.7)
     B.box((0, 0, 0.5), (0.09, 0.09, 1.1), wood, ch=0.01)
     B.tube([(0, 0, 1.0), (0, 0, 1.06), (0, 0, 1.16), (0, 0, 1.22)], [0.05, 0.09, 0.08, 0.02], red, 8)
     B.build(parent=k.root)
-    if lit is not None:
+    if lit is not None or sparks:                                             # sparks [t, ...]: a flash that dies at once
+        lit = 1e6 if lit is None else lit
         F = K.FB("match_flame")
         F.tube([(0, 0, 1.05), (0, 0, 1.15), (0.01, 0, 1.32), (0, 0, 1.55), (0.02, 0, 1.85)], [0.03, 0.10, 0.13, 0.07, 0.005], mm["flame"], 9)
         fl = F.build(parent=k.root)[0]
         L = K.lamp((0, 0.15, 1.5), energy, "#ffa24a", 0.1, k.root)
         fps = bpy.context.scene.render.fps
-        for f in range(1, END, 2):
+        for f in range(1, END):
             t = (f - 1) / fps
             v = 0.0 if t < lit else min(1.0, (t - lit) / 0.12) * (1 + 0.9 * math.exp(-(t - lit) * 9)) * (1 + 0.12 * math.sin(t * 24) + 0.08 * math.sin(t * 41))
+            for q in sparks:
+                if 0 <= t - q < 0.42:
+                    v = max(v, 0.75 * math.exp(-(t - q) * 9) * (1 if t - q > 0.04 else 0.5))
             fl.scale = (max(0.001, v),) * 3
             fl.location.z = 1.05 * (1 - max(0.001, v))
             fl.keyframe_insert("scale", frame=f)
@@ -537,4 +563,4 @@ def room_door(k, open=None, shake=None, glow=0.0, key=0.0, key_color="#7f9fe0"):
         piv.keyframe_insert("rotation_euler", frame=f)
 
 
-FILM = dict(room_door=room_door, hollow=hollow, film_lantern=film_lantern, coat_tree=coat_tree, root_hand=root_hand, match_stick=match_stick)
+FILM = dict(room_door=room_door, glow_lamp=glow_lamp, hollow=hollow, film_lantern=film_lantern, coat_tree=coat_tree, root_hand=root_hand, match_stick=match_stick)

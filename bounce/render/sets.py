@@ -129,6 +129,7 @@ _room = dict(sun=dict(energy=9.0, elev=33.0, az=146.0, color="#a9c6ff", angle=0.
              ambient=dict(color="#4668a4", strength=0.8))
 LOOKS["film_room"] = dict(LOOKS["film_night"], **_room)
 LOOKS["film_window"] = dict(LOOKS["film_room"], front=True, room_fill=dict(color="#ffb27a", energy=260.0), sun=dict(energy=2.6, elev=33.0, az=146.0, color="#a9c6ff", angle=1.0))      # from outside
+LOOKS["film_window_dark"] = dict(LOOKS["film_window"], room_fill=dict(color="#6f93dc", energy=420.0))
 LOOKS["film_finch"] = dict(LOOKS["film_night"], room="finch", **_room)
 LOOKS["film_finch_dawn"] = dict(LOOKS["film_dawn"], room="finch", empty=True, open_house=-1, room_fill=dict(color="#c9bccb", energy=6500.0),
                                 sun=dict(energy=4.0, elev=16.0, az=146.0, color="#ffc09a", angle=1.0),

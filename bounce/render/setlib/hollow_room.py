@@ -49,11 +49,11 @@ def build(rng, lk):
     for x in (wx0 - 0.15, wx1 + 0.15, dx0 - 0.15, dx1 + 0.15):           # window and door frames
         dr = x > wx1 + 0.3
         B.box((x, BACK - 0.1, DH / 2 if dr else WZ), (0.42, 0.95, DH if dr else WH + 0.7), bm, jit=0.02)
-    B.box((WX, BACK - 0.1, wz1 + 0.18), (WW + 1.1, 0.95, 0.42), bm, jit=0.02)
+    B.box((WX, BACK - 0.1, wz1 + 0.18), (WW + 1.1, 1.0, 0.42), bm, jit=0.02)
     B.box((WX, BACK + 0.12, wz0 - 0.15), (WW + 1.4, 1.5, 0.32), bm, jit=0.02)
     B.box((DX, BACK - 0.1, DH + 0.18), (DW + 1.1, 0.95, 0.42), bm, jit=0.02)
     B.box((WX, BACK - 0.15, WZ), (0.16, 0.2, WH), bm, ch=0.03)           # mullions
-    B.box((WX, BACK - 0.15, WZ + 0.35), (WW, 0.2, 0.14), bm, ch=0.03)
+    B.box((WX, BACK - 0.15, WZ + 0.35), (WW, 0.17, 0.14), bm, ch=0.03)
     for s in (-1, 1):                                                    # side walls: planks below, plaster above
         for i in range(17):
             B.box((s * (W + 0.1), BACK + 0.5 + i, 2.1), (0.3, 0.97, 4.2), wd, ch=0.03)

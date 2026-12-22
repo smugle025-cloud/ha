@@ -133,9 +133,15 @@ if os.path.exists(cp):                         # show the spoken language
     c = json.load(open(cp, encoding="utf8"))
     words, times = c["words"], c["times"]
 caps = []
+_pj = json.load(open(os.path.join(clip, "plan.json"), encoding="utf8"))
+hold = _pj.get("caption_hold")                 # "caption_hold": 0.4 = a word leaves that long after it was said (quiet pauses)
+if _pj.get("caption_y"):                       # "caption_y": 0.66 = lower on the screen, so faces stay clear
+    post.STYLES["word"]["base"] = _pj["caption_y"]
 for k, w in enumerate(words):
     t0 = times[k][0]
     t1 = times[k + 1][0] if k + 1 < len(words) else tm["duration"]
+    if hold is not None:
+        t1 = min(t1, times[k][1] + hold)
     text = w.strip('".,!?;:¿¡').lower()
     if text:
         caps.append([t0, t1, text, "word"])
