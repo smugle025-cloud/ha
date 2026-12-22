@@ -150,7 +150,7 @@ beat("I asked her why, but she wouldn't tell me.", R, {"oda": [1.8, -3.4, -34], 
 
 # 8 last night
 beat("Last night, my little brother shook me awake.", R, {"wren": [-7.2, -3.4, 0], "tam": [-3.3, -3.9, 48]},
-     [dict(who="wren", do="sleep", x=-7.2, y=-4.7, z=2.32, yaw=0, at=0, now=True), F("tam", "worried"), P("tam", "hold_forward", "@little", "worried"), F("tam", "terror", "@shook"),
+     [dict(who="wren", do="sleep", x=-7.2, y=-4.7, z=2.2, yaw=0, at=0, now=True), F("tam", "worried"), P("tam", "hold_forward", "@little", "worried"), F("tam", "terror", "@shook"),
       F("wren", "shock", "@awake")], look="film_room", props=[DOOR, OUT],
      shots=[CAM(0, [0, [-4.4, 3.2, 8.8], [-4.7, -4.8, 3.6], 54], ["@awake", [-4.7, 2.4, 8.5], [-4.9, -4.9, 3.6], 52], shake=0.012),
             CAM("@awake-0.12", [0, [-6.0, -2.7, 8.4], [-7.15, -5.9, 3.4], 40], [0.7, [-6.2, -3.1, 7.9], [-7.15, -5.95, 3.4], 38])],

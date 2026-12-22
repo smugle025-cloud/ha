@@ -350,7 +350,13 @@ def film_lantern(k, keys=None, energy=1500.0, flicker=0.12, scale=1.0, far=False
     ks = sorted((float(a), float(b)) for a, b in (keys or [[0, 1.0]]))
     em = None
     if keyed:
-        em = [n for n in fl["flame"].node_tree.nodes if n.type == "EMISSION"][0].inputs["Strength"]
+        nt = fl["flame"].node_tree
+        emn = [n for n in nt.nodes if n.type == "EMISSION"][0]
+        em = emn.inputs["Strength"]
+        mx = nt.nodes.new("ShaderNodeMixShader")                # an unlit flame must vanish, not turn black
+        nt.links.new(nt.nodes.new("ShaderNodeBsdfTransparent").outputs[0], mx.inputs[1])
+        nt.links.new(emn.outputs[0], mx.inputs[2])
+        nt.links.new(mx.outputs[0], [n for n in nt.nodes if n.type == "OUTPUT_MATERIAL"][0].inputs["Surface"])
     for f in range(1, END, 2):
         t = (f - 1) / fps
         v = ks[0][1]
@@ -366,6 +372,8 @@ def film_lantern(k, keys=None, energy=1500.0, flicker=0.12, scale=1.0, far=False
         if em:
             em.default_value = 38.0 * max(0.0, v)
             em.keyframe_insert("default_value", frame=f)
+            mx.inputs[0].default_value = min(1.0, max(0.0, v * 5))
+            mx.inputs[0].keyframe_insert("default_value", frame=f)
 
 
 def coat_tree(k, sway=1.0, key=0.0, ember=0.0):
