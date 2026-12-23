@@ -128,6 +128,7 @@ def toon(k, who="otto", pose=None, faces=None, shake=0.0, shakes=None, flat=None
     size = r["root"].children[0]
     for n, o in J.items():
         o.rotation_mode = "XZY" if ("Arm" in n or "Leg" in n) else "XYZ"
+    on = None
     if faces:
         H = P["Head"]
         obs = {}
@@ -149,6 +150,7 @@ def toon(k, who="otto", pose=None, faces=None, shake=0.0, shakes=None, flat=None
             for c in list(H.children):
                 c.parent = hub
             hub.scale = H.scale
+            on = hub
             swap(obs, [[float(t), f] for t, f in faces])
     if wrapped:
         tw, td = D.get("tw", 2.0), D.get("td", 1.0)
@@ -170,7 +172,7 @@ def toon(k, who="otto", pose=None, faces=None, shake=0.0, shakes=None, flat=None
         T._fb_objs(B, To, r["collection"])
         B = K.FB("bowhat")                                       # and one on top
         K.bow(B, T.clay(nm + "_bow2", "#d2242e", 0.3, 0, 0.6, 0.4), (0, 0.1, 0), 1.0)
-        top = T._fb_objs(B, P["Head"], r["collection"])
+        top = T._fb_objs(B, on or P["Head"], r["collection"])   # on the hub: a face change must not hide it
         for o in (top or []):
             o.location = (0, 0, D.get("bow_z", 1.12))
     if stuck:                                                    # marshmallows stuck all over
