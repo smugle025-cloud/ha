@@ -806,18 +806,32 @@ def drift(k, w=60.0, d=30.0, h=5.0, grow=None):
 
 
 def prints(k, pts=(), at=None, size=1.0):
-    """Big wet black boot prints on the floor."""
-    wet = K.flat("wetprint", "#050608", 0.05, 0.9)
+    """Big wet black boot prints on the floor: tread bars of a sole and a heel, a few drips."""
+    wet = K.flat("wetprint", "#0a0908", 0.5, 0.35)
     for i, (x, y, yaw) in enumerate(pts):
         B = K.FB("print")
-        s = 1 if i % 2 else -1
+        s = 1 if i % 2 else -1                          # left / right boot
 
-        def sole(u, v, x0=0.0, y0=0.0, rx=0.42, ry=0.72):
-            a = 6.2832 * u
-            wob = 1 + 0.02 * math.sin(5 * a + i)
-            return (x0 + rx * v * wob * math.cos(a), y0 + ry * v * wob * math.sin(a), 0.085)
-        B.grid(lambda u, v: sole(u, v, s * 0.02, 0.45), 30, 3, wet, flip=True)
-        B.grid(lambda u, v: sole(u, v, 0, -0.62, 0.34, 0.34), 24, 3, wet, flip=True)
+        def bar(y0, y1, cy, rx, ry, chev, bend=0.0):
+            """One tread bar of an oval sole between y0 and y1 (rounded outline, slight V)."""
+            def f(u, v):
+                yy = y0 + (y1 - y0) * v
+                q = min(1.0, abs((yy - cy) / ry))
+                w = rx * (1 - q ** 2.6) ** (1 / 2.6)
+                xx = (2 * u - 1) * w * (1 + 0.03 * math.sin(9 * yy + i))
+                return (xx + bend * s * (yy - cy) ** 2, yy - chev * abs(xx), 0.085)
+            B.grid(f, 14, 4, wet, flip=True)
+        n = 7
+        for j in range(n):
+            a, b = -0.40 + 1.72 * j / n, -0.40 + 1.72 * (j + 0.74) / n
+            bar(a, b, 0.46, 0.45, 0.87, 0.16, 0.10)
+        for j in range(3):
+            a, b = -1.12 + 0.62 * j / 3, -1.12 + 0.62 * (j + 0.74) / 3
+            bar(a, b, -0.82, 0.37, 0.33, 0.0)
+        rr = random.Random(i * 7 + 3)
+        for j in range(4):
+            dx, dy, dr = rr.uniform(-0.85, 0.85), rr.uniform(-1.3, 1.4), rr.uniform(0.03, 0.075)
+            B.grid(lambda u, v: (dx + dr * v * math.cos(6.2832 * u), dy + dr * v * 1.2 * math.sin(6.2832 * u), 0.086), 12, 2, wet, flip=True)
         o = B.build(parent=k.root)[0]
         o.location, o.rotation_euler = (x, y, 0), (0, 0, math.radians(yaw))
         o.scale = (size,) * 3

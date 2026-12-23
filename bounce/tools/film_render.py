@@ -59,17 +59,28 @@ def one(i):
     if time.time() - t_start > a.minutes * 60:
         return "later"
     t0 = time.time()
-    shutil.rmtree(out, ignore_errors=True)
+    part = os.path.join(out, "film.part")       # a scene stopped halfway: keep its pictures, draw only the missing ones
+    have = 0
+    if os.path.exists(part) and open(part).read() == key:
+        while os.path.exists(out + "/frames/%04d.png" % (have + 1)):
+            have += 1
+        have = max(0, min(have, n) - 1)          # the last one may be half written: draw it again
+    if not have:
+        shutil.rmtree(out, ignore_errors=True)
+        os.makedirs(out)
+        open(part, "w").write(key)
     r = subprocess.run([sys.executable, os.path.join(B, "run.py"), os.path.join(clip, "story.py"), "--fps", str(plan_story.FPS), "--res", a.res,
-                        "--samples", samples(i), "--quality", a.quality, "--sheet-only", "--out", out],
+                        "--samples", samples(i), "--quality", a.quality, "--sheet-only", "--out", out]
+                       + (["--frames", "%d-%d" % (have + 1, n)] if have else []),
                        env=dict(os.environ, SEG=str(i)), capture_output=True, text=True)
     got = len(glob.glob(out + "/frames/*.png"))
     if got != n:
         print("scene %d FAILED (%d of %d pictures)" % (i, got, n), (r.stdout + r.stderr)[-1200:], flush=True)
         return "failed"
     open(sp, "w").write(key)
+    os.remove(part)
     s = time.time() - t0
-    print("scene %d done: %d pictures, %.0f s (%.1f s each)" % (i, n, s, s / n), flush=True)
+    print("scene %d done: %d pictures, %.0f s (%.1f s each)" % (i, n - have, s, s / (n - have)), flush=True)
     return "ok"
 
 
