@@ -268,7 +268,30 @@ def brick():
     save("brick", mix(mortar, c, k), 0.25 * (1 - k) + k * (0.72 + 0.16 * (b - 0.5) + 0.14 * (g - 0.5) + 0.1 * r.uniform(-0.5, 0.5, (rows, cols))[row, col]))
 
 
+def wallpaper():
+    """Old damask wallpaper: pale ornaments on a coloured ground (tinted by the material), slightly faded."""
+    n = X.shape[0]
+    a, b = fbm(111, 1.8, lo=2), fbm(112, 0.7, lo=50)
+    k = np.zeros((n, n))
+    for ph in (0.0, 0.5):                                       # ogee lattice: pairs of waves, 2 columns per picture
+        for q in (-1, 1):
+            w = 0.25 + ph + q * (0.125 + 0.115 * np.cos(2 * np.pi * Y))
+            e = np.abs((X - w + 0.5) % 1.0 - 0.5) * np.cos(np.arctan(2 * np.pi * 0.115 * np.abs(np.sin(2 * np.pi * Y))))
+            k = np.maximum(k, np.maximum(smooth(0.012, 0.007, e), 0.7 * smooth(0.0045, 0.002, np.abs(e - 0.021))))
+    for cx, cy in ((0.25, 0.0), (0.75, 0.0), (0.25, 1.0), (0.75, 1.0), (0.0, 0.5), (0.5, 0.5), (1.0, 0.5)):   # a flower in every cell
+        x, y = np.abs(X - cx) * 9, (Y - cy) * 9
+        q, t = np.hypot(x, y), np.arctan2(y, x)
+        fl = smooth(0.05, -0.05, q - 0.62 * (0.60 + 0.40 * np.cos(8 * t))) * smooth(0.10, 0.16, q)
+        lf = np.maximum.reduce([smooth(0.08, -0.05, np.hypot((x - a_) / b_, (y - c_ - 0.8 * (x - a_)) / d_) - 1) for a_, b_, c_, d_ in ((0.30, 0.16, 1.05, 0.42), (0.55, 0.15, 0.62, 0.28), (0.26, 0.14, -1.30, 0.36))])
+        st = smooth(0.05, 0.02, x) * (np.abs(y) < 1.75) * (q > 0.6) + smooth(0.10, 0.02, np.abs(np.hypot(x, np.abs(y) - 1.85)) - 0.08)
+        k = np.maximum(k, np.maximum.reduce([fl, lf, np.clip(st, 0, 1)]))
+    base = np.array([112, 112, 112]) / 255
+    lite = np.array([205, 190, 150]) / 255
+    c = mix(base, lite, k * 0.72) * (0.84 + 0.24 * a)[..., None] * (0.93 + 0.12 * b)[..., None]
+    save("wallpaper", c, 0.45 + 0.25 * k + 0.12 * (b - 0.5))
+
+
 if __name__ == "__main__":
     os.makedirs(OUT, exist_ok=True)
-    for fn in (bark, planks, stonewall, cobble, shingles, plaster, rock, ground, cloth, quilt, brick):
+    for fn in (bark, planks, stonewall, cobble, shingles, plaster, rock, ground, cloth, quilt, brick, wallpaper):
         fn()

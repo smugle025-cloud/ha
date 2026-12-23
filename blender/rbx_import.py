@@ -127,6 +127,13 @@ def _empty(name, collection, size=0.3):
 def import_avatar(avatar_dir, name=None):
     data = json.load(open(os.path.join(avatar_dir, "avatar.json")))
     name = name or data["name"]
+    if data.get("kit"):                               # own characters built by code (bounce/render/blockkit.py)
+        import sys
+        p = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "bounce", "render")
+        if p not in sys.path:
+            sys.path.insert(0, p)
+        import blockkit
+        return blockkit.build(data["kit"], name)
     col = bpy.data.collections.new(name)
     bpy.context.scene.collection.children.link(col)
 

@@ -1,0 +1,10 @@
+{
+ "use": "the brick town hall with a clock tower on a snowy square, Christmas Eve (film quality)",
+ "look": "film_townfront",
+ "surface": "concrete",
+ "ambience": null,
+ "stage": [-9, -10, 9, 8],
+ "regions": [],
+ "lanes": [],
+ "spots": []
+}

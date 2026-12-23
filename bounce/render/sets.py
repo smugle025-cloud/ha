@@ -142,6 +142,18 @@ LOOKS["film_finch_dawn"] = dict(LOOKS["film_dawn"], room="finch", empty=True, op
                                 sun=dict(energy=4.0, elev=16.0, az=146.0, color="#ffc09a", angle=1.0),
                                 sun2=dict(energy=1.6, elev=27.0, az=-32.0, color="#b9c4ea", angle=30.0),
                                 ambient=dict(color="#8b95bd", strength=0.9))
+_hall = dict(LOOKS["film_snow"], exposure=0.35, sun=dict(energy=7.0, elev=30.0, az=172.0, color="#a9c6ff", angle=0.6), sun2=dict(energy=0.0, elev=38.0, az=-48.0, color="#a8c0f2", angle=9.0),
+             ambient=dict(color="#4a6cb0", strength=0.25))
+for _n, _t in (("", 0), ("_fire", -90), ("_door", 180), ("_window", 90)):      # setlib/mansion_hall.py: which wall is at the back
+    LOOKS["film_hall" + _n] = dict(_hall, turn=_t)
+    LOOKS["film_hall%s_dark" % _n] = dict(_hall, turn=_t, dark="tree")         # the fire is out
+    LOOKS["film_hall%s_black" % _n] = dict(_hall, turn=_t, dark="black")       # no lights at all
+LOOKS["film_bedroom"] = dict(_hall, sun=dict(energy=6.0, elev=30.0, az=150.0, color="#a9c6ff", angle=0.6), room_fill=dict(color="#ffcf9c", energy=1900.0))          # setlib/xmas_bedroom.py
+LOOKS["film_bedroom_dawn"] = dict(LOOKS["film_dawn"], empty=True, exposure=0.85, room_fill=dict(color="#c9d4f2", energy=6200.0),
+                                  sun=dict(energy=5.0, elev=22.0, az=158.0, color="#ffd2a8", angle=1.0), sun2=dict(energy=0.0, elev=27.0, az=-32.0, color="#b9c4ea", angle=30.0),
+                                  ambient=dict(color="#a8b8e0", strength=0.8))
+LOOKS["film_townfront"] = dict(LOOKS["film_snow"], doors_open=95.0)                # setlib/snow_townhall.py
+LOOKS["film_townhall"] = dict(_hall, turn=0, town=True)
 SET_LOOK = {"baseplate": "day", "baseplate_night": "night", "driveway": "day", "interior": "interior",
             "school_hall": "hall", "school_hall_night": "hall_night", "cafeteria": "hall", "bedroom": "room",
             "park": "day", "school_front": "day"}

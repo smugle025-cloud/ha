@@ -401,8 +401,9 @@ def _make_hole(aname):
     HOLES[aname] = (root, objs)
 
 
+HOLE_MIN = 0.45 if LOOK.get("film") else 0.08      # film looks: long running strides dip the hips a little, that is no pit
 for aname in rigs:
-    if any(fr["actors"].get(aname, {}).get("loc", (0, 0, 0))[2] < -0.08 for fr in frames):
+    if any(fr["actors"].get(aname, {}).get("loc", (0, 0, 0))[2] < -HOLE_MIN for fr in frames):
         _make_hole(aname)
 
 GROUND = {}      # (round x, round y) -> top of the floor there (sidewalks and paths sit above z = 0)
@@ -435,7 +436,10 @@ for name, rig in rigs.items():
 face_imgs = {}
 
 
-def face_image(fname):
+def face_image(fname, rig=None):
+    if rig is not None and rig["data"].get("faces"):          # own characters have their own face set
+        import blockkit
+        return bpy.data.images.load(blockkit.face_path(rig["data"], fname), check_existing=True)
     if fname not in face_imgs:
         p = os.path.join(FACES + "_film", fname + ".png")     # film looks: scared faces with raised inner eyebrows
         if not (CYCLES and os.path.exists(p)):
@@ -611,7 +615,7 @@ def _apply_frame(scn, *_):
         if name in HOLES:
             root, objs = HOLES[name]
             depth = -st["loc"][2]
-            show = vis and depth > 0.08
+            show = vis and depth > HOLE_MIN
             for o in objs:
                 o.hide_render = not show
             if show:
@@ -627,7 +631,7 @@ def _apply_frame(scn, *_):
         fn = st.get("face")
         if name in face_nodes:
             node, orig = face_nodes[name]
-            node.image = (face_image(fn) if fn else None) or orig   # None = the avatar's own face
+            node.image = (face_image(fn, rigs[name]) if fn else None) or orig   # None = the avatar's own face
     bsets.update_effects(scn.frame_current, data, fr)
     bsets.update_cutaways(fr["cam"]["pos"], fr["cam"].get("target"))
     bsets.apply_shot_hides(fr.get("cut", 0), (scn.frame_current - 1) / data["fps"])   # per shot, never mid-shot

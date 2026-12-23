@@ -12,6 +12,11 @@ Flags, per shot (sampled just after the cut and at its middle):
   CLIP    bodies overlap a creature, or extras overlap cast/each other (the old check skipped extras)
 """
 import math
+import os
+import sys
+
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "core"))
+import propinfo  # noqa: E402
 
 ASPECT = 9 / 16.0
 
@@ -215,6 +220,10 @@ def check(S, fps=12):
             continue
         (x, y, z), (sx, sy, sz) = pr["pos"], pr["size"]
         c = [x, y, z + (sz / 2 if pr.get("prop") != "film_lantern" else -sz / 2)]      # the lantern hangs down
+        seen_as = propinfo.PROPS.get(pr.get("prop"), {}).get("seen")   # effects never block a shot, but can be looked at: [size, height of the middle]
+        if seen_as:
+            sx = sy = sz = seen_as[0]
+            c[2] = z + seen_as[1]
         if pr.get("prop") == "room_door":                      # hinged at its edge
             c[0] += sx / 2
         if pr.get("path"):                                 # moving prop: judged where it is during each shot
@@ -225,7 +234,7 @@ def check(S, fps=12):
             for t in (t0 + 0.1, (t0 + t1) / 2):
                 if pr.get("path"):
                     px_, py_, pz_, _ = _prop_at(pr, t)
-                    c = [px_, py_, pz_ + sz / 2]
+                    c = [px_, py_, pz_ + (seen_as[1] if seen_as else sz / 2)]
                 smp = cam.sample(t)
                 p, tgt, fov = smp["pos"], smp["target"], smp["fov"]
                 fwd = _norm(_sub(tgt, p))

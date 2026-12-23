@@ -1,0 +1,10 @@
+{
+ "use": "the great hall inside the Christmas mansion: grand staircase, fireplace, front doors, big window, lit tree (film quality)",
+ "look": "film_hall",
+ "surface": "wood",
+ "ambience": null,
+ "stage": [-9, -5, 9, 8],
+ "regions": [],
+ "lanes": [],
+ "spots": []
+}

@@ -119,6 +119,8 @@ def head_mesh():
 
 def face_path(D, f):
     p = os.path.join(ROOT, "assets", "avatars_classic", D["faces"], "faces", f + ".png")
+    if not os.path.exists(p):
+        p = os.path.join(ROOT, "assets", "generated", "faces_film", f + ".png")
     return p if os.path.exists(p) else os.path.join(ROOT, "assets", "generated", "faces", f + ".png")
 
 
@@ -320,6 +322,131 @@ def mudge_hat(k, H):
     T.strands(k.name + "_furs", pad, T.hair_mat(k.name + "_fur", "#8a6a4c", 0.8, "#dcc49e"), 8000, 0.10, 0.0065, H, k.col, k.rng, 0.35, 0.35, clump=0.55)
 
 
+def add_marsh(r, n=18, seed=3):
+    """Marshmallows stuck all over somebody."""
+    D, P = r["data"], r["parts"]
+    rg = random.Random(seed)
+    mm = bpy.data.materials.get("marsh") or T.clay("marsh", "#fff4ee", 0.75, 0.2, 0.2, bump=0.04, scale=12)
+    for i in range(n):
+        pn = rg.choice(["Torso", "Torso", "Torso", "Head", "Right Arm", "Left Arm"])
+        bx = dict(Torso=(D.get("tw", 2) / 2, D.get("td", 1) / 2 + 0.1, 0.9), Head=(0.45, 0.62, 0.45)).get(pn, (0.45, 0.55, 0.8))
+        o = T._obj("marshmallow", rbox((0.42, 0.42, 0.36), 0.13, 4), mm, P[pn], r["collection"], (rg.uniform(-1, 1) * bx[0], bx[1] + 0.05, rg.uniform(-0.6, 1) * bx[2]))
+        o.data.polygons.foreach_set("use_smooth", [True] * len(o.data.polygons))
+        o.rotation_euler = [rg.uniform(-3, 3) for _ in range(3)]
+
+
+# ------------------------------------------------------------------ townspeople (coat, scarf, hat or hair)
+
+def hair_shell(k, H, mat, length=0.35, front=0.80, grow=0.07, ridges=17):
+    """Combed hair: a thick shell with soft strands. length: how far down at the back and sides (studs below the middle)."""
+    f = T.on_mesh(H.data, (0, 0, 0))
+    B = K.FB("hair")
+
+    def g(u, v, inner=False):
+        a = 2 * math.pi * u
+        s = math.sin(a)
+        w = T.smooth(0.62, 0.30, s)                              # 0 at the forehead, 1 at sides and back
+        end = front + (math.pi * 0.5 + 0.22 - front) * w
+        t = max(0.002, min(1.0, v * 1.25) * end)
+        d = Vector((math.cos(a) * math.sin(t), math.sin(a) * math.sin(t), math.cos(t)))
+        p = f(d)[0]
+        r = grow * (1 + 0.45 * math.cos(ridges * a + 2.5 * math.sin(3 * t))) + (0.05 if inner else 0.09) * (1 - 0.5 * v)
+        p = p + d * r
+        if v > 0.8:
+            p.z -= length * w * (v - 0.8) / 0.2
+        return p
+    B.grid(g, 120, 40, mat)
+    B.grid(lambda u, v: g(u, v, True) - Vector((0, 0, 0)) * 1, 60, 20, mat, flip=True)
+    k.fb(B, H)
+
+
+def town_hat(k, H):
+    D = k.D
+    hc = k.clay("hair", D.get("hair", "#5a3a22"), 0.6, 0, 0.3, bump=0.05, scale=40, sheen=0.3)
+    st = D.get("style", "beanie")
+    if st in ("beanie", "nightcap"):
+        hair_shell(k, H, hc, D.get("hl", 0.12), 0.95, 0.035)
+        kn = k.knit(D.get("hat_tex", "beanie"))
+        B = K.FB("beanie")
+        T.loft(B, [(0, -0.03, 0.35), (0, -0.04, 0.38), (0, -0.05, 0.55), (0, -0.05, 0.585)], [0.64, 0.70, 0.69, 0.62], [0.64, 0.70, 0.69, 0.62], kn if st == "beanie" else k.knit("cream"), nu=56, su=48, sv=15, sub=4)
+        if st == "beanie":
+            T.loft(B, [(0, -0.05, 0.50), (0, -0.06, 0.68), (0, -0.08, 0.86), (0, -0.09, 0.98), (0, -0.09, 1.0)], [0.63, 0.62, 0.48, 0.20, 0.02], [0.63, 0.62, 0.48, 0.20, 0.02], kn, nu=56, su=48, sv=15, wr=0.03)
+            c = (0, -0.10, 1.10)
+        else:                                                # a long floppy one, tip hanging over the shoulder
+            T.loft(B, [(0, -0.05, 0.50), (0, -0.07, 0.78), (0.10, -0.12, 1.06), (0.38, -0.16, 1.16), (0.68, -0.16, 0.90), (0.80, -0.14, 0.52)], [0.63, 0.56, 0.36, 0.24, 0.17, 0.08],
+                   [0.63, 0.56, 0.36, 0.24, 0.17, 0.08], kn, nu=48, su=36, sv=15, wr=0.05)
+            c = (0.81, -0.14, 0.42)
+        k.fb(B, H)
+        T.strands("pom", T.ell(c, 0.12), T.hair_mat(k.name + "_pom", "#f3ead8", 0.9), 1100, 0.10, 0.009, H, k.col, k.rng, 0.05, 0.5)
+    else:
+        hair_shell(k, H, hc, D.get("hl", 0.35))
+        if st == "bun":
+            _obj(k.name + "_bun", T.ell((0, -0.30, 0.78), (0.27, 0.27, 0.24)), hc, H, k.col).data.polygons.foreach_set("use_smooth", [True] * 392)
+        if st == "tails":
+            B = K.FB("tails")
+            for s in (-1, 1):
+                B.tube([(s * 0.60, -0.10, 0.18), (s * 0.80, -0.10, 0.16), (s * 0.92, -0.08, -0.10), (s * 0.90, -0.05, -0.42), (s * 0.84, -0.04, -0.60)], [0.10, 0.17, 0.19, 0.15, 0.02], hc, 12)
+                B.tube([(s * 0.62, -0.10, 0.18), (s * 0.70, -0.10, 0.17)], [0.13, 0.13], k.clay("tie", "#d23a3a", 0.5, 0), 12)
+            k.fb(B, H)
+    if D.get("beard"):
+        me = T.sculpt("beard", [T.cap([(0.50 * math.sin(a), 0.50 * math.cos(a), -0.42 - 0.03 * math.cos(a)) for a in [math.radians(-75 + 15 * i) for i in range(11)]], [0.13 + 0.05 * math.cos(math.radians(-75 + 15 * i)) for i in range(11)], 12)], 0.035, 3)
+        _obj(k.name + "_beard", me, hc, H, k.col)
+    if D.get("glasses"):
+        B = K.FB("glasses")
+        for s in (-1, 1):
+            B.tube([(s * 0.21 + 0.19 * math.cos(a), 0.66, 0.02 + 0.19 * math.sin(a)) for a in [i * math.pi / 12 for i in range(25)]], 0.022, k.clay("rim", "#d9a441", 0.3, 0, 0.6), 6)
+        k.fb(B, H)
+
+
+def town_torso(k, To, tw, td):
+    D = k.D
+    dk, bt = k.cloth("coat2", D["coat2"]), k.clay("button", "#e2ab3e", 0.3, 0, 0.6, 0.4)
+    k.box(To, (0.05, 0.03, 1.94), (0.0, td / 2 + 0.005, -0.02), dk, 0.012)
+    B = K.FB("btn")
+    for i in range(4):
+        z = 0.42 - 0.42 * i
+        B.tube([(-0.16, td / 2 - 0.02, z), (-0.16, td / 2 + 0.035, z), (-0.16, td / 2 + 0.055, z)], [0.085, 0.085, 0.06], bt, 18)
+    sc = k.knit(D.get("scarf", "red"))
+    ring = [(0.56 * math.cos(a), 0.46 * math.sin(a) + 0.02, 1.03 + 0.03 * math.sin(2 * a + 1)) for a in [math.radians(20 + 36 * i) for i in range(12)]]
+    T.loft(B, ring, [0.17] * 12, [0.15] * 12, sc, nu=20, sub=5, su=12, sv=15, wr=0.05, up=(0, 0, 1))
+    k.fb(B, To)
+    k.box(To, (0.40, 0.11, 0.86), (0.40, td / 2 + 0.12, 0.56), sc, 0.045)
+
+
+def town_arm(k, A, s, w):
+    D = k.D
+    k.box(A, (w * 1.03, 1.03, 1.44), (0, 0, 0.28), k.cloth("coat", D["coat"]), 0.08)
+    k.box(A, (w * 1.08, 1.08, 0.24), (0, 0, -0.44), k.cloth("coat2", D["coat2"]), 0.05)
+    k.box(A, (w * 0.98, 0.98, 0.44), (0, 0, -0.77), k.knit(D.get("scarf", "red")), 0.09)
+
+
+def town_leg(k, G, s, w):
+    D = k.D
+    k.box(G, (w * 1.05, 1.05, 0.66), (s * 0.02, 0, 0.70), k.cloth("coat", D["coat"]), 0.055)
+    b, so = k.clay("boot", D.get("boot", "#5a3620"), 0.42, 0, 0.5, bump=0.05, scale=12), k.clay("sole", "#17110e", 0.8, 0)
+    k.box(G, (w * 1.05, 1.06, 0.62), (0, 0, -0.65), b, 0.08)
+    k.box(G, (w * 1.05, 0.40, 0.34), (0, 0.60, -0.76), b, 0.11)
+    k.box(G, (w * 1.09, 1.44, 0.12), (0, 0.18, -0.945), so, 0.035)
+
+
+def pj_arm(k, A, s, w):
+    k.box(A, (w * 1.03, 1.03, 1.50), (0, 0, 0.25), k.m["pj"], 0.09)
+
+
+def pj_leg(k, G, s, w):
+    so = k.knit("cream")
+    k.box(G, (w * 1.03, 1.03, 0.42), (0, 0, -0.795), so, 0.09)
+    k.box(G, (w * 1.03, 0.32, 0.30), (0, 0.57, -0.855), so, 0.11)
+
+
+def pj_torso(k, To, tw, td):
+    B = K.FB("btn")
+    for i in range(4):
+        z = 0.62 - 0.44 * i
+        B.tube([(0, td / 2 - 0.02, z), (0, td / 2 + 0.03, z), (0, td / 2 + 0.05, z)], [0.08, 0.08, 0.055], k.clay("button", "#f4ead2", 0.4, 0), 18)
+    k.fb(B, To)
+
+
 # ------------------------------------------------------------------ Waffles: a blocky pup
 
 def waffles(name, D):
@@ -374,7 +501,26 @@ DESIGNS = {
 DESIGNS["otto_out"] = dict(DESIGNS["otto"], boots=True)
 
 
+def _town(size, skin, coat, coat2, **kw):
+    return dict(dict(size=size, skin=skin, faces="town", coat=coat, coat2=coat2, shirt=lambda k: k.cloth("coat", coat), trouser=lambda k, s: k.cloth("trs", kw.get("trs", "#3a3432")), under=lambda k: k.cloth("coat2", coat2),
+                     torso=town_torso, arm=town_arm, leg=town_leg, hat=town_hat, rest="happy"), **kw)
+
+
+DESIGNS["mudge_m"] = dict(DESIGNS["mudge"], marsh=20)               # after the marshmallow cannon
+DESIGNS.update(
+    otto_mum=_town(1.10, "#a8683a", "#8a3550", "#652439", style="bun", hair="#2c1a10", hl=0.10, scarf="cream", rest="happy"),
+    otto_dad=_town(1.18, "#9c5f34", "#3f5d3a", "#2c432a", style="beanie", hat_tex="mudge_rib", hair="#241610", beard=True, scarf="mudge_rib"),
+    granny=_town(0.98, "#f0c8ac", "#5b4a86", "#433466", style="bun", hair="#d9d6d2", hl=0.16, scarf="scarf_twig", glasses=True),
+    baker=_town(1.12, "#e6b08c", "#b06a2c", "#84491b", style="beanie", hat_tex="red", hair="#7a4a24", scarf="otto_plain", tw=2.3, td=1.2),
+    tilly=_town(0.88, "#f3cdb0", "#e2b32f", "#b5861a", style="tails", hair="#c4622a", hl=0.10, scarf="red", boot="#c23a33"),
+    pj_kid=dict(size=0.86, skin="#f1c7a6", faces="town", shirt=lambda k: k.m.setdefault("pj", T.flannel(k.name + "_pj", "#3d6fb3", "#eaf1f7", "#26497d")), trouser=lambda k, s: k.m["pj"],
+                torso=pj_torso, arm=pj_arm, leg=pj_leg, hat=town_hat, style="nightcap", hat_tex="red", hair="#d9a94f", hl=0.10, rest="shock"))
+
+
 def build(design, name=None):
     D = dict(DESIGNS[design])
     name = name or design
-    return D["animal"](name, D) if D.get("animal") else body(name, D)
+    r = D["animal"](name, D) if D.get("animal") else body(name, D)
+    if D.get("marsh"):
+        add_marsh(r, D["marsh"])
+    return r
