@@ -637,6 +637,8 @@ def winter_mats():
         ice["snowed"] = True
         m.update(ice=ice, fir=flat("fk_fir", "#1d4a2c", 0.7), fir2=flat("fk_fir2", "#2c6038", 0.7), berry=flat("fk_berry", "#b3131b", 0.25, 0.6),
                  ribbon=flat("fk_ribbon", "#b5161f", 0.45, 0.5))
+        for k in ("fir", "fir2", "berry", "ribbon"):
+            m[k]["snowed"] = True                                        # wreaths hang under the eaves: no snow on them
         for i, c in enumerate(BULBS):
             m["bulb%d" % i] = glow("fk_flamebulb%d" % i, c, 9.0)
     return m

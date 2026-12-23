@@ -52,6 +52,21 @@ def _more(n=40):
 HOUSES = _more()
 
 
+def mountains(z0=0.0):
+    # mountains: far ridges in two layers
+    for R, hh, sd in ((620, 210, 1.3), (980, 400, 7.7)):
+        def mt(u, v, R=R, hh=hh, sd=sd):
+            a = math.radians(200 + 140 * u)
+            q = Vector((math.cos(a) * 3.2 + sd, math.sin(a) * 3.2, v * 1.6))
+            r = noise.ridged_multi_fractal(q, 0.9, 2.1, 7, 1.0, 2.0) / 2.6
+            hz = hh * (v ** 0.9) * (0.35 + 0.75 * r)
+            rr = R + 260 * v + 30 * noise.noise(q * 3)
+            return (rr * math.cos(a), rr * math.sin(a), hz - 12 + z0)
+        g = K.FB("hv_mount")
+        g.grid(mt, 200, 40, K.film_mat("hv_mountain%d" % R, "rock", 170.0, "#8fa0b8", 0.6, 1.0, bump=1.0, rough=0.95, uv=False))
+        g.build()
+
+
 def build(rng, lk, z0=0.0, y0=0.0, near=True, lights=2):
     m = K.mats()
     snow = lk.get("snow")
@@ -140,18 +155,7 @@ def build(rng, lk, z0=0.0, y0=0.0, near=True, lights=2):
                 gs.append((x, y, gz(x, y)))
         K.scatter(tufts, gs, rng, (0.6, 1.5))
 
-    # mountains: far ridges in two layers
-    for R, hh, sd in ((620, 210, 1.3), (980, 400, 7.7)):
-        def mt(u, v, R=R, hh=hh, sd=sd):
-            a = math.radians(200 + 140 * u)
-            q = Vector((math.cos(a) * 3.2 + sd, math.sin(a) * 3.2, v * 1.6))
-            r = noise.ridged_multi_fractal(q, 0.9, 2.1, 7, 1.0, 2.0) / 2.6
-            hz = hh * (v ** 0.9) * (0.35 + 0.75 * r)
-            rr = R + 260 * v + 30 * noise.noise(q * 3)
-            return (rr * math.cos(a), rr * math.sin(a), hz - 12 + z0)
-        g = K.FB("hv_mount")
-        g.grid(mt, 200, 40, K.film_mat("hv_mountain%d" % R, "rock", 170.0, "#8fa0b8", 0.6, 1.0, bump=1.0, rough=0.95, uv=False))
-        g.build()
+    mountains(z0)
     if lk.get("mist", 1.0):
         k = lk.get("mist_card") or {}
         K.mist_cards(rng, [(-40, -36 + y0, gz(-40, -36 + y0) - 1), (30, -40 + y0, gz(30, -40 + y0) - 1), (0, -64 + y0, gz(0, -64 + y0) - 1),

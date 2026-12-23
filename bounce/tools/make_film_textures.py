@@ -248,7 +248,27 @@ def quilt():
     save("quilt", c, puff + 0.25 * fbm(93, 1.8, lo=3) + 0.05 * fbm(94, 0.6, lo=60))
 
 
+def brick():
+    """Old red bricks, running bond: 20 rows and 7 bricks per picture."""
+    r = np.random.default_rng(5)
+    rows, cols = 20, 7
+    n = X.shape[0]
+    H, W = n / rows, n / cols
+    a, b, g = fbm(101, 1.8, lo=2), fbm(102, 1.2, lo=12), fbm(103, 0.6, lo=60)
+    yy, xx = Y * n + (b - 0.5) * 5 * n / 1024, X * n + (b - 0.5) * 5 * n / 1024
+    row = np.floor(yy / H).astype(int) % rows
+    xs = xx + (row % 2) * W / 2
+    col = np.floor((xs % n) / W).astype(int) % cols
+    fx, fy = xs % W, yy % H
+    k = smooth(2.6 * n / 1024, 6.1 * n / 1024, np.minimum(np.minimum(fx, W - fx), np.minimum(fy, H - fy)))
+    pal = np.array([[128, 52, 40], [142, 62, 46], [112, 44, 36], [150, 74, 54], [98, 40, 36], [134, 58, 42]]) / 255
+    c = pal[r.integers(0, 6, (rows, cols))[row, col]] * r.uniform(0.82, 1.14, (rows, cols))[row, col][..., None]
+    c = c * (0.72 + 0.28 * a + 0.28 * b)[..., None] * (0.88 + 0.24 * g)[..., None]
+    mortar = np.array([150, 138, 124]) / 255 * (0.7 + 0.4 * b)[..., None]
+    save("brick", mix(mortar, c, k), 0.25 * (1 - k) + k * (0.72 + 0.16 * (b - 0.5) + 0.14 * (g - 0.5) + 0.1 * r.uniform(-0.5, 0.5, (rows, cols))[row, col]))
+
+
 if __name__ == "__main__":
     os.makedirs(OUT, exist_ok=True)
-    for fn in (bark, planks, stonewall, cobble, shingles, plaster, rock, ground, cloth, quilt):
+    for fn in (bark, planks, stonewall, cobble, shingles, plaster, rock, ground, cloth, quilt, brick):
         fn()

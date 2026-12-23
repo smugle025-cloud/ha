@@ -1,0 +1,15 @@
+{
+ "use": "a grand brick mansion on Christmas Eve, snow, coloured lights, iron gates, a lit tree (film quality)",
+ "look": "film_snow",
+ "surface": "concrete",
+ "ambience": null,
+ "stage": [
+  -10,
+  -6,
+  10,
+  8
+ ],
+ "regions": [],
+ "lanes": [],
+ "spots": []
+}
