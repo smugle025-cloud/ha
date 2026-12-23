@@ -54,6 +54,12 @@ HOUSES = _more()
 
 def build(rng, lk, z0=0.0, y0=0.0, near=True, lights=2):
     m = K.mats()
+    snow = lk.get("snow")
+    if snow:                                                             # winter: see snow_village.py
+        m = dict(K.winter_mats())
+        m["ground"] = m["snow"]
+        m["cobble"] = K.snow_mat("fk_snow_lane", 1.0, "#d5dfee")
+        K.XMAS["on"] = True
     rng = random.Random(11)
     dark = lk.get("dark_house", -1)
     lit_all = not lk.get("lights_out")
@@ -122,7 +128,7 @@ def build(rng, lk, z0=0.0, y0=0.0, near=True, lights=2):
     if near:
         rs += [(x, y, gz(x, y)) for x, y in ((-12, -8.8), (7, 9.5), (-10, 10.5), (17, -8.6), (24, 10), (-22, 9.5))]
     K.scatter(rocks, rs, rng, (0.6, 2.2))
-    if near:
+    if near and not snow:
         gm = S.mat("hv_grass", "#3d4c2a", 0.8, 0, 0.2)
         tufts = [K.grass_mesh(s, gm) for s in (1, 2, 3, 4)]
         gs = []

@@ -1,0 +1,15 @@
+{
+ "use": "a moonlit mountain village by a dark pine forest, a lantern at every door (film quality, horror)",
+ "look": "film_snow",
+ "surface": "concrete",
+ "ambience": null,
+ "stage": [
+  -20,
+  -4,
+  20,
+  6
+ ],
+ "regions": [],
+ "lanes": [],
+ "spots": []
+}

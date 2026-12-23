@@ -436,6 +436,8 @@ def cottage(B, m, x, y, z=0.0, yaw=0.0, rng=None, w=15.0, d=12.0, h=9.0, lit=Tru
         for ue in (0, 1):
             B.grid(lambda u, v: tuple(Vector(b(ue, u)).lerp(Vector(a(ue, u)), v)), 8, 1, bm, lambda u, v: (v * .4, u * L),
                    flip=(ue == 1) == (sy > 0), smooth=False)
+    if XMAS.get("on"):
+        _xmas_cottage(B, m, slab, w, d, h, rise, sl, ov, rng, lit, x, y)
     r0 = slab(1, True)
     B.tube([(r0(u / 10, 0)[0], 0, r0(u / 10, 0)[2] + 0.02) for u in range(11)], 0.3, roof, 6, smooth=False)
     if chimney:
@@ -469,6 +471,211 @@ def cottage(B, m, x, y, z=0.0, yaw=0.0, rng=None, w=15.0, d=12.0, h=9.0, lit=Tru
     if light and lantern_on:
         lamp(wp, 190.0)
     return wp
+
+
+# ------------------------------------------------------------------ winter: snow on everything, Christmas lights
+
+XMAS = {}                 # {"on": True}: cottages get a thick snow roof, icicles, a wreath and coloured lights
+BULBS = ("#ff3b2f", "#ffb02e", "#2fd45a", "#3f8bff", "#ff5fb0")
+
+
+def snow_mat(name="fk_snow", bump=0.5, tint="#e9f0fb"):
+    m = bpy.data.materials.get(name)
+    if m:
+        return m
+    m = bpy.data.materials.new(name)
+    m.use_nodes = True
+    nt = m.node_tree
+    L, N = nt.links.new, nt.nodes.new
+    b = nt.nodes["Principled BSDF"]
+    b.inputs["Base Color"].default_value = S.hexcol(tint)
+    b.inputs["Roughness"].default_value = 0.62
+    b.inputs["Specular IOR Level"].default_value = 0.35
+    tc = N("ShaderNodeTexCoord")
+    n1, n2, ad, bp = N("ShaderNodeTexNoise"), N("ShaderNodeTexNoise"), N("ShaderNodeMath"), N("ShaderNodeBump")
+    n1.inputs["Scale"].default_value, n1.inputs["Detail"].default_value = 0.9, 6.0
+    n2.inputs["Scale"].default_value = 26.0
+    ad.operation = "MULTIPLY_ADD"
+    L(tc.outputs["Object"], n1.inputs["Vector"]); L(tc.outputs["Object"], n2.inputs["Vector"])
+    L(n2.outputs["Fac"], ad.inputs[0]); ad.inputs[1].default_value = 0.10
+    L(n1.outputs["Fac"], ad.inputs[2])
+    L(ad.outputs[0], bp.inputs["Height"])
+    bp.inputs["Strength"].default_value, bp.inputs["Distance"].default_value = bump, 0.35
+    L(bp.outputs[0], b.inputs["Normal"])
+    m["snowed"] = True
+    return m
+
+
+def snow_cover(amount=0.55, skip=()):
+    """Settled snow on every upward-facing surface that exists now (call it before the characters are made)."""
+    for m in list(bpy.data.materials):
+        if not m.use_nodes or m.get("snowed") or m.get("no_fog") or m.get("fogged") or m.name.startswith(skip or "~"):
+            continue
+        nt = m.node_tree
+        outs = [n for n in nt.nodes if n.type == "OUTPUT_MATERIAL"]
+        b = next((n for n in nt.nodes if n.type == "BSDF_PRINCIPLED"), None)
+        if b is None or not outs or not outs[0].inputs["Surface"].is_linked:
+            continue
+        N, L = nt.nodes.new, nt.links.new
+        ge, sp, nz, ad, mr = N("ShaderNodeNewGeometry"), N("ShaderNodeSeparateXYZ"), N("ShaderNodeTexNoise"), N("ShaderNodeMath"), N("ShaderNodeMapRange")
+        L(ge.outputs["Normal"], sp.inputs[0])
+        L(ge.outputs["Position"], nz.inputs["Vector"])
+        nz.inputs["Scale"].default_value, nz.inputs["Detail"].default_value = 1.7, 5.0
+        ad.operation = "MULTIPLY_ADD"
+        L(nz.outputs["Fac"], ad.inputs[0]); ad.inputs[1].default_value = 0.55
+        L(sp.outputs["Z"], ad.inputs[2])
+        L(ad.outputs[0], mr.inputs[0])
+        e = 1.28 - amount
+        mr.inputs[1].default_value, mr.inputs[2].default_value = e - 0.07, e + 0.07
+        sn, mx = N("ShaderNodeBsdfDiffuse"), N("ShaderNodeMixShader")
+        sn.inputs["Color"].default_value = S.hexcol("#e4ecf8")
+        o = outs[0]
+        L(mr.outputs[0], mx.inputs[0])
+        L(o.inputs["Surface"].links[0].from_socket, mx.inputs[1])
+        L(sn.outputs[0], mx.inputs[2])
+        L(mx.outputs[0], o.inputs["Surface"])
+        m["snowed"] = True
+
+
+def bulbs_along(B, m, pts, step=0.95, r=0.13, start=0, wire=True):
+    """Christmas lights hanging on a wire through pts (coloured bulbs, real light comes from their glow)."""
+    P = [Vector(p) for p in pts]
+    if wire:
+        B.tube(P, 0.03, m["iron"], 5)
+    d, k = 0.0, start
+    for a, b in zip(P, P[1:]):
+        L = (b - a).length
+        while d <= L:
+            p = a.lerp(b, d / L)
+            c = m["bulb%d" % (k % len(BULBS))]
+            B.tube([p, p - Vector((0, 0, r * 0.7))], r * 0.42, m["iron"], 6)
+            B.tube([p - Vector((0, 0, r * q)) for q in (0.7, 1.1, 1.8, 2.5, 2.9)], [r * 0.5, r * 0.95, r * 1.0, r * 0.55, r * 0.08], c, 8)
+            d += step
+            k += 1
+        d -= L
+    return k
+
+
+def wreath(B, m, c, R=0.62, seed=1):
+    """Pine wreath with red berries and a bow, facing +y."""
+    r = random.Random(seed)
+    c = Vector(c)
+    g = [m["fir"], m["fir2"]]
+    for i in range(150):
+        a = r.uniform(0, 6.2832)
+        p = c + Vector((R * math.cos(a), r.uniform(0, 0.16), R * math.sin(a)))
+        d = Vector((math.cos(a + r.uniform(-1, 1) + 1.2), r.uniform(0.1, 0.9), math.sin(a + r.uniform(-1, 1) + 1.2))).normalized()
+        B.tube([p, p + d * r.uniform(0.16, 0.30)], [0.035, 0.006], r.choice(g), 4)
+    for i in range(12):
+        a = i * 0.5236 + r.uniform(-.1, .1)
+        q = c + Vector((R * math.cos(a), 0.2, R * math.sin(a)))
+        B.tube([q - Vector((0, .05, 0)), q - Vector((0, .03, 0)), q + Vector((0, .03, 0)), q + Vector((0, .05, 0))], [0.02, 0.055, 0.055, 0.02], m["berry"], 8)
+    bow(B, m["ribbon"], c + Vector((0, 0.24, -R)), 0.42)
+
+
+def bow(B, mat, c, s=1.0, yaw=0.0):
+    """Ribbon bow, facing +y."""
+    B.push(c, (0, 0, yaw), s)
+    for q in (-1, 1):
+        def loop(u, v, q=q):
+            a = 2 * math.pi * u
+            x, z = 0.42 + 0.42 * math.cos(a), 0.26 * math.sin(a) * (0.35 + 0.65 * (0.5 + 0.5 * math.cos(a)))
+            return (q * x, 0.16 * (2 * v - 1) * (0.5 + 0.8 * x), z + 0.14 * x)
+        B.grid(loop, 28, 3, mat)
+        B.grid(lambda u, v, q=q: (q * (0.06 + 0.42 * u) + 0.15 * (2 * v - 1), 0.06 + 0.05 * math.sin(u * 5), -0.1 - 0.85 * u + (0.12 * abs(2 * v - 1) if u == 1 else 0)), 10, 4, mat)
+    B.tube([(0, -0.14, 0.02), (0, -0.09, 0.02), (0, 0.13, 0.02), (0, 0.18, 0.02)], [0.08, 0.15, 0.15, 0.06], mat, 12)
+    B.pop()
+
+
+def _xmas_cottage(B, m, slab, w, d, h, rise, sl, ov, rng, lit, x, y):
+    sn = m["snow"]
+    seed = rng.uniform(0, 99)
+    thick = rng.uniform(0.55, 0.85)
+
+    def top(sy):
+        f = slab(sy, True)
+
+        def g(u, v):                                                     # thick, soft layer that curls over the eave
+            uu = -0.012 + 1.024 * u
+            k = min(v / 0.86, 1.0)
+            p = Vector(f(uu, 0.02 + 0.99 * k))
+            n = Vector((0, sy * rise / sl, (d / 2) / sl))
+            e = min(1.0, min(u, 1 - u) * 14, (1 - k) * 9 + 0.35)
+            t = thick * (0.55 + 0.45 * math.sin(math.pi * min(1.0, e) / 2)) * (1 + 0.38 * noise.noise((uu * w * 0.35, k * 3.2 + seed, sy * 3.0)))
+            t *= 1.0 if 0.0 < u < 1.0 else 0.05
+            if v > 0.86:                                                 # the drooping lip
+                q = (v - 0.86) / 0.14
+                dr = (0.55 + 0.35 * noise.noise((uu * 9 + seed, 1.0, sy))) * q
+                return tuple(p + n * t * (1 - q) + Vector((0, sy * 0.30 * math.sin(math.pi * min(q, 1) * 0.8), -dr)))
+            return tuple(p + n * t)
+        return g
+    for sy in (-1, 1):
+        B.grid(top(sy), 36, 26, sn, flip=sy > 0)
+    f = slab(1, True)
+    for i in range(rng.randint(9, 15)):                                  # icicles
+        u = rng.uniform(0.03, 0.97)
+        p = Vector(f(u, 1.0)) + Vector((0, 0.06, -0.30))
+        L = rng.uniform(0.3, 1.25)
+        B.tube([p, p + Vector((0, 0, -L * 0.4)), p + Vector((0, 0, -L))], [0.085, 0.05, 0.006], m["ice"], 6)
+    if lit and m.get("bulb0"):
+        pts = []
+        for i in range(29):
+            u = i / 28
+            p = Vector(f(u, 1.0))
+            pts.append(p + Vector((0, 0.36, -0.50 - 0.30 * abs(math.sin(u * math.pi * 6)))))
+        bulbs_along(B, m, pts, 0.95, 0.135, rng.randint(0, 4))
+        if y > -40:
+            wreath(B, m, (w * 0.06, d / 2 + 0.68, 4.3), 0.62, int(seed))
+
+
+def winter_mats():
+    m = mats()
+    if "snow" not in m:
+        m["snow"] = snow_mat()
+        ice = flat("fk_ice", "#cfe4f7", 0.08, 0.8)
+        ice.node_tree.nodes["Principled BSDF"].inputs["Transmission Weight"].default_value = 0.55
+        ice["snowed"] = True
+        m.update(ice=ice, fir=flat("fk_fir", "#1d4a2c", 0.7), fir2=flat("fk_fir2", "#2c6038", 0.7), berry=flat("fk_berry", "#b3131b", 0.25, 0.6),
+                 ribbon=flat("fk_ribbon", "#b5161f", 0.45, 0.5))
+        for i, c in enumerate(BULBS):
+            m["bulb%d" % i] = glow("fk_flamebulb%d" % i, c, 9.0)
+    return m
+
+
+_g = 0.5257, 0.8507
+ICO_V = [(-_g[0], _g[1], 0), (_g[0], _g[1], 0), (-_g[0], -_g[1], 0), (_g[0], -_g[1], 0), (0, -_g[0], _g[1]), (0, _g[0], _g[1]),
+         (0, -_g[0], -_g[1]), (0, _g[0], -_g[1]), (_g[1], 0, -_g[0]), (_g[1], 0, _g[0]), (-_g[1], 0, -_g[0]), (-_g[1], 0, _g[0])]
+ICO_F = [(0, 11, 5), (0, 5, 1), (0, 1, 7), (0, 7, 10), (0, 10, 11), (1, 5, 9), (5, 11, 4), (11, 10, 2), (10, 7, 6), (7, 1, 8),
+         (3, 9, 4), (3, 4, 2), (3, 2, 6), (3, 6, 8), (3, 8, 9), (4, 9, 5), (2, 4, 11), (6, 2, 10), (8, 6, 7), (9, 8, 1)]
+
+
+def snowfall(n=2100, box=(70, 60, 34), centre=(0, -25, 0), speed=2.6, seed=3, size=(0.022, 0.05)):
+    """Falling snow: a tall block of flakes that slides down and repeats."""
+    r = random.Random(seed)
+    m = glow("fk_flamesnow", "#dfe9fa", 0.9)
+    m["no_fog"] = True
+    X, Y, Z = box
+    fps = bpy.context.scene.render.fps
+    for layer in range(3):
+        vs, fs = [], []
+        for i in range(n // 3):
+            c = Vector((r.uniform(-X / 2, X / 2), r.uniform(-Y / 2, Y / 2), r.uniform(0, Z)))
+            q = r.uniform(*size)
+            for k in (0, 1):
+                o = len(vs)
+                cc = c + Vector((0, 0, Z * k))
+                vs += [cc + Vector(d) * q for d in ICO_V]
+                fs += [tuple(o + j for j in t) for t in ICO_F]
+        me = bpy.data.meshes.new("snowfall")
+        me.from_pydata([v[:] for v in vs], [], fs)
+        me.materials.append(m)
+        ob = S._link(bpy.data.objects.new("snowfall", me))
+        ob.visible_shadow = ob.visible_diffuse = ob.visible_glossy = False
+        v = speed * (0.75 + 0.3 * layer)
+        for f in range(1, 260, 2):
+            t = (f - 1) / fps
+            ob.location = (centre[0] + 0.7 * math.sin(t * 0.7 + layer * 2), centre[1] + 0.4 * math.sin(t * 0.9 + layer), centre[2] - (t * v + layer * 5) % Z)
+            ob.keyframe_insert("location", frame=f)
 
 
 # ------------------------------------------------------------------ nature

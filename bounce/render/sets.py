@@ -114,6 +114,13 @@ LOOKS["film_night"] = dict(
     fog=dict(color="#1d3350", glow="#5f8dc4", glow_max=0.75, density=0.0052, falloff=0.10, air=0.0012, start=26.0, max=0.93))
 LOOKS["film_night_air"] = dict(LOOKS["film_night"], exposure=1.15)                 # high shots over the roofs
 LOOKS["film_night_dark"] = dict(LOOKS["film_night"], dark_house=1, exposure=0.95)          # Mr. Finch's lantern is out
+LOOKS["film_snow"] = dict(                                              # Christmas Eve: blue snow light, warm windows
+    LOOKS["film_night"], exposure=0.45, sat=1.15,
+    sun=dict(energy=2.2, elev=33.0, az=146.0, color="#a9c6ff", angle=1.2),
+    sun2=dict(energy=1.5, elev=38.0, az=-48.0, color="#a8c0f2", angle=9.0),
+    ambient=dict(color="#4a6cb0", strength=0.34),
+    fog=dict(color="#22406a", glow="#6f9ad0", glow_max=0.7, density=0.0042, falloff=0.10, air=0.0010, start=30.0, max=0.9),
+    mist_card=dict(color="#7f9fd0", strength=0.35, alpha=0.4))
 LOOKS["film_dawn"] = dict(
     LOOKS["film_night"], exposure=0.75, sat=1.05, stars=0, night=False, lights_out=True, open_house=1,
     moon=dict(az=128.0, elev=4.0, size=0.0, glow=0.9, glow_color="#ffb287"),
