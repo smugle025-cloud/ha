@@ -469,12 +469,12 @@ def frog(k, pose=None, mouth=None, talk=None, head=None, arms=None, hop=None, fl
 
 # ------------------------------------------------------------------ Bogg's things
 
-def tub(k, slosh=None, mud=True, bubbles=22):
+def tub(k, slosh=None, mud=True, bubbles=22, long=1.0):
     m = W.mats()
     en, inn = T.clay("tub", "#f4f7f2", 0.14, 0, 0.6, 0.9, bump=0.0), T.clay("tub_in", "#dfe8e4", 0.2, 0, 0.6, 0.6, bump=0)
     g = K.flat("tub_brass", "#d9a441", 0.25, 0.6, 0.9)
     B = K.FB("tub")
-    LX, LY, Z = 3.1, 1.75, 2.35
+    LX, LY, Z = 3.1 * long, 1.75, 2.35
 
     def sh(u, v, q=0.0):
         a = TAU * u
@@ -487,8 +487,8 @@ def tub(k, slosh=None, mud=True, bubbles=22):
     B.tube([Vector(sh(i / 56, 1.0, 0.07)) for i in range(57)], 0.17, en, 10)
     for sx in (-1, 1):
         for sy in (-1, 1):
-            B.tube([(sx * 2.0, sy * 1.0, 0.85), (sx * 2.25, sy * 1.2, 0.55), (sx * 2.2, sy * 1.25, 0.25)], [0.26, 0.20, 0.14], g, 10)
-            ball(B, (sx * 2.22, sy * 1.3, 0.16), 0.20, g, 12)
+            B.tube([(sx * (2.0 * long - 0.35), sy * 0.70, 1.30), (sx * 2.0 * long, sy * 1.0, 0.90), (sx * (2.0 * long + 0.25), sy * 1.2, 0.58), (sx * (2.0 * long + 0.2), sy * 1.25, 0.25)], [0.30, 0.27, 0.20, 0.14], g, 12)
+            ball(B, (sx * (2.0 * long + 0.22), sy * 1.3, 0.16), 0.20, g, 12)
     x = -LX - 0.15
     B.tube([(x, 0, 0.0), (x, 0, 3.0), (x + 0.10, 0, 3.4), (x + 0.45, 0, 3.55), (x + 0.75, 0, 3.4), (x + 0.80, 0, 3.15)], 0.12, g, 10)
     for s in (-1, 1):
