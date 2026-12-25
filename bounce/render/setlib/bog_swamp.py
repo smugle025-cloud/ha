@@ -1,8 +1,8 @@
 """bog_swamp: a sunny fairy-tale swamp: giant mossy trees, still green water with lily pads, glowing mushrooms, sunbeams, and
 Bogg the troll's crooked hut under an upside-down boat. Characters stand on the mossy bank around y 0 (x -13..13, y -6..9);
 the water starts at y -9, a plank walk leads to the hut at (4, -25). Look "film_swamp". The hut hangs on the empty
-"bog_house" (the prop house_sink moves it). Look keys: "house": False leaves it out, "crowd": lanterns and washing lines for
-the full swamp, "party": bunting and lights, "sunk": start height of the hut. Built for "Too Ugly? Boing!"."""
+"bog_house" (the prop house_sink moves it). Look keys: "house": False leaves it out, "signs": False takes the two signs away,
+"sunk": start height of the hut. Built for "Too Ugly? Boing!"."""
 import math
 import random
 
@@ -166,6 +166,7 @@ def build(rng, lk):
         e.rotation_euler = (0, math.radians(2.0), math.radians(4))
         obs, chim, lamp = W.boat_house(m, e)
         e["chim"] = tuple(chim)
+    if lk.get("house", True) and lk.get("signs", True):
         se = T._empty("bog_signs", bpy.context.scene.collection, None, (0, 0, 0))
         W.sign(m, se, ["GO AWAY"], 4.2, 1.35, 3.0, (8.6, -5.2, ground(8.6, -5.2)), -14, 5, 0.78)
         W.sign(m, se, ["NO", "NEIGHBORS"], 4.4, 2.1, 3.2, (-3.0, -6.4, ground(-3.0, -6.4)), 10, -4, 0.72)

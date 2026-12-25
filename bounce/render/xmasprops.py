@@ -120,7 +120,7 @@ def paper_mat():
     return m
 
 
-def toon(k, who="otto", pose=None, faces=None, shake=0.0, shakes=None, flat=None, wrapped=False, stuck=0, hold=None):
+def toon(k, who="otto", pose=None, faces=None, shake=0.0, shakes=None, flat=None, wrapped=False, stuck=0, hold=None, nolegs=False):
     nm = "%s_%d" % (who, len(bpy.data.collections))
     r = BK.build(who, nm)
     r["root"].parent = k.root
@@ -175,6 +175,9 @@ def toon(k, who="otto", pose=None, faces=None, shake=0.0, shakes=None, flat=None
         top = T._fb_objs(B, on or P["Head"], r["collection"])   # on the hub: a face change must not hide it
         for o in (top or []):
             o.location = (0, 0, D.get("bow_z", 1.12))
+    if nolegs:                                                   # sitting in a bathtub
+        for n in ("Left Leg", "Right Leg"):
+            J[n].scale = (0.01,) * 3
     if stuck:                                                    # marshmallows stuck all over
         BK.add_marsh(r, int(stuck))
     if flat:                                                     # squashed like a pancake, lying on the back

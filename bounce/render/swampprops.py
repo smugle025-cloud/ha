@@ -16,6 +16,15 @@ crowd       lots of townspeople. args: spots [[x, y, yaw], ...] or n + area [x0,
 hearts      little hearts floating up. args: at [t, ...], n
 sink        moves the whole hut: args: keys [[t, [dz, tilt x, tilt y]], ...]
 rope_post   a sign: args: lines, size, w, h
+flyer       a person on the launch pad: stands, squashes with the pad, flies (tumbling, arms and legs going). args: who, at (launch second), load (same keys as the
+            pad), z0 (height of the plate at rest), v [vx, vy, vz], g, spin [x, y, z deg/s], faces, floor, start (rotation at the start), from ([x,y,z], for people who fall into the picture), calm (no flapping), end (hide at)
+mudpool     shiny mud puddle. args: rx, ry, bubbles
+lilypad     args: r, flower, pose
+shroom      one toadstool. args: h, r, cap, pose, bite
+bather      a person with a towel round body and head. args: who, faces, pose, color
+garland     bunting between two points. args: a, b, sag, n, lights
+ptable      plank table (for the mud pies). args: w
+confetti    args: at, n
 """
 import math
 import random
@@ -145,7 +154,15 @@ def mirror_model(root, parent_col=None):
         ball(B, (s * 1.0, 0.24, 0.18), 0.30, g, 14, (1.0, 1.25, 0.62))
         for i in (-1, 0, 1):
             ball(B, (s * 1.0 + 0.19 * i, 0.55, 0.13), 0.125, g, 10, (0.95, 1.2, 0.95))
+    for i in range(5):                                             # boards on the back
+        x = (i - 2) * 0.66
+        zz = H * 0.98 * (1 - (abs(x) / (A * 1.02)) ** 2.3) ** 0.45 if abs(x) < A else 0.6
+        B.box((x, -0.27, MIRROR_Z), (0.62, 0.10, 2 * zz), W.mats()["wall"], ch=0.03, jit=0.02)
+    for z in (-1.42, 1.42):
+        B.box((0, -0.35, MIRROR_Z + z), (2.7, 0.10, 0.40), W.mats()["wall2"], ch=0.03)
     B.build(e)
+    for i, t in enumerate(("THIS", "SIDE UP")):                      # readable when it lies on its face
+        W.text(t, 0.70, K.flat("mm_stamp", "#b01c22", 0.7, 0.1), e, (0, -0.350, MIRROR_Z - 0.47 + 0.94 * i), (90, 180, 0), 0.012)
     me = bpy.data.meshes.new("mm_glass")                          # slightly domed glass
     vs, fs, R = [(c + Vector((0, 0.16, 0)))[:]], [], 8
     for j in range(1, R + 1):
@@ -226,14 +243,45 @@ def mirror_model(root, parent_col=None):
     return J
 
 
+def dress_mirror(J, mud, flowers):
+    r = random.Random(6)
+    c = Vector((0, 0, MIRROR_Z))
+    B = K.FB("mm_mud")
+    if mud:
+        mm = T.clay("mm_mudm", "#6b4526", 0.15, 0.05, 0.6, 0.7, bump=0.02)
+        for i in range(int(mud)):
+            a, q = r.uniform(0, TAU), r.uniform(0.80, 1.28)
+            p = c + Vector((1.62 * q * math.cos(a), 0.30, 2.25 * q * math.sin(a)))
+            s = r.uniform(0.12, 0.34)
+            ball(B, p, s, mm, 12, (1, 0.45, 1.05))
+            if r.random() < 0.5:
+                B.tube([p, p - Vector((0, 0, s * 1.6)), p - Vector((0, 0, s * 2.3))], [s * 0.45, s * 0.28, s * 0.34], mm, 8)
+    if flowers:
+        m = W.mats()
+        for i in range(16):
+            a = TAU * i / 16
+            p = c + Vector((2.15 * math.cos(a), 0.34, 2.80 * math.sin(a)))
+            fm = m[("petal", "petal2", "petal3")[i % 3]]
+            for j in range(9):
+                b = TAU * j / 9
+                W.leaf(B, p, (math.cos(b), 0.35, math.sin(b)), (0, 1, 0.1), 0.34, 0.20, fm, r.uniform(.3, 1), 0.12)
+            ball(B, p + Vector((0, 0.07, 0)), 0.10, m["cap_o"], 8)
+            for j in range(2):
+                b = r.uniform(0, TAU)
+                W.leaf(B, p - Vector((0, 0.06, 0)), (math.cos(b), 0.1, math.sin(b)), (0, 1, 0), 0.55, 0.26, m["leaf"], r.uniform(.5, 1), 0.15)
+    B.build(J["body"])
+
+
 #            lids (0 open..1 shut), brow lift, brow tilt (+ = angry), mouth, eye scale, pupil scale
 FACES = dict(smug=(0.42, 0.02, 6, "smug", 1.0, 1.0), squint=(0.66, -0.16, 14, "squint", 1.0, 0.8), shout=(0.10, 0.02, 24, "shout", 1.08, 0.75), laugh=(0.62, 0.20, -8, "laugh", 1.0, 1.0),
              shock=(0.0, 0.36, -18, "shock", 1.22, 0.55), love=(0.12, 0.22, -14, "happy", 1.10, 1.35), happy=(0.10, 0.18, -10, "happy", 1.05, 1.15), talk=(0.30, 0.06, 4, "talk", 1.0, 1.0), ew=(0.30, 0.05, -20, "ew", 1.05, 0.7),
              sing=(0.10, 0.20, -12, "laugh", 1.06, 1.2))
 
 
-def mirror(k, face=None, pose=None, look=None, hop=None, red=None, stand=False, talk=None, shake=None, lean=6.0, still=False):
+def mirror(k, face=None, pose=None, look=None, hop=None, red=None, stand=False, talk=None, shake=None, still=False, mud=0, flowers=False):
     J = mirror_model(k.root)
+    if mud or flowers:
+        dress_mirror(J, mud, flowers)
     e = J["body"]
     base = MIRROR_Z
     if stand:                                                    # a marble step with a red carpet
@@ -352,7 +400,7 @@ def boing(k, load=None, fire=None, r=1.75, lamp=True):
 
 # ------------------------------------------------------------------ Pickles
 
-def frog(k, pose=None, mouth=None, talk=None, head=None, arms=None, hop=None, fly=None, look=None, hat=True, legs=None, scale=1.0, lin=False):
+def frog(k, pose=None, mouth=None, talk=None, head=None, arms=None, hop=None, fly=None, look=None, hat=True, legs=None, scale=1.0, lin=False, kiss=None):
     r = BK.build("pickles", "pickles_%d" % len(bpy.data.collections))
     hub = empty("frog_hub", (0, 0, 0), k.root)
     hub2 = empty("frog_sc", (0, 0, 0), hub)
@@ -381,6 +429,17 @@ def frog(k, pose=None, mouth=None, talk=None, head=None, arms=None, hop=None, fl
     fk = [[float(a), float(b)] for a, b in (fly or [])]
     hp = [[float(a), float(b), int(n)] for a, b, n in (hop or [])]
     J["crown"].scale = (1, 1, 1) if hat else (0, 0, 0)
+    if kiss is not None:                                         # a lipstick kiss on the cheek
+        e = empty("kiss", (-0.30, 0.560, 0.135), J["head"])
+        B = K.FB("kiss")
+        rm = T.clay("kissm", "#e0184a", 0.35, 0, 0.5, 0.3, bump=0)
+        for z, h in ((0.055, 1), (-0.055, -1)):
+            B.tube([(-0.17, 0, 0), (-0.09, 0.012, z * (1.1 if h > 0 else 1.2)), (0, 0.014, z * (0.75 if h > 0 else 1.5)), (0.09, 0.012, z * (1.1 if h > 0 else 1.2)), (0.17, 0, 0)], [0.012, 0.042, 0.036, 0.042, 0.012], rm, 8)
+        B.build(e)
+        e.rotation_euler = (0, math.radians(14), 0)
+        for f in range(1, END):
+            e.scale = (0.85,) * 3 if (f - 1) / fps() >= float(kiss) else (0, 0, 0)
+            key(e, "scale", f=f)
     for f in range(1, END):
         t = (f - 1) / fps()
         fy = any(a <= t <= b for a, b in fk)
@@ -465,12 +524,12 @@ def splat(k, at=(0.0,), n=70, r=0.20, color="#6b4526", up=15.0, spread=6.0, ring
     for j, a0 in enumerate(at):
         a0 = float(a0)
         obs = []
-        for i in range(int(n)):
+        for i in range(int(n * 1.5)):
             a, q = rg.uniform(0, TAU), rg.uniform(0.25, 1.0)
             v = Vector((math.cos(a) * spread * q, math.sin(a) * spread * q, up * rg.uniform(0.45, 1.0) * (1.15 - 0.35 * q)))
             B = K.FB("drop")
-            s = r * rg.uniform(0.5, 1.7)
-            ball(B, (0, 0, 0), s, mm, 10)
+            s = r * 0.62 * rg.uniform(0.35, 1.5) ** 1.3
+            ball(B, (0, 0, 0), s, mm, 9)
             e = empty("drop", (math.cos(a) * 0.6, math.sin(a) * 0.6, floor), k.root)
             B.build(e)
             obs.append((e, v, Vector(e.location)))
@@ -499,7 +558,7 @@ def splat(k, at=(0.0,), n=70, r=0.20, color="#6b4526", up=15.0, spread=6.0, ring
             key(rg_, "scale", f=f)
 
 
-def pan(k, dirty=None, gleam=None, pose=None, R=1.15):
+def pan(k, dirty=None, gleam=None, pose=None, R=1.15, warp=0.0):
     """Frying pan: handle along -x... the shiny face looks +y. Origin = middle of the pan."""
     e = empty("pan", (0, 0, 0), k.root)
     m = bpy.data.materials.new("pan_face")
@@ -528,10 +587,10 @@ def pan(k, dirty=None, gleam=None, pose=None, R=1.15):
     ball(B, (0, 0.05, -R - 2.05), 0.14, g, 12)
     B.build(e)
     me = bpy.data.meshes.new("pan_face")
-    vs, fs, C = [(0, 0.03, 0)], [], 6
+    vs, fs, C = [(0, 0.03 + warp * math.sin(0.6), 0)], [], 14 if warp else 6
     for j in range(1, C + 1):
         q = R * 0.98 * j / C
-        vs += [(q * math.cos(TAU * i / n), 0.03 + (0.21 if j == C else 0.05 * (j / C) ** 4), q * math.sin(TAU * i / n)) for i in range(n)]
+        vs += [(q * math.cos(TAU * i / n), 0.03 + (0.21 if j == C else 0.05 * (j / C) ** 4 + warp * math.sin(q * math.sin(TAU * i / n) * 3.1 + 0.6)), q * math.sin(TAU * i / n)) for i in range(n)]
     for i in range(n):
         fs.append((0, 1 + (i + 1) % n, 1 + i))
         for j in range(C - 1):
@@ -554,13 +613,16 @@ def pan(k, dirty=None, gleam=None, pose=None, R=1.15):
         B.add([(d * L_)[:], (o * 0.055)[:], (-d * L_)[:], (-o * 0.055)[:]], [(0, 1, 2, 3)], [[(0, 0)] * 4], gm)
         B.add([(d * L_)[:], (o * 0.055)[:], (-d * L_)[:], (-o * 0.055)[:]], [(3, 2, 1, 0)], [[(0, 0)] * 4], gm)
     B.build(star)
+    bpy.context.view_layer.update()
+    for o in star.children_recursive:                              # or the pan shows five more of them, bent
+        o.visible_glossy = o.visible_diffuse = False
     for f in range(1, END):
         t = (f - 1) / fps()
         fo["dirty"] = lerpk(dk, t)
         fo.keyframe_insert('["dirty"]', frame=f)
         q = max([math.sin(math.pi * min(1, max(0, (t - a) / 0.55))) for a in gl] + [0.0])
-        star.scale = (q * 1.1,) * 3
-        star.rotation_euler = (0, t * 2.2, 0)
+        star.scale = (q * 0.62,) * 3
+        star.rotation_euler = (0, 0.3 + t * 0.35, 0)
         key(star, "scale", "rotation_euler", f=f)
     return e
 
@@ -686,10 +748,10 @@ def crowd(k, spots=None, n=60, area=(-20, -10, 20, 6), seed=4, bob=0.25, who=Non
                 key(o, "location", "rotation_euler", f=f)
 
 
-def hearts(k, at=(0.0,), n=7, color="#ff4a78", s=0.34, up=3.2):
+def hearts(k, at=(0.0,), n=7, color="#f5204f", s=0.25, up=3.2):
     m = T.clay("heart" + color, color, 0.2, 0.05, 0.6, 0.6, bump=0)
     m.node_tree.nodes["Principled BSDF"].inputs["Emission Color"].default_value = S.hexcol(color)
-    m.node_tree.nodes["Principled BSDF"].inputs["Emission Strength"].default_value = 0.35
+    m.node_tree.nodes["Principled BSDF"].inputs["Emission Strength"].default_value = 0.10
     r = random.Random(7)
     for a0 in at:
         for i in range(int(n)):
@@ -726,4 +788,181 @@ def rope_post(k, lines=("HELLO",), size=0.7, w=4.0, h=1.5, post=3.2, tilt=4, col
     W.sign(W.mats(), k.root, list(lines), w, h, post, (0, 0, 0), 0, tilt, size, color)
 
 
-SWAMP = dict(mirror=mirror, boing=boing, frog=frog, tub=tub, splat=splat, pan=pan, towels=towels, wcake=wcake, mudpie=mudpie, crowd=crowd, hearts=hearts, sink=sink, rope_post=rope_post)
+# ------------------------------------------------------------------ people in the air
+
+def _size(who):
+    import fairykit
+    return float(fairykit.DESIGNS[who.replace("fairy_", "")]["size"])
+
+
+def flyer(k, who="nosey", at=0.5, load=None, z0=1.22, v=(0, -4, 34), g=30.0, spin=(300, 40, 0), faces=None, start=(0, 0, 0), floor=None, calm=False, end=None, stand=None, fall=None, seed=0, arms=None):
+    """fall = [x, y, z]: no pad, the person is already in the air there at second `at` and flies with v."""
+    who = who.replace("fairy_", "")
+    r = XP.toon(k, who, None, faces)
+    J, root = r["joints"], r["root"]
+    h = 2.55 * _size(who)
+    lk, at, v, g = fl(load or [[0, 0]]), float(at), [float(q) for q in v], float(g)
+    c0 = Vector([float(q) for q in fall]) if fall else None
+    from mathutils import Euler
+    for f in range(1, END):
+        t = (f - 1) / fps()
+        q = t - at
+        if fall is None and q < 0:                               # standing on the plate
+            ld = lerpk(lk, t)
+            z = 0.95 * (1 - 0.62 * ld) + z0 - 0.95
+            root.location, root.rotation_euler = (0, 0, z), [math.radians(a) for a in start]
+            sq = 1 - 0.10 * ld
+            root.scale = (1 / math.sqrt(sq), 1 / math.sqrt(sq), sq)
+            A = dict(ra=[10 + 45 * ld, 0, 14 + 20 * ld], la=[10 + 45 * ld, 0, -14 - 20 * ld], rl=[0, 0, 0], ll=[0, 0, 0], head=[0, 0, 0])
+            if stand:
+                A.update({a: lerpk(fl(w), t) for a, w in stand.items()})
+        else:
+            q = max(0.0, q)
+            c = (c0 if fall else Vector((0, 0, z0 + h))) + Vector((v[0] * q, v[1] * q, v[2] * q - 0.5 * g * q * q))
+            e = Euler([math.radians(start[i] + spin[i] * q) for i in range(3)])
+            root.location, root.rotation_euler = c - e.to_matrix() @ Vector((0, 0, h)), e
+            st = 1 + (0.28 * math.exp(-q * 7) if fall is None else 0.0)
+            root.scale = (1 / math.sqrt(st), 1 / math.sqrt(st), st)
+            w = 23 + seed
+            if calm:
+                A = dict(ra=[6, 0, 14], la=[6, 0, -14], rl=[0, 0, 0], ll=[0, 0, 0], head=[0, 0, 0])
+            else:
+                A = dict(ra=[120 + 48 * math.sin(t * w), 0, 26 + 16 * math.cos(t * w)], la=[120 + 48 * math.sin(t * w + 2.4), 0, -26 - 16 * math.cos(t * w + 2.4)], rl=[34 * math.sin(t * w * 0.8), 0, 8], ll=[-34 * math.sin(t * w * 0.8), 0, -8], head=[-8, 0, 6 * math.sin(t * 9)])
+            if arms and calm:
+                A.update({a: [float(z) for z in w_] for a, w_ in arms.items()})
+            if (floor is not None and c.z < float(floor) and q > 0.1) or (end is not None and t > float(end)):
+                root.scale = (0, 0, 0)
+        for a, e_ in A.items():
+            J[XP.JN[a]].rotation_euler = [math.radians(z) for z in e_]
+            key(J[XP.JN[a]], "rotation_euler", f=f)
+        key(root, "location", "rotation_euler", "scale", f=f)
+    return r
+
+
+def mudpool(k, rx=3.0, ry=2.0, bubbles=9, color="#6b4526", ripple=None):
+    mm = T.clay("mudpool" + color, color, 0.10, 0.03, 0.7, 0.8, bump=0.02, scale=3)
+    B, r = K.FB("mudpool"), random.Random(int(rx * 10))
+    edge = lambda a: 1 + 0.10 * math.sin(3 * a + 1) + 0.06 * math.sin(5 * a + rx)
+    B.grid(lambda u, v: (rx * v * edge(TAU * u) * math.cos(TAU * u), ry * v * edge(TAU * u) * math.sin(TAU * u), 0.10 + 0.13 * math.exp(-((v - 0.90) / 0.07) ** 2) - 0.34 * T.smooth(0.92, 1.0, v) + 0.03 * noise.noise((v * 4 * math.cos(TAU * u), v * 4 * math.sin(TAU * u), rx))), 64, 26, mm, flip=True)
+    B.build(k.root)
+    for i in range(int(bubbles)):                                # bubbles swell and pop
+        a, q, s, ph, pr = r.uniform(0, TAU), 0.8 * math.sqrt(r.random()), r.uniform(0.12, 0.30), r.random(), r.uniform(0.8, 1.6)
+        e = empty("bub", (rx * q * math.cos(a), ry * q * math.sin(a), 0.09), k.root)
+        B = K.FB("bub")
+        ball(B, (0, 0, 0), s, mm, 14, (1, 1, 0.8))
+        B.build(e)
+        for f in range(1, END, 1):
+            u = ((f - 1) / fps() / pr + ph) % 1.0
+            z = math.sin(math.pi * 0.5 * min(1, u / 0.9)) if u < 0.93 else 0.0
+            e.scale = (z,) * 3
+            key(e, "scale", f=f)
+
+
+def lilypad(k, r=1.0, flower=None, pose=None, seed=3):
+    e = empty("lpad", (0, 0, 0), k.root)
+    for me in W.pad_mesh(int(seed), W.mats(), float(r), flower):
+        o = S._link(bpy.data.objects.new("lpad", me))
+        o.parent = e
+    put_pose(e, pose)
+
+
+def shroom(k, h=1.2, r=0.8, cap="cap_r", pose=None, bite=None, seed=4):
+    e = empty("shroom", (0, 0, 0), k.root)
+    B = K.FB("shroom")
+    W.mushroom(B, (0, 0, 0), h, r, cap, W.mats(), int(seed))
+    B.build(e)
+    if bite is not None:                                         # chomp: it jumps smaller at every bite
+        ts = [float(t) for t in bite]
+        for f in range(1, END):
+            t = (f - 1) / fps()
+            q = max(0.0, 1 - 0.26 * sum(1 for a in ts if a <= t))
+            e.scale = (q, q, max(0.2, q))
+            key(e, "scale", f=f)
+    put_pose(e, pose)
+
+
+def bather(k, who="v1", faces=None, pose=None, color="#e8574a", turban=True, name=None):
+    import fairykit
+    who = who.replace("fairy_", "")
+    BK.DESIGNS.update(fairykit.DESIGNS)
+    if turban:
+        BK.DESIGNS[who + "_bath"] = dict(fairykit.DESIGNS[who], hat_style=None)
+        who += "_bath"
+    r = XP.toon(k, who, pose, faces)
+    D, P = r["data"], r["parts"]
+    hd = P["Head"]
+    hub = next((o for o in bpy.data.objects if "_hub" in o.name and o.name.startswith(who) and o.parent == hd.parent), hd)
+    tw, td = D.get("tw", 2.0), D.get("td", 1.0)
+    m, m2 = T.coat_mat("bt" + color, color, 0.8), T.coat_mat("bt_w", "#fff2dc", 0.8)
+    To = P["Torso"]
+    o = T._obj("bt_wrap", BK.rbox((tw + 0.30, td + 0.34, 2.5), 0.12, 4), m, To, r["collection"], (0, 0, -0.75))
+    for z in (0.20, -1.72):
+        T._obj("bt_str", BK.rbox((tw + 0.33, td + 0.37, 0.20), 0.05), m2, To, r["collection"], (0, 0, z))
+    if turban:
+        B = K.FB("turban")
+        for i in range(5):
+            B.tube([((0.66 - 0.10 * i) * math.cos(TAU * j / 28), -0.02 + (0.66 - 0.10 * i) * math.sin(TAU * j / 28), 0.42 + 0.20 * i + 0.09 * math.cos(TAU * j / 28 + i)) for j in range(29)], 0.17, m if i % 2 == 0 else m2, 10)
+        ball(B, (0.0, 0.0, 0.75), 0.52, m, 18)
+        B.tube([(0.0, 0.62, 0.55), (0.12, 0.74, 0.80), (0.05, 0.62, 1.05), (0, 0.30, 1.25)], [0.10, 0.20, 0.18, 0.06], m, 10)
+        T._fb_objs(B, hub, r["collection"])
+    return r
+
+
+def garland(k, a=(-8, 0, 8), b=(8, 0, 8), sag=1.6, n=14, lights=False):
+    a, b = Vector([float(q) for q in a]), Vector([float(q) for q in b])
+    f = lambda t: a.lerp(b, t) - Vector((0, 0, sag * 4 * t * (1 - t)))
+    m = W.mats()
+    cols = [T.coat_mat("gl%d" % i, c, 1.0) for i, c in enumerate(("#f05a78", "#ffd24a", "#4fb0f0", "#fff6e6"))]
+    B = K.FB("garland")
+    B.tube([f(i / 24) for i in range(25)], 0.045, m["rope"], 5)
+    gl = [K.glow("gl_flame%d" % i, c, 3.0) for i, c in enumerate(("#ffd070", "#ff9a6a", "#a0e8ff"))]
+    for i in range(int(n)):
+        t = (i + 0.5) / n
+        p, d = f(t), (f(min(1, t + 0.01)) - f(max(0, t - 0.01))).normalized()
+        if lights:
+            B.tube([p, p - Vector((0, 0, 0.18))], 0.05, m["iron"], 6)
+            ball(B, p - Vector((0, 0, 0.32)), 0.19, gl[i % 3], 12, (1, 1, 1.25))
+        else:
+            w = (b - a).length / n * 0.40
+            for y in (0.0, -0.02):
+                vs = [(p - d * w + Vector((0, y, 0)))[:], (p + d * w + Vector((0, y, 0)))[:], (p + Vector((0, 0.05 + y, -1.15)))[:]]
+                B.add(vs, [(0, 1, 2) if y == 0 else (2, 1, 0)], [[(0, 0), (1, 0), (.5, 1)]], cols[i % 4])
+    B.build(k.root)
+
+
+def ptable(k, w=7.0, d=2.4, h=2.3):
+    m = W.mats()
+    B = K.FB("ptable")
+    for i in range(4):
+        B.box((0, -d / 2 + d * (i + .5) / 4, h), (w + 0.2 * math.sin(i * 3), d / 4 * 0.94, 0.20), m["planks"], ch=0.03, jit=0.02)
+    for sx in (-1, 1):
+        for sy in (-1, 1):
+            B.tube([(sx * (w / 2 - 0.5), sy * (d / 2 - 0.35), -0.4), (sx * (w / 2 - 0.6), sy * (d / 2 - 0.4), h)], [0.20, 0.16], m["post"], 8)
+        B.box((sx * (w / 2 - 0.55), 0, h - 0.7), (0.18, d - 0.7, 0.24), m["wall2"], ch=0.03)
+    B.build(k.root)
+
+
+def confetti(k, at=(0.0,), n=70, r=5.0, up=9.0, z=0.0):
+    rg = random.Random(11)
+    cols = [T.clay("cf%d" % i, c, 0.5, 0) for i, c in enumerate(("#f05a78", "#ffd24a", "#4fb0f0", "#8ad04a", "#ffffff"))]
+    for a0 in at:
+        for i in range(int(n)):
+            a, q = rg.uniform(0, TAU), rg.uniform(0.2, 1)
+            e = empty("cf", (0, 0, 0), k.root)
+            B = K.FB("cf")
+            B.box((0, 0, 0), (0.22, 0.02, 0.32), cols[i % 5])
+            B.build(e)
+            vx, vy, vz, w, ph = math.cos(a) * r * q, math.sin(a) * r * q * 0.6, up * rg.uniform(0.6, 1.1), rg.uniform(4, 11), rg.uniform(0, 6)
+            for f in range(1, END, 1):
+                t = (f - 1) / fps() - float(a0)
+                if t < 0 or t > 4:
+                    e.scale = (0, 0, 0)
+                else:
+                    e.scale = (1, 1, 1)
+                    d = 1 - math.exp(-t * 2.2)
+                    e.location = (vx * d + 0.25 * math.sin(t * w * 0.6 + ph), vy * d, z + vz * d - 1.9 * t)
+                    e.rotation_euler = (t * w + ph, t * w * 0.7, ph)
+                key(e, "scale", "location", "rotation_euler", f=f)
+
+
+SWAMP = dict(mirror=mirror, boing=boing, frog=frog, tub=tub, splat=splat, pan=pan, towels=towels, wcake=wcake, mudpie=mudpie, crowd=crowd, hearts=hearts, sink=sink, rope_post=rope_post, flyer=flyer, mudpool=mudpool, lilypad=lilypad, shroom=shroom, bather=bather, garland=garland, ptable=ptable, confetti=confetti)

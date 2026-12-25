@@ -164,6 +164,7 @@ LOOKS["film_swamp"] = dict(                                             # a sunn
     ambient=dict(color="#b9d6c4", strength=1.25),
     fog=dict(color="#a8c486", glow="#fff3b4", glow_max=0.85, density=0.0075, falloff=0.07, air=0.0022, start=20.0, max=0.90),
     mist_card=dict(color="#dfeab0", strength=0.7, alpha=0.35))
+LOOKS["film_swamp_open"] = dict(LOOKS["film_swamp"], signs=False)              # without the two signs in front
 LOOKS["film_town"] = dict(                                              # Prettyville on a perfect morning (setlib/mirror_gate.py)
     LOOKS["film_swamp"], exposure=0.18, sat=1.12, contrast=0.04,
     moon=dict(az=-120.0, elev=40.0, size=0.0, glow=0.5, glow_color="#fff6d8"),

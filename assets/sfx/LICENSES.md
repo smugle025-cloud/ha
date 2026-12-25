@@ -6,3 +6,5 @@
 Rebuild with `python bounce/tools/build_sfx_lib.py <kenney_extract_dir> <bigsoundbank_mp3_dir>`.
 
 giant_step, giant_creak, giant_breath, match_strike, claw_scratch, sting_low: made from scratch by bounce/tools/make_horror_audio.py (no samples).
+
+splash, squelch: made from scratch by bounce/tools/make_splash_audio.py (no samples).

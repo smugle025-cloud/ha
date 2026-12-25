@@ -46,5 +46,8 @@ for who in sys.argv[1:] or ("otto", "twig", "mudge", "bogg"):
         b = os.path.basename(f)
         g = os.path.join(A, "generated", "faces_film", b)
         im = Image.open(g if os.path.exists(g) else f).convert("RGBA").resize((N, N), Image.LANCZOS)
+        if who == "bogg" and b[:-4] in ("angry", "furious", "evil"):     # a proper frown: turn the eyebrows over
+            box = (int(.12 * N), int(.215 * N), int(.772 * N), int(.325 * N)) if b[:-4] == "furious" else (int(.12 * N), int(.185 * N), int(.80 * N), int(.325 * N))
+            im.paste(im.crop(box).transpose(Image.FLIP_TOP_BOTTOM), box[:2])
         Image.alpha_composite(u, im).quantize(200, method=Image.Quantize.FASTOCTREE).save(os.path.join(out, b), optimize=True)
     print(who, len(os.listdir(out)), "faces")

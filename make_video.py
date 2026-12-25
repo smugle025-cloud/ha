@@ -135,6 +135,11 @@ def _hook_action(S, secs=1.0, fps=24):
         if p.get("path") and len(p["path"]) > 1:
             q0 = _prop_xyz(p["path"], 0.0)
             props = max(props, max(math.dist(q0, _prop_xyz(p["path"], j / fps)) for j in range(len(fr))))
+        if p.get("prop") == "flyer" and isinstance((p.get("args") or {}).get("at"), (int, float)):      # launched into the air
+            a = p["args"]
+            for j in range(len(fr)):
+                q = max(0.0, j / fps - a["at"])
+                props = max(props, math.hypot(a["v"][0] * q, a["v"][1] * q, a["v"][2] * q - a.get("g", 30) / 2 * q * q))
     ok = people >= 2.5 or props >= 2.5 or size >= 0.3
     return ok, "people move max %.1f studs, props %.1f, size change %.2f" % (people, props, size)
 

@@ -26,6 +26,16 @@ def _evidence(b):
             ev.add("prop:" + nm.lower())
             if p.get("prop") or p.get("kind") == "model" or p.get("model"):
                 ev.add("model:" + nm.lower())
+        a = p.get("args") or {}
+        ev.update({"flyer": {"verb:fly", "verb:land"}, "tub": {"prop:mud"}, "mudpool": {"prop:mud"}, "mudpie": {"prop:mud"},
+                   "wcake": {"prop:wedding_arch"}, "sink": {"verb:sink", "set:porch"}}.get(p.get("prop"), set()))   # render/swampprops.py
+        if p.get("prop") == "shroom" and a.get("bite"):
+            ev.add("verb:eat")
+        if p.get("prop") == "mirror":
+            if any(isinstance(v, dict) and v.get("lin") for _t, v in a.get("pose", [])):       # thrown through the air
+                ev.update({"verb:fly", "verb:land"})
+            if any(f == "laugh" for _t, f in a.get("face", [])):
+                ev.add("face:joy")
         if p.get("prop") in ("homework", "homework_desk"):
             ev.add("prop:homework")
     for d in b.get("do", []):
