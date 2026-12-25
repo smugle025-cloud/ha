@@ -518,6 +518,9 @@ DESIGNS.update(
 
 
 def build(design, name=None):
+    if design not in DESIGNS:                                    # the fairy-tale cast (Bogg, Pickles, Prettyville)
+        import fairykit
+        DESIGNS.update(fairykit.DESIGNS)
     D = dict(DESIGNS[design])
     name = name or design
     r = D["animal"](name, D) if D.get("animal") else body(name, D)

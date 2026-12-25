@@ -574,3 +574,5 @@ def room_door(k, open=None, shake=None, glow=0.0, key=0.0, key_color="#7f9fe0"):
 FILM = dict(room_door=room_door, glow_lamp=glow_lamp, hollow=hollow, film_lantern=film_lantern, coat_tree=coat_tree, root_hand=root_hand, match_stick=match_stick)
 import xmasprops  # noqa: E402  (the snowy-mansion story's props)
 FILM.update(xmasprops.XMAS)
+import swampprops  # noqa: E402  (the fairy-tale swamp story's props)
+FILM.update(swampprops.SWAMP)

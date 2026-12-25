@@ -3,6 +3,7 @@ Writes assets/avatars_classic/<name>/faces/<face>.png.   python tools/make_own_f
 import glob
 import os
 import random
+import sys
 
 from PIL import Image, ImageDraw, ImageFilter
 
@@ -24,7 +25,7 @@ def under(kind):
     ch = Image.new("L", (N, N), 0)
     d = ImageDraw.Draw(ch)
     for x in (.23, .77):
-        d.ellipse([(x - .075) * N, .625 * N, (x + .075) * N, .725 * N], fill=dict(otto=125, twig=80, mudge=125)[kind])
+        d.ellipse([(x - .075) * N, .625 * N, (x + .075) * N, .725 * N], fill=dict(otto=125, twig=80, mudge=125, bogg=110)[kind])
     red = Image.new("RGBA", (N, N), (222, 92, 74, 255))
     red.putalpha(ch.filter(ImageFilter.GaussianBlur(N * .018)))
     im = Image.alpha_composite(im, red)
@@ -37,7 +38,7 @@ def under(kind):
     return im
 
 
-for who in ("otto", "twig", "mudge"):
+for who in sys.argv[1:] or ("otto", "twig", "mudge", "bogg"):
     out = os.path.join(A, "avatars_classic", who, "faces")
     os.makedirs(out, exist_ok=True)
     u = under(who)

@@ -1,0 +1,10 @@
+{
+ "use": "a sunny fairy-tale swamp: giant mossy trees, lily pads, sunbeams, a crooked hut under an upside-down boat (film quality)",
+ "look": "film_swamp",
+ "surface": "grass",
+ "ambience": null,
+ "stage": [-12, -5, 12, 8],
+ "regions": [],
+ "lanes": [],
+ "spots": []
+}

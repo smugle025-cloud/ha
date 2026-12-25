@@ -1,0 +1,15 @@
+{
+ "use": "the gate square of a too-perfect pastel fairy-tale town: white towers, blue roofs, roses, castle on the hill (film quality)",
+ "look": "film_town",
+ "surface": "concrete",
+ "ambience": null,
+ "stage": [
+  -12,
+  -6,
+  12,
+  8
+ ],
+ "regions": [],
+ "lanes": [],
+ "spots": []
+}

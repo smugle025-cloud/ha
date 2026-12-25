@@ -154,6 +154,25 @@ LOOKS["film_bedroom_dawn"] = dict(LOOKS["film_dawn"], empty=True, exposure=0.85,
                                   ambient=dict(color="#a8b8e0", strength=0.8))
 LOOKS["film_townfront"] = dict(LOOKS["film_snow"], doors_open=95.0)                # setlib/snow_townhall.py
 LOOKS["film_townhall"] = dict(_hall, turn=0, town=True)
+LOOKS["film_swamp"] = dict(                                             # a sunny fairy-tale swamp (setlib/bog_swamp.py)
+    LOOKS["film_night"], night=False, stars=0, exposure=0.40, sat=1.10, contrast=0.05,
+    moon=dict(az=154.0, elev=40.0, size=0.0, glow=1.0, glow_color="#fff0b0"),
+    night_sky=[(0.0, "#e6ecab"), (0.10, "#cfe3a6"), (0.35, "#9fd0b4"), (1.0, "#5fa9c4")],
+    clouds_film=dict(cover=0.5, color="#fffbe0", max=0.5),
+    sun=dict(energy=7.0, elev=46.0, az=154.0, color="#ffe2a0", angle=1.0),        # golden, from behind through the leaves
+    sun2=dict(energy=4.2, elev=40.0, az=-38.0, color="#fff0d2", angle=14.0),      # soft key from the front left
+    ambient=dict(color="#b9d6c4", strength=1.25),
+    fog=dict(color="#a8c486", glow="#fff3b4", glow_max=0.85, density=0.0075, falloff=0.07, air=0.0022, start=20.0, max=0.90),
+    mist_card=dict(color="#dfeab0", strength=0.7, alpha=0.35))
+LOOKS["film_town"] = dict(                                              # Prettyville on a perfect morning (setlib/mirror_gate.py)
+    LOOKS["film_swamp"], exposure=0.18, sat=1.12, contrast=0.04,
+    moon=dict(az=-120.0, elev=40.0, size=0.0, glow=0.5, glow_color="#fff6d8"),
+    night_sky=[(0.0, "#d9f0ff"), (0.08, "#a9dcfb"), (0.35, "#5db4ee"), (1.0, "#2a7fd0")],
+    clouds_film=dict(cover=0.56, color="#ffffff", max=0.5),
+    sun=dict(energy=5.2, elev=48.0, az=-44.0, color="#fff0d0", angle=0.8),        # over the left shoulder of the camera
+    sun2=dict(energy=2.4, elev=38.0, az=150.0, color="#ffe6c0", angle=4.0),       # rim from behind
+    ambient=dict(color="#a8cdf4", strength=0.95),
+    fog=dict(color="#bfe0f6", glow="#fdf3da", glow_max=0.4, density=0.0016, falloff=0.03, air=0.0012, start=45.0, max=0.75))
 SET_LOOK = {"baseplate": "day", "baseplate_night": "night", "driveway": "day", "interior": "interior",
             "school_hall": "hall", "school_hall_night": "hall_night", "cafeteria": "hall", "bedroom": "room",
             "park": "day", "school_front": "day"}
