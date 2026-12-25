@@ -558,8 +558,9 @@ def splat(k, at=(0.0,), n=70, r=0.20, color="#6b4526", up=15.0, spread=6.0, ring
             key(rg_, "scale", f=f)
 
 
-def pan(k, dirty=None, gleam=None, pose=None, R=1.15, warp=0.0):
-    """Frying pan: handle along -x... the shiny face looks +y. Origin = middle of the pan."""
+def pan(k, dirty=None, gleam=None, pose=None, R=1.15, warp=0.0, iron=True, sheen=False):
+    """Frying pan: handle hangs down (-z), the shiny face looks +y. Origin = middle of the pan.
+    iron = black cast-iron pan: thick lip, deep sloped side, two pour spouts, a flat handle with a hole (False: thin old one, looks like a magnifying glass)."""
     e = empty("pan", (0, 0, 0), k.root)
     m = bpy.data.materials.new("pan_face")
     m.use_nodes = True
@@ -572,25 +573,59 @@ def pan(k, dirty=None, gleam=None, pose=None, R=1.15, warp=0.0):
     at.attribute_type, at.attribute_name = "OBJECT", "dirty"
     L(N.math("ADD", N.math("MULTIPLY", nz.outputs["Fac"], 0.8), N.math("MULTIPLY", at.outputs["Fac"], 1.4)), mr.inputs[0])
     mr.inputs[1].default_value, mr.inputs[2].default_value = 0.78, 0.86
-    L(N.mix(mr.outputs[0], "#f2f6fb", "#3a2a1c"), b.inputs["Base Color"])
+    L(N.mix(mr.outputs[0], "#cfc8bd" if sheen else "#e6ebf2" if iron else "#f2f6fb", "#3a2a1c"), b.inputs["Base Color"])
     L(N.math("SUBTRACT", 1.0, mr.outputs[0]), b.inputs["Metallic"])
-    L(N.math("MULTIPLY_ADD", mr.outputs[0], 0.6, 0.02), b.inputs["Roughness"])
+    L(N.math("MULTIPLY_ADD", mr.outputs[0], 0.6, 0.24 if sheen else 0.02), b.inputs["Roughness"])
+    if sheen:                                                      # cartoon silver: two white stripes that slide over the metal
+        sp, sa = N("ShaderNodeSeparateXYZ"), N("ShaderNodeAttribute")
+        sa.attribute_type, sa.attribute_name = "OBJECT", "sheen"
+        L(tc.outputs["Object"], sp.inputs[0])
+        d = N.math("SUBTRACT", N.math("DIVIDE", N.math("ADD", N.math("MULTIPLY", sp.outputs[0], 0.78), N.math("MULTIPLY", sp.outputs[2], -0.62)), R * 0.8), sa.outputs["Fac"])
+        band = lambda c, w: N.math("MINIMUM", 1.0, N.math("MAXIMUM", 0.0, N.math("DIVIDE", N.math("SUBTRACT", w, N.math("ABSOLUTE", N.math("SUBTRACT", d, c))), 0.035)))
+        b.inputs["Emission Color"].default_value = (1, 1, 1, 1)
+        L(N.math("MULTIPLY", N.math("ADD", band(0.0, 0.20), band(0.36, 0.07)), 0.55), b.inputs["Emission Strength"])
     st, hd, g = K.flat("pan_steel", "#3b4048", 0.25, 0.6, 0.85), T.clay("pan_handle", "#8a4a22", 0.45, 0, 0.5, 0.3), K.flat("pan_brass", "#e0a840", 0.25, 0.6, 0.9)
     B = K.FB("pan")
     n = 56
-    prof = [(R * 0.98, 0.26), (R * 1.03, 0.24), (R * 1.0, 0.10), (R * 0.90, -0.06), (0.0, -0.10)]
+    RF = R * (0.80 if iron else 0.98)                              # radius of the shiny part
+    if iron:
+        n, dp = 72, 0.34 * R
+        st = K.flat("pan_iron", "#2b2d33", 0.38, 0.35, 0.7)
+        lipm = K.flat("pan_lip", "#50545e", 0.28, 0.6, 0.8)
+        spout = lambda a, q: q * (1 + 0.075 * max(0.0, 1 - (min(abs(a), abs(a - math.pi), abs(a - TAU)) / 0.24) ** 2))
+        rings = [(R * 0.795, 0.035, 0), (R * 0.84, 0.05, 0), (R * 0.98, dp - 0.05, 1), (R * 1.0, dp, 1), (R * 1.055, dp + 0.012, 1), (R * 1.085, dp - 0.04, 1), (R * 1.07, dp - 0.11, 1), (R * 0.93, -0.08, 0), (R * 0.86, -0.13, 0), (0.0, -0.13, 0)]
+        lp = [[(spout(TAU * i / n, q) if sp else q) for i in range(n)] for q, _, sp in rings]
+        for j in range(len(rings) - 1):
+            vs = [(lp[c][i] * math.cos(TAU * i / n), rings[c][1], lp[c][i] * math.sin(TAU * i / n)) for c in (j, j + 1) for i in range(n)]
+            B.add(vs, [(i, (i + 1) % n, n + (i + 1) % n, n + i) for i in range(n)], [[(0, 0)] * 4] * n, lipm if j in (3, 4) else st)
+        hy, w0 = dp * 0.55, 0.30 * R / 1.15                         # flat handle: wide, narrow, wide, then the loop with the hole
+        zs = [-R * 0.98, -R * 1.10, -R - 0.55, -R - 1.15, -R - 1.45]
+        ws = [w0 * 1.5, w0 * 1.0, w0 * 0.72, w0 * 0.78, w0 * 0.92]
+        for (z0, a0), (z1, a1) in zip(zip(zs, ws), list(zip(zs, ws))[1:]):
+            c = [(-a0, z0), (a0, z0), (a1, z1), (-a1, z1)]
+            h = 0.10
+            vs = [(x, hy + h, z) for x, z in c] + [(x, hy - h, z) for x, z in c]
+            B.add(vs, [(0, 1, 2, 3), (7, 6, 5, 4), (1, 5, 6, 2), (4, 0, 3, 7)], [[(0, 0)] * 4] * 4, st)
+        zc = -R - 1.80
+        for sx in (-1, 1):                                         # soft raised edges
+            B.tube([(sx * a_, hy, z_) for z_, a_ in zip(zs + [zc], ws + [w0 * 0.98])], [0.115] * 6, st, 10)
+        B.tube([(w0 * 0.98 * math.cos(TAU * (i + 5) / 24), hy, zc + 0.40 * math.sin(TAU * (i + 5) / 24)) for i in range(27)], 0.125, st, 12)
+        prof = []
+    else:
+        prof = [(R * 0.98, 0.26), (R * 1.03, 0.24), (R * 1.0, 0.10), (R * 0.90, -0.06), (0.0, -0.10)]
     for (q0, y0), (q1, y1) in zip(prof, prof[1:]):
         vs = [(q0 * math.cos(TAU * i / n), y0, q0 * math.sin(TAU * i / n)) for i in range(n)] + [(q1 * math.cos(TAU * i / n), y1, q1 * math.sin(TAU * i / n)) for i in range(n)]
         B.add(vs, [(i, (i + 1) % n, n + (i + 1) % n, n + i) for i in range(n)], [[(0, 0)] * 4] * n, st)
-    B.tube([(0, 0.05, -R * 0.98), (0, 0.05, -R - 0.5), (0, 0.05, -R - 0.9)], [0.11, 0.10, 0.10], st, 12)
-    B.tube([(0, 0.05, -R - 0.80), (0, 0.05, -R - 0.9), (0, 0.05, -R - 1.7), (0, 0.05, -R - 2.0)], [0.13, 0.17, 0.19, 0.14], hd, 14)
-    ball(B, (0, 0.05, -R - 2.05), 0.14, g, 12)
+    if not iron:
+      B.tube([(0, 0.05, -R * 0.98), (0, 0.05, -R - 0.5), (0, 0.05, -R - 0.9)], [0.11, 0.10, 0.10], st, 12)
+      B.tube([(0, 0.05, -R - 0.80), (0, 0.05, -R - 0.9), (0, 0.05, -R - 1.7), (0, 0.05, -R - 2.0)], [0.13, 0.17, 0.19, 0.14], hd, 14)
+      ball(B, (0, 0.05, -R - 2.05), 0.14, g, 12)
     B.build(e)
     me = bpy.data.meshes.new("pan_face")
     vs, fs, C = [(0, 0.03 + warp * math.sin(0.6), 0)], [], 14 if warp else 6
     for j in range(1, C + 1):
-        q = R * 0.98 * j / C
-        vs += [(q * math.cos(TAU * i / n), 0.03 + (0.21 if j == C else 0.05 * (j / C) ** 4 + warp * math.sin(q * math.sin(TAU * i / n) * 3.1 + 0.6)), q * math.sin(TAU * i / n)) for i in range(n)]
+        q = RF * j / C
+        vs += [(q * math.cos(TAU * i / n), 0.03 + ((0.02 if iron else 0.21) if j == C else (0.012 if iron else 0.05) * (j / C) ** 4 + warp * math.sin(q * math.sin(TAU * i / n) * 3.1 + 0.6)), q * math.sin(TAU * i / n)) for i in range(n)]
     for i in range(n):
         fs.append((0, 1 + (i + 1) % n, 1 + i))
         for j in range(C - 1):
@@ -604,7 +639,7 @@ def pan(k, dirty=None, gleam=None, pose=None, R=1.15, warp=0.0):
     fo.parent = e
     put_pose(e, pose)
     dk, gl = fl(dirty or [[0, 0]]), [float(t) for t in (gleam or [])]
-    star = empty("gleam", (0.35 * R, 0.42, 0.40 * R), e)
+    star = empty("gleam", (0.35 * RF, 0.46, 0.40 * RF), e)
     B = K.FB("star")
     gm = K.glow("fk_flamestar", "#fffdf0", 7.0)
     for a, L_ in ((0, 1.0), (90, 1.0), (45, 0.45), (135, 0.45)):
@@ -620,6 +655,9 @@ def pan(k, dirty=None, gleam=None, pose=None, R=1.15, warp=0.0):
         t = (f - 1) / fps()
         fo["dirty"] = lerpk(dk, t)
         fo.keyframe_insert('["dirty"]', frame=f)
+        if sheen:
+            fo["sheen"] = -0.75 + 0.62 * t
+            fo.keyframe_insert('["sheen"]', frame=f)
         q = max([math.sin(math.pi * min(1, max(0, (t - a) / 0.55))) for a in gl] + [0.0])
         star.scale = (q * 0.62,) * 3
         star.rotation_euler = (0, 0.3 + t * 0.35, 0)

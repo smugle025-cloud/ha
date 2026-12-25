@@ -3251,6 +3251,7 @@
      "yaw": 0,
      "name": "shiny frying pan",
      "args": {
+      "iron": true,
       "dirty": [
        [
         0,
@@ -11119,6 +11120,8 @@
      "yaw": 0,
      "name": "shiny frying pan",
      "args": {
+      "iron": true,
+      "sheen": true,
       "gleam": [
        "w5",
        "w7+0.05"
@@ -11169,6 +11172,16 @@
          "rot": [
           4,
           0,
+          0
+         ]
+        }
+       ],
+       [
+        1.9,
+        {
+         "rot": [
+          6,
+          5,
           0
          ]
         }
@@ -11473,6 +11486,7 @@
      "yaw": -126,
      "name": "shiny frying pan",
      "args": {
+      "iron": true,
       "gleam": [
        "w2"
       ],
@@ -11742,7 +11756,8 @@
      "name": "frying pan",
      "hide": "w1-0.05",
      "args": {
-      "R": 1.9,
+      "iron": true,
+      "R": 2.0,
       "warp": 0.022
      }
     },
